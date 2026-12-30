@@ -1,0 +1,88 @@
+# Kế hoạch triển khai Wedding — The Journey to Us
+
+**Phase 1 hoàn tất ngày 2026-12-30** — Người dùng đã duyệt cả 17 trang của [bộ mockup V04](art/references/story-v04/review.pdf). Tiếp theo là hoàn thiện vé HTML và luồng mở thiệp ở Phase 0.
+
+**Trạng thái** — Đã chọn ý tưởng chuyến tàu với hôn nhân là đích đến. Đã chọn Hybrid 3D và thử nghiệm riêng phần đường sắt. Phase 0 còn thiếu vé HTML và luồng mở thiệp.
+
+**Mục tiêu bản đầu** — Khách mở vé mời trên điện thoại, theo chân hai người từ hai tuyến tàu riêng đến một lễ đường chung. Khách cần xem nhanh giờ, địa điểm hoặc chỉ đường có thể chọn “Đến ngay lễ đường” từ màn hình đầu tiên.
+
+Đánh dấu từng việc sau khi kiểm tra. Ghi kết quả hoặc đường dẫn ảnh đối chiếu cạnh mã việc, cập nhật [nhật ký](CHANGELOG.md) và tuân theo [quy tắc dự án](AGENTS.md).
+
+## Phase 0 — Khởi tạo ứng dụng
+
+- [x] 0.1 Thiết lập Vite, TypeScript strict, Three.js, npm và tệp khóa phiên bản. Ghi phiên bản Node tương thích trong README.
+- [ ] 0.2 Thêm Vitest và Playwright cho phát triển. Tạo trang vé mẫu bằng HTML với nút xem thông tin lễ cưới.
+- [ ] 0.3 Kiểm tra từ bản cài sạch bằng `npm ci`, `npm test`, `npm run build` và mở trang qua `npm run dev`.
+
+**Đạt khi** — Trình duyệt hiển thị vé và chuyển được đến thiệp mẫu. Có kiểm thử chạy thật và bản build thành công.
+
+**Kiểm chứng 0.1** — Cài sạch, kiểm tra kiểu và build đạt. Xem [bản thử Hybrid 3D](art/poc/README.md). Trước khi hoàn thiện mô hình, đo lại trên điện thoại thật và đối chiếu vật liệu, ánh sáng với vé v03.
+
+## Phase 1 — Chốt hành trình và mockup 2D
+
+Vé khởi hành v03 đã duyệt trên cả hai thiết bị. Cảnh “Hai người xa lạ” v01 đã được duyệt trên [điện thoại](art/references/strangers-v01-mobile.png) và [desktop](art/references/strangers-v01-desktop.png).
+
+- [x] 1.1 Vẽ sơ đồ hai đường ray song song cùng kết thúc tại ga lễ cưới.
+- [x] 1.2 Vẽ các khung hình chính theo bảng dưới trên màn hình dọc. Thử phong cách mô hình đường sắt thu nhỏ, tàu hơi nước đỏ rượu vang viền đồng.
+- [x] 1.3 Ghi phiên bản và trạng thái duyệt của từng cảnh trong `art/references/README.md`.
+
+| Chặng | Khung hình và hành động | Ý nghĩa |
+| --- | --- | --- |
+| Vé mời | Khách bấm lỗ hình tim trên vé để khởi hành | Khách cùng tham gia câu chuyện |
+| Hai người xa lạ | Camera nhìn xuống hai đoàn tàu trên hai tuyến song song, dừng ở ga trước khi hai người bước xuống | Mỗi người có một hành trình |
+| Gặp gỡ | Hồi ức gặp nhau dưới đồng hồ sân ga | Lần đầu gặp mặt |
+| Những ngày yêu nhau | Khách chạm máy ảnh trong buổi dã ngoại bên hồ để mở ảnh kỷ niệm | Cùng lưu giữ những ngày bình dị |
+| Thử thách | Hai người nắm tay đi qua cầu dưới một chiếc ô | Cùng vượt qua khó khăn |
+| Cầu hôn | Hồi ức dưới trời sao, hộp nhẫn đã mở | Lời hẹn gắn bó |
+| Ga lễ cưới | Đôi uyên ương trở lại dưới tháp đồng hồ trong lễ phục | Hôn nhân là đích đến |
+| Đoạn kết | Camera tiến gần hai người và đôi nhẫn | Cuộc sống chung bắt đầu |
+
+**Đạt khi** — Người dùng duyệt trọn bộ cảnh, giao diện, sơ đồ và bảng thiết kế tàu. Sơ đồ cho thấy rõ hướng đi của cả hai tàu và điểm dừng cuối.
+
+## Phase 2 — Dữ liệu thiệp và tiến trình
+
+- [ ] 2.1 Tách tên hai người, lời mời chung “Trân trọng kính mời Quý khách”, ngày giờ kèm múi giờ, địa chỉ, liên kết bản đồ, ảnh và lời dẫn khỏi mã dựng cảnh. Chuẩn bị dữ liệu minh họa.
+- [ ] 2.2 Ánh xạ tiến trình từ 0 đến 1 sang chương, vị trí tàu và camera. Quy định trạng thái trước và sau khi vào cua, đến ga và xem lại.
+- [ ] 2.3 Viết kiểm thử cho các ranh giới chương, cuộn ngược, bỏ qua, xem lại, mở cùng liên kết trên nhiều thiết bị và thiếu ảnh.
+
+**Đạt khi** — Cùng một vị trí trên hành trình cho cùng số tàu và nhân vật dù đi từ hướng nào. Thiệp vẫn đọc được khi thiếu dữ liệu tùy chọn.
+
+## Phase 3 — Chạy thử toàn tuyến bằng khối đơn giản
+
+- [ ] 3.1 Dựng đường cong theo sơ đồ đã duyệt. Đặt từng toa theo khoảng cách dọc đường ray và hướng tiếp tuyến để toa sau bám cua.
+- [ ] 3.2 Đồng bộ cuộn, vuốt và bàn phím với camera. Tạm dừng điều khiển tàu khi khách đang xem ảnh hoặc đọc thiệp.
+- [ ] 3.3 Thử hai tàu chạy song song cùng chiều, dừng ở lễ đường, bỏ qua từ giữa đường và xem lại từ đầu.
+
+**Đạt khi** — Tàu không trượt khỏi ray ở khúc cua, camera không nhảy khi đổi chiều và không xuất hiện nhân vật trùng ở ga gặp gỡ.
+
+## Phase 4 — Mô hình và chuyển cảnh
+
+[Đoàn tàu đỏ V02](art/references/train-v02/README.md) đã được duyệt. Khi dựng thử, kiểm tra hai khớp nối và hai toa khách dùng chung một GLB.
+
+Chỉ mở rộng cảnh khi người dùng đánh giá [đầu tàu trong Three.js](art/engine/README.md) đạt ít nhất 8/10 so với vé v03. Bản thử 02 là mốc đối chiếu. [Thiết kế V3](art/references/engine-v03/README.md) đã duyệt về tạo hình. Bản GLB V3 chưa được đánh giá trong Three.js.
+
+- [ ] 4.1 Dựng tàu, nhân vật, nhà ga và đạo cụ theo mockup đã duyệt. Kiểm tra tỉ lệ, điểm xoay bánh xe, và cửa toa khi xuất GLB.
+- [ ] 4.2 Tích hợp các mùa, mưa thu, đom đóm và cổng hoa. Tải trước cảnh kế tiếp, tái sử dụng cây và thanh tà vẹt.
+- [ ] 4.3 Đối chiếu ảnh từng chặng với mockup ở khung dọc và ngang. Kiểm tra cận cảnh đôi nhẫn.
+
+**Đạt khi** — Tàu chỉ xuất hiện ở vé và cảnh đến ga. Từ khi hai người bước xuống, tất cả góc máy và giao diện phụ đều không còn tàu, kể cả khi thay đổi tỷ lệ màn hình.
+
+## Phase 5 — Hoàn thiện trải nghiệm khách mời
+
+- [ ] 5.1 Liên kết bảng giờ tàu với lịch cưới, bản đồ ga với chỉ đường và máy ảnh với album. Cung cấp các nút HTML tương ứng.
+- [ ] 5.2 Thêm tự chạy, tạm dừng, xem lại và giảm chuyển động. Cho phép mở thiệp HTML ngay cả khi tải mô hình lỗi hoặc thiếu WebGL.
+- [ ] 5.3 Kiểm tra tên dài, ảnh lỗi, điều hướng bằng bàn phím và việc quay lại từ bản đồ.
+
+**Đạt khi** — Khách đi hết hành trình và khách bỏ qua đều xem được cùng thông tin cưới. Có thể đến cảnh kết mà không cần gửi dữ liệu cá nhân.
+
+## Phase 6 — Kiểm thử và phát hành
+
+- [ ] 6.1 Chạy kiểm thử logic, build và Playwright cho luồng mở vé, đi hết tuyến, đi ngược, bỏ qua, xem lại và chế độ thiếu WebGL.
+- [ ] 6.2 Đo thời gian hiện thiệp, tốc độ khung hình và bộ nhớ sau nhiều lượt xem lại. Ghi thiết bị, trình duyệt và kết quả trên điện thoại thật.
+- [ ] 6.3 Xác nhận nội dung, quyền sử dụng ảnh, ngày giờ và tọa độ với chủ thiệp. Ghi cách triển khai, kiểm tra đường dẫn chia sẻ và khôi phục phiên bản trước.
+
+**Đạt khi** — Các luồng chính vượt qua kiểm thử, thông tin thật được xác nhận và liên kết bản phát hành mở đúng trên điện thoại.
+
+## Phạm vi cần quyết định riêng
+
+RSVP tại quầy vé, hòm thư lời chúc và vali mừng cưới là các đề xuất mở rộng. Trước khi triển khai, thống nhất dữ liệu cần thu, nơi lưu, ai được xem và cách xử lý khi gửi thất bại.

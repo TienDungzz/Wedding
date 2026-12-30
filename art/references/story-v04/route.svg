@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480">
+<rect width="800" height="480" fill="#fff9ec"/>
+<g font-family="serif" text-anchor="middle" font-size="23" fill="#64132a">
+<rect x="202" y="32" width="396" height="66" rx="14" fill="#234e38"/>
+<text x="400" y="74" fill="#fff9ec">GA LỄ CƯỚI</text>
+<path d="M260 408V98M540 408V98" stroke="#c4af8c" stroke-width="33" stroke-dasharray="5 10"/>
+<path d="M251 408V98M269 408V98M531 408V98M549 408V98" stroke="#524634" stroke-width="3"/>
+<defs><g id="arrow"><path d="M0 0L-22 34H-9V90H9V34H22Z"/></g></defs>
+<use href="#arrow" transform="translate(260 185)"/><use href="#arrow" transform="translate(540 185)" fill="#bc8124"/>
+<text x="150" y="240">Tàu đỏ</text><text x="656" y="240">Tàu trắng ngà</text>
+<text x="400" y="150" font-style="italic">Cổng hoa</text>
+<text x="400" y="448">Khởi hành</text></g></svg>
