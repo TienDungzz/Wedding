@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480">
+<rect width="800" height="480" fill="#fff9ec"/>
+<g fill="none" stroke-width="8" stroke-linecap="round">
+<path d="M40 28 Q280 0 400 124 L400 165" stroke="#781532"/>
+<path d="M760 28 Q520 0 400 124" stroke="#ca9c4d"/>
+<path d="M400 165 C155 -70 -45 196 400 365 C845 196 645 -70 400 165" stroke="#315e48"/>
+<path d="M400 365 V460" stroke="#ca9c4d"/>
+</g>
+<g fill="#781532" stroke="#fff" stroke-width="3">
+<circle cx="400" cy="165" r="10"/><circle cx="183" cy="80" r="10"/><circle cx="203" cy="250" r="10"/><circle cx="400" cy="365" r="10"/><circle cx="296" cy="320" r="10"/></g>
+<g text-anchor="middle" fill="#531b27" font-family="serif" font-size="21">
+<text x="70" y="62">Tàu đỏ</text><text x="730" y="62">Tàu ngà</text>
+<text x="400" y="203">03 · Gặp gỡ</text><text x="400" y="232">04 · Đi chung ↖</text>
+<text x="240" y="137">Mùa hè</text><text x="119" y="282">05 · Qua hầm</text>
+<text x="181" y="355">06 · Cầu hôn</text>
+<text x="468" y="310">07 · Lễ cưới</text><text x="536" y="452">08 · Hành trình mới</text>
+</g></svg>

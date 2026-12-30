@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480">
+<rect width="800" height="480" fill="#fff9ec"/>
+<g fill="none" stroke-width="10" stroke-linecap="round">
+<path d="M394 126 C210 -94 -110 108 365 382" stroke="#79152d"/>
+<path d="M406 126 C590 -94 910 108 435 382" stroke="#bb862f"/>
+</g>
+<g fill="#79152d"><path d="M116 143l-10 38 -21 -33Z"/><path d="M260 337l42 7 -20 -36Z"/></g>
+<g fill="#bb862f"><path d="M684 143l10 38 21 -33Z"/><path d="M540 337l-42 7 20 -36Z"/></g>
+<g text-anchor="middle" font-family="serif" fill="#65152a" font-size="23">
+<text x="400" y="49">Khởi hành</text>
+<text x="222" y="149">Tàu đỏ</text><text x="578" y="149">Tàu trắng ngà</text>
+<text x="400" y="211" font-style="italic" font-size="27">Hai hành trình</text><text x="400" y="248" font-style="italic" font-size="27">Một đích đến</text>
+<rect x="291" y="373" rx="16" width="218" height="65" fill="#244f3b"/>
+<text x="400" y="414" fill="white">GA LỄ CƯỚI</text></g></svg>

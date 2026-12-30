@@ -1,0 +1,23 @@
+# Nhật ký thay đổi
+
+## 2026-12-30
+
+- Người dùng đã duyệt cả 17 trang [mockup V04](art/references/story-v04/review.pdf). Hoàn tất Phase 1. Bản dựng Three.js sẽ được đánh giá riêng.
+- Bỏ toa than và trang thiết kế riêng của toa này khỏi [bộ duyệt V04](art/references/story-v04/review.pdf). Mỗi đầu tàu kéo hai toa khách.
+- Bỏ màn hình mở hộp nhẫn trong [V04](art/references/story-v04/review.pdf). Cảnh 06 là kỷ niệm của đôi uyên ương. Bộ duyệt còn 18 trang.
+- [Mockup V04](art/references/story-v04/review.pdf) chỉ giữ tàu ở vé và cảnh đến ga. Vẽ lại cảnh 03–08 và thay nền các màn hình phụ.
+- [Bộ duyệt V03](art/references/story-v03/review.pdf) thay đường ray hình trái tim bằng hai tuyến song song cùng kết thúc tại ga lễ cưới.
+- Sửa [bộ duyệt V02](art/references/story-v02/review.pdf) để hai đoàn tàu đi theo hai nửa trái tim và dừng tại ga lễ cưới. Bỏ đường ray sau ga.
+- Thêm [bộ duyệt 19 trang](art/references/story-v01/review.pdf) và sơ đồ tuyến. Tạm dừng triển khai cho đến khi duyệt trọn bộ mockup.
+- Bổ sung [ba mockup đoàn tàu đỏ V01](art/references/train-v01/README.md) và đề xuất kích thước, số cửa sổ, vị trí trục và khớp nối.
+- Thêm [bảng thiết kế đầu tàu V3](art/references/engine-v03/README.md) với bốn góc nhìn, tỷ lệ, vật liệu, chuyển động và phiếu duyệt dự kiến.
+- Thêm [đầu tàu thử nghiệm Blender và Three.js](art/engine/README.md) để đối chiếu với vé v03 trước khi tiếp tục dựng cảnh.
+- Thử nghiệm Hybrid 3D với hai tàu, cầu vòm, camera bám tàu và thao tác cuộn. Thêm kiểm thử đường ray, đo bằng Chromium và [ảnh chụp từ bản build](art/poc/README.md).
+- Ghi nhận duyệt vé desktop v03 và thêm [cảnh Hai người xa lạ v01](art/references/README.md) cho điện thoại và máy tính.
+- Bổ sung [mockup desktop v03](art/references/ticket-v03-desktop.png) với vé bên phải và hướng dẫn nhấp chuột.
+- Đổi hoa hồng sang sắc trắng và nền vé sang trắng ngà trong [mockup v03](art/references/ticket-v03.png).
+- Cập nhật [vé v02](art/references/ticket-v02.png) với lời mời chung để gửi cùng một liên kết cho nhiều khách.
+- Thêm [mockup vé khởi hành v01](art/references/README.md) cho màn hình dọc, đang chờ duyệt.
+- Thêm [README](README.md) giới thiệu hành trình đến ga lễ cưới, trạng thái dự án và công nghệ dự kiến.
+- Thêm [quy tắc làm việc](AGENTS.md) cho Wedding, gồm cách quản lý nhánh, giới hạn độ dài hàm, duyệt cảnh và kiểm tra trải nghiệm thiệp cưới.
+- Lập [kế hoạch triển khai](implementation-plan.md) cho chuyến tàu 3D đến ga lễ cưới. Đây là đợt khởi tạo tài liệu, chưa triển khai ứng dụng.
