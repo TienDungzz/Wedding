@@ -2,6 +2,7 @@
 
 ## 2026-12-31
 
+- Nâng mép dưới tấm chắn đầu tàu V3 thêm 0,06 lần đường kính bánh chủ động. Đã đo [khoảng hở trên GLB](art/engine/v3/clearance.png) tại tâm và phía trên hai ray.
 - Chỉnh tấm chắn trước đầu tàu V3 thành 9 nan dẹt, viền dưới chữ V nông và khung đỡ. Đã kiểm tra khe hở và khoảng sáng trên GLB, chụp lại [ảnh trước và sau](art/engine/v3/pilot.png).
 - Sửa lỗi lệch tiến trình khi xoay màn hình, kể cả khi mở ảnh hoặc đọc thiệp. Bổ sung kiểm thử dọc – ngang – dọc ở sáu chương sau khi xuống ga.
 - Bắt đầu 4.1. Xuất đầu tàu V3, thêm trình xem Three.js tại `/?engine=v3`, kiểm thử bộ truyền trên GLB và lưu [bảng đối chiếu](art/engine/v3/README.md). Giữ nguyên bản 02 và hành trình Phase 3.

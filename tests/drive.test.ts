@@ -86,13 +86,19 @@ it("keeps nine separate pilot bars, open slots and clearance above the rail", ()
   }
   for (let i = -4; i <= 4; i++) {
     const z = i * 0.208;
-    expect(hit(z, 0.417)).toBeDefined();
-    if (i < 4) expect(hit(z + 0.104, 0.417)).toBeUndefined();
+    expect(hit(z, 0.447)).toBeDefined();
+    if (i < 4) expect(hit(z + 0.104, 0.447)).toBeUndefined();
+  }
+  // Probe the underside directly over both rail heads and at the center.
+  const up = new Raycaster(new Vector3(), new Vector3(0, 1, 0));
+  for (const z of [-0.64, 0, 0.64]) {
+    up.ray.origin.set(7.33 - 0.29 * Math.abs(z) / 0.96, 0, z);
+    expect(up.intersectObject(body, true)[0]?.distance).toBeCloseTo(0.135, 5);
   }
   for (let i = -45; i <= 45; i++) {
     const z = i * 0.02;
-    expect(hit(z, 0.123)).toBeDefined();
-    expect(hit(z, 0.06)).toBeUndefined();
+    expect(hit(z, 0.183)).toBeDefined();
+    expect(hit(z, 0.134)).toBeUndefined();
   }
-  expect(hit(0, 0.123)! - hit(0.9, 0.123)!).toBeGreaterThan(0.24);
+  expect(hit(0, 0.183)! - hit(0.9, 0.183)!).toBeGreaterThan(0.24);
 });

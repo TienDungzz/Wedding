@@ -280,6 +280,11 @@ def chassis():
         bar(gold,(4.46,s*.728,.642),(5.21,s*.728,.642),.019)
     pilot()
 
+# Dimensions in driving wheel diameters above the rail head.
+PILOT_CLEARANCE = .135
+BEAM_HEIGHT = .096
+BEAM_Z = PILOT_CLEARANCE + BEAM_HEIGHT/2
+
 def pilot_beam(material, x, depth, height, width, rake, edge):
     # Split the box before bending it, so both wings share the center vertices.
     geom = bmesh.new()
@@ -290,7 +295,7 @@ def pilot_beam(material, x, depth, height, width, rake, edge):
         v.co.y *= 2*width
         v.co.x = v.co.x*depth - rake*abs(v.co.y)/.96
         v.co.z *= height
-    emit(geom,material,(x,0,.123),bevel=edge)
+    emit(geom,material,(x,0,BEAM_Z),bevel=edge)
 
 def pilot():
     # The front beam sits directly below the lamp. Leave the grille open.
@@ -302,11 +307,11 @@ def pilot():
     box(wine,6.561,0,.814,.38,1.815,.012,.004)
     # A shallow V spreads the bars in profile and deflects debris to the sides.
     rake = .29
-    pilot_beam(red,7.33,.132,.096,.96,rake,.009)
+    pilot_beam(red,7.33,.132,BEAM_HEIGHT,.96,rake,.009)
     pilot_beam(wine,7.396,.008,.049,.929,rake,.003)
     for i in range(-4,5):
         start = Vector((6.698,i*.191,.688))
-        end = Vector((7.316-rake*abs(i*.225)/.96,i*.225,.145))
+        end = Vector((7.316-rake*abs(i*.225)/.96,i*.225,BEAM_Z+.022))
         delta = end-start
         rotation = delta.to_track_quat('X','Z').to_euler()
         box(red,*((start+end)/2),delta.length,.086,.052,.009,rotation)
@@ -317,7 +322,7 @@ def pilot():
         bead(gold,6.562,s*.426,.94,.032)
         cyl(gold,6.562,s*.426,.874,.028,.13,Z,12)
         cyl(iron,6.562,s*.426,.823,.053,.043,Z,16)
-        for x,z,y in [(6.788,.725,.826),(7.33-rake*.902/.96+.07,.123,.902)]:
+        for x,z,y in [(6.788,.725,.826),(7.33-rake*.902/.96+.07,BEAM_Z,.902)]:
             cyl(rim,x,s*y,z,.018,.008,X,8,0)
 
 def wheel(i,x,s):

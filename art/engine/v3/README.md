@@ -4,7 +4,7 @@
 
 Ảnh bên trái lấy từ [vé v03](../../references/ticket-v03-desktop.png). Bên phải là ảnh chụp mô hình Three.js ở góc gần với vé, dùng ánh sáng ấm trong studio. Hai ảnh được cắt để đầu tàu có kích thước hiển thị tương đương. Bản này chưa ghép nền, hơi nước và các toa khách.
 
-[So sánh tấm chắn trước và sau chỉnh sửa](pilot.png). Tấm chắn gồm 9 nan dẹt, 8 khe xuyên và thanh viền dưới liền khối. Đáy thanh viền cách mặt ray 0,075 D.
+[So sánh tấm chắn trước và sau chỉnh sửa](pilot.png). Tấm chắn gồm 9 nan dẹt, 8 khe xuyên và thanh viền dưới liền khối. [Khoảng hở với mặt ray](clearance.png) tăng từ 0,075 D lên 0,135 D, với D là đường kính bánh chủ động. Kiểm thử đo trên GLB tại tâm viền và ngay trên hai ray.
 
 ## Góc máy
 
