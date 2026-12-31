@@ -31,12 +31,17 @@ function fillDetails(main: HTMLElement, standalone = true) {
 function startInvitation() {
   document.title = details.names + " · " + invitation.story.ticket;
   const canvas = document.createElement("canvas");
-  if (!canvas.getContext("webgl2")) return showStaticInvitation();
+  if (!canvas.getContext("webgl2", { antialias: true }))
+    return showStaticInvitation();
   fillDetails(document.querySelector("#details")!, false);
   document.body.prepend(canvas);
   document.querySelector("small")!.textContent = invitation.story.ticket;
   document.querySelector("h1")!.textContent = invitation.arrivalTitle;
-  void import("./main");
+  void import("./main").catch((error) => {
+    console.error(error);
+    canvas.remove();
+    showStaticInvitation();
+  });
 }
 
 if (new URLSearchParams(location.search).get("engine") === "v3")

@@ -1,5 +1,4 @@
 import { CatmullRomCurve3, Vector3 } from "three";
-export const spacing = 3.66;
 export const station = 48;
 export function route(side: 1 | -1) {
   const line = new CatmullRomCurve3(

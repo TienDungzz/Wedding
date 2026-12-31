@@ -56,4 +56,4 @@ Chấm từng mục từ 0 đến 2. Mức 0 là thiếu hoặc sai, 1 là nhậ
 | Ánh sáng | Bóng tiếp xúc, cửa sổ ấm, đèn còn thấy viền |
 | Chuyển động | Một vòng bánh tiến và lùi, kiểm tra các chốt |
 
-Chỉ mở rộng cảnh sau khi người dùng xác nhận bản Three.js đạt ít nhất 8/10. Duyệt bảng thiết kế cho phép bắt đầu dựng V3. Hai lần duyệt được ghi riêng.
+Mục tiêu ban đầu là 8/10. Sau khi duyệt thiết kế, người dùng đã duyệt riêng [mô hình V3 trong Three.js](../../engine/v3/README.md) ngày 2026-12-31 ở bản nâng tấm chắn `79f4336`. Không có điểm số riêng.

@@ -28,7 +28,7 @@ Sau khi bấm vé, camera theo tàu đỏ qua cầu rồi nâng lên phía sau �
 
 ## Đầu tàu V3 — Đã duyệt thiết kế
 
-[Bốn góc nhìn và quy chuẩn dựng](engine-v03/README.md). Chưa dựng GLB V3, chưa chấm điểm bản web.
+[Bốn góc nhìn và quy chuẩn dựng](engine-v03/README.md). Người dùng đã duyệt [GLB V3 trong Three.js](../engine/v3/README.md) ngày 2026-12-31.
 
 ## Đoàn tàu đỏ V02 — Đã duyệt
 

@@ -26,7 +26,7 @@ GIF dùng 36 ảnh cách nhau 10°, phát 12 khung hình/giây. Tốc độ phá
 - Thân, mười bánh, hai thanh nối, hai cần piston và hai con trượt được tách riêng. Điểm neo Exhaust ở miệng ống, Hitch ở đuôi. Sơn phủ bóng, đồng, thép, kính hổ phách và đèn tách vật liệu. Biến thiên ánh sáng cửa sổ được thêm ở trình xem.
 - Kiểm thử đọc GLB thật, kiểm tra kích thước bao trong ±3%, tiếp xúc ray ở vị trí gốc và chuyển động mỗi 5° theo hai chiều. Bánh nhỏ quay hai vòng trên một vòng bánh lớn. Hai bên lệch 90°, bán kính chốt 0,18 D, hành trình con trượt 0,36 D.
 - GLB 2.319.976 byte, 66.816 tam giác. Góc ba phần tư có 202 lệnh vẽ và 133.680 tam giác tính cả bóng và các bề mặt phụ. Chromium 390 × 844 trên SwiftShader đạt 1,8–2,5 FPS khi quay bánh, đo 15 khung mỗi chiều. Chưa đo trên GPU thật. Trước khi ghép nhiều tàu cần giảm số lệnh vẽ và dùng mô hình ít chi tiết ở xa.
-- Chưa có điểm duyệt. Theo [phiếu V3](../../references/engine-v03/README.md), mỗi mục tỉ lệ, chi tiết, vật liệu, ánh sáng và chuyển động có tối đa 2 điểm. Cần người dùng xác nhận tổng từ 8/10 để mở rộng cảnh.
+- Người dùng đã duyệt mô hình Three.js ngày 2026-12-31 sau khi nâng tấm chắn ở `79f4336`. Không có điểm số riêng.
 
 ## Tạo lại
 

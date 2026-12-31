@@ -362,7 +362,7 @@ def motion(s):
     box(steel,4.77,s*.894,.624,.094,.061,.316)
     cyl(rim,4.77,s*.935,.5,.055,.074,Y,16)
 
-def export():
+def export(filename='engine-v3.glb', anchors=(('Exhaust',(5.9,0,2.78)),('Hitch',(0,0,.65)))):
     for name,(bm,origin) in parts.items():
         data = bpy.data.meshes.new(name)
         used = sorted(set(f.material_index for f in bm.faces))
@@ -375,18 +375,19 @@ def export():
         obj = bpy.data.objects.new(name,data)
         obj.location = origin
         scene.collection.objects.link(obj)
-    for name,loc in [('Exhaust',(5.9,0,2.78)),('Hitch',(0,0,.65))]:
+    for name,loc in anchors:
         obj = bpy.data.objects.new(name,None)
         obj.location = loc
         scene.collection.objects.link(obj)
-    bpy.ops.export_scene.gltf(filepath=os.path.abspath('public/engine-v3.glb'),export_format='GLB')
+    bpy.ops.export_scene.gltf(filepath=os.path.abspath('public/'+filename),export_format='GLB')
 
-assembly("Body")
-chassis()
-cabin()
-boiler()
-for side in sides:
-    for index,axle in enumerate(axles):
-        wheel(index,axle,side)
-    motion(side)
-export()
+if __name__ == "__main__":
+    assembly("Body")
+    chassis()
+    cabin()
+    boiler()
+    for side in sides:
+        for index,axle in enumerate(axles):
+            wheel(index,axle,side)
+        motion(side)
+    export()

@@ -2,7 +2,7 @@
 
 Wedding là dự án thiệp cưới 3D tương tác dành cho điện thoại. Tàu đỏ và tàu trắng ngà chạy song song và cùng dừng tại ga lễ cưới.
 
-**Trạng thái hiện tại** — Đã duyệt toàn bộ [17 trang mockup V04](art/references/story-v04/review.pdf) ngày 2026-12-30. Đã có [bản thử Hybrid 3D](art/poc/README.md). Thiệp hoàn chỉnh chưa được triển khai.
+**Trạng thái hiện tại** — Đã duyệt toàn bộ [17 trang mockup V04](art/references/story-v04/review.pdf) ngày 2026-12-30. Đã duyệt [đầu máy V3](art/engine/v3/README.md) ngày 2026-12-31. Xem [tám chặng trong Three.js](art/phase4/README.md). Thiệp hoàn chỉnh chưa được triển khai.
 
 ## Dữ liệu thiệp mẫu
 
@@ -21,7 +21,7 @@ Khách cần xem nhanh giờ và địa điểm có thể chọn **Đến ngay l
 
 ## Bắt đầu phát triển
 
-Phase 3 chạy thử tám chương với mô hình khối đơn giản.
+Phase 4 dùng đầu máy V3 và một GLB toa khách dùng chung trên hai tuyến song song. Sau ga, mỗi chương có cảnh Three.js riêng. Máy chủ phát triển có [trang xem đoàn tàu](art/train/README.md) ở `/art/train/`.
 
 Xem [đầu tàu V3 và bảng đối chiếu](art/engine/v3/README.md). Mở `/?engine=v3` sau khi chạy máy chủ để xem mô hình Three.js, thử bộ truyền và so sánh các góc máy. [Bản thử 02](art/engine/README.md) vẫn ở `/?engine`.
 
@@ -37,7 +37,8 @@ Cuộn hoặc vuốt để di chuyển tàu. Dùng “Chạy thử” để tự
 ```sh
 npm test
 npm run build
-npm run profile
+npm run test:journey
+node tests/scenes.mjs
 ```
 
 Playwright dùng Chromium tại `/usr/bin/chromium` hoặc đường dẫn trong biến `CHROME`. Lệnh profile chạy bản build và ghi lại ảnh trong `art/poc/`. Trên máy thử không có GPU, dùng `SOFTWARE=1 npm run profile` cho mã cục bộ tin cậy.

@@ -4,6 +4,7 @@
     name="viewport"
     content="width=device-width, initial-scale=1"
   />
+  <link rel="icon" href="data:," />
   <title>Wedding Express · Thử nghiệm 3D</title>
   <style>
     * {
@@ -73,12 +74,14 @@
       text-transform: uppercase;
     }
     section img {
-      height: 9vh;
+      height: min(8vh, 12vw);
+      transform: rotate(5deg);
+      box-shadow: 0 4px 12px #35130244;
       border: 3px solid ivory;
       border-radius: 8px;
       position: absolute;
       right: 5%;
-      bottom: 24%;
+      bottom: 18%;
     }
     html:has(dialog[open]) {
       overflow: hidden;
@@ -144,6 +147,95 @@
     }
     #details h1 {
       margin: 4px;
+    }
+    body:has([data-chapter="proposal"]) {
+      background: linear-gradient(#060f25, #233f69 48%, #102239);
+    }
+    body:has([data-chapter="rain"]) {
+      background: linear-gradient(#616479, #fad4a3 47%, #a3a994);
+    }
+    section[data-chapter="proposal"] {
+      background: linear-gradient(
+        #06192b87,
+        transparent 36%,
+        transparent 68%,
+        #070f22cf
+      );
+      color: #fff5df;
+    }
+    section[data-chapter="proposal"] h1 {
+      text-shadow: 0 2px 5px #101632;
+    }
+    section h1 {
+      text-wrap: balance;
+    }
+
+    @media (min-width: 850px) {
+      section[data-chapter="ceremony"] {
+        padding-left: 66%;
+        background: linear-gradient(90deg, transparent 56%, #fffaf1 78%);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+      #details {
+        margin: 10px auto;
+      }
+    }
+    @media (max-width: 600px) {
+      section {
+        padding-block: 5vh;
+      }
+      footer {
+        bottom: 2.5%;
+      }
+      button {
+        font-size: 14px;
+        padding: 10px 12px;
+        margin: 3px;
+      }
+      footer p {
+        margin: 6px;
+      }
+      #details {
+        margin-top: 42vh;
+      }
+    }
+    @media (min-aspect-ratio: 6/5) {
+      section:not([data-chapter="ceremony"]) {
+        padding-top: 3vh;
+      }
+      section[data-chapter="rain"] h1 {
+        max-width: 44ch;
+      }
+      section:not([data-chapter="proposal"]) > h1 {
+        text-shadow:
+          0 1px 4px #fffbeb,
+          0 0 15px #fffaf1,
+          0 0 24px white;
+      }
+      section[data-chapter="arrival"] h1 {
+        font-size: clamp(24px, 3.1vw, 46px);
+      }
+    }
+    @media (max-height: 540px) {
+      section {
+        padding-top: 2vh;
+      }
+      footer {
+        bottom: 1vh;
+      }
+      footer p {
+        display: none;
+      }
+      section h1,
+      section.paper h1 {
+        font-size: 20px;
+        margin: 4px auto;
+      }
+      button {
+        padding: 8px 12px;
+      }
     }
     output {
       position: fixed;

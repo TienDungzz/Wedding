@@ -1,8 +1,8 @@
 # Kế hoạch triển khai Wedding — The Journey to Us
 
-**Phase 3 hoàn tất ngày 2026-12-31** — Người dùng đã duyệt cả 17 trang của [bộ mockup V04](art/references/story-v04/review.pdf). Đã kiểm chứng dữ liệu thiệp và tiến trình tám chương.
+**Phase 4 hoàn tất ngày 2026-12-31** — Người dùng đã duyệt cả 17 trang của [bộ mockup V04](art/references/story-v04/review.pdf). Đã kiểm chứng dữ liệu thiệp và tiến trình tám chương.
 
-**Trạng thái** — Đã chọn ý tưởng chuyến tàu với hôn nhân là đích đến. Đã chạy thử tám chương bằng khối 3D. Phase 0 còn thiếu vé HTML và luồng mở thiệp.
+**Trạng thái** — Đã chọn ý tưởng chuyến tàu với hôn nhân là đích đến. Đã dựng [tám chương trong Three.js](art/phase4/README.md) với đầu máy V3 đã duyệt. Phase 0 còn thiếu vé HTML và luồng mở thiệp.
 
 **Mục tiêu bản đầu** — Khách mở vé mời trên điện thoại, theo chân hai người từ hai tuyến tàu riêng đến một lễ đường chung. Khách cần xem nhanh giờ, địa điểm hoặc chỉ đường có thể chọn “Đến ngay lễ đường” từ màn hình đầu tiên.
 
@@ -67,15 +67,18 @@ Vé khởi hành v03 đã duyệt trên cả hai thiết bị. Cảnh “Hai ng�
 
 ## Phase 4 — Mô hình và chuyển cảnh
 
-[Đoàn tàu đỏ V02](art/references/train-v02/README.md) đã được duyệt. Khi dựng thử, kiểm tra hai khớp nối và hai toa khách dùng chung một GLB.
+[Đoàn tàu đỏ V02](art/references/train-v02/README.md) đã được duyệt. Đã kiểm tra hai khớp nối và hai bản sao của cùng một toa khách trên mỗi đoàn.
 
-Chỉ mở rộng cảnh khi người dùng đánh giá [đầu tàu trong Three.js](art/engine/README.md) đạt ít nhất 8/10 so với vé v03. Bản thử 02 là mốc đối chiếu. [Thiết kế V3](art/references/engine-v03/README.md) đã duyệt về tạo hình. [Mô hình GLB V3 và ảnh Three.js](art/engine/v3/README.md) đang chờ người dùng đánh giá.
+Mốc chất lượng đặt ra là 8/10 so với vé v03. Người dùng đã duyệt [thiết kế V3](art/references/engine-v03/README.md) và sau đó duyệt [mô hình GLB trong Three.js](art/engine/v3/README.md) ngày 2026-12-31, không chấm điểm riêng.
 
-- [ ] 4.1 Dựng tàu, nhân vật, nhà ga và đạo cụ theo mockup đã duyệt. Kiểm tra tỉ lệ, điểm xoay bánh xe, và cửa toa khi xuất GLB.
-  - 2026-12-31 — Đã xuất đầu tàu V3 riêng và kiểm chứng kích thước, tâm bánh, cần piston, hành trình con trượt từ GLB. Đã ghi [ảnh đối chiếu và chuyển động](art/engine/v3/README.md). Chưa ghép vào tuyến hoặc dựng các mô hình còn lại.
-- [ ] 4.2 Tích hợp các mùa, mưa thu, đom đóm và cổng hoa. Tải trước cảnh kế tiếp, tái sử dụng cây và thanh tà vẹt.
-- [ ] 4.3 Đối chiếu ảnh từng chặng với mockup ở khung dọc và ngang. Kiểm tra cận cảnh đôi nhẫn.
-  - 2026-12-31 — Chromium kiểm tra 390 × 844 → 844 × 390 → 390 × 844 ở cả sáu chương sau khi xuống ga. Giữ đúng chương, hai nhân vật và không có tàu, kể cả khi đang mở ảnh hoặc đọc thiệp. Phần đối chiếu mỹ thuật từng cảnh còn chờ.
+- [x] 4.1 Dựng tàu, nhân vật, nhà ga và đạo cụ theo mockup đã duyệt. Kiểm tra tỉ lệ, điểm xoay bánh xe, và cửa toa khi xuất GLB.
+  - 2026-12-31 — Đã xuất đầu tàu V3 riêng và kiểm chứng kích thước, tâm bánh, cần piston, hành trình con trượt từ GLB. Đã ghi [ảnh đối chiếu và chuyển động](art/engine/v3/README.md). Đã ghép [hai đoàn tàu](art/train/README.md) vào tuyến, kiểm tra 721 mốc tiến và lùi, kích thước GLB, cửa và giá chuyển. Đã dựng nhà ga, hai nhân vật, tư thế và đạo cụ theo từng chặng.
+- [x] 4.2 Tích hợp các mùa, mưa thu, đom đóm và cổng hoa. Tải trước cảnh kế tiếp, tái sử dụng cây và thanh tà vẹt.
+  - 2026-12-31 — Đã kiểm tra cảnh mùa hè, cầu mưa, đom đóm và cổng hoa trong Chromium. Chuẩn bị sẵn cảnh kế tiếp, vẽ cây và tà vẹt theo nhóm, giảm số khung hình khi dừng cuộn.
+- [x] 4.3 Đối chiếu ảnh từng chặng với mockup ở khung dọc và ngang. Kiểm tra cận cảnh đôi nhẫn.
+  - 2026-12-31 — Chromium kiểm tra 390 × 844 → 844 × 390 → 390 × 844 ở cả sáu chương sau khi xuống ga. Giữ đúng chương, hai nhân vật và không có tàu, kể cả khi đang mở ảnh hoặc đọc thiệp. Đã [đối chiếu 18 ảnh](art/phase4/README.md) ở 1280 × 720 và 390 × 844, gồm cận cảnh hai nhẫn. Chưa có đánh giá mỹ thuật của người dùng cho các bản dựng mới.
+
+**Kiểm chứng Phase 4** — 22/22 kiểm thử đạt và build thành công. Chromium đã thử cuộn xuôi, ngược, bỏ qua, xem lại và xoay màn hình. Khi tắt WebGL hoặc trả về HTTP 404 cho toa khách, thiệp HTML vẫn hiển thị lịch và liên kết bản đồ.
 
 **Đạt khi** — Tàu chỉ xuất hiện ở vé và cảnh đến ga. Từ khi hai người bước xuống, tất cả góc máy và giao diện phụ đều không còn tàu, kể cả khi thay đổi tỷ lệ màn hình.
 

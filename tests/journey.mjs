@@ -6,6 +6,25 @@ const browser = await chromium.launch({
   executablePath: process.env.CHROME || "/usr/bin/chromium",
   args: ["--enable-unsafe-swiftshader"],
 });
+async function checkFallback(url, mode) {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  if (mode === "model") {
+    await page.route("**/coach.glb", (route) => route.fulfill({ status: 404 }));
+  } else {
+    await page.addInitScript(() => {
+      const get = HTMLCanvasElement.prototype.getContext;
+      HTMLCanvasElement.prototype.getContext = function (name, ...args) {
+        return name === "webgl2" ? null : get.call(this, name, ...args);
+      };
+    });
+  }
+  await page.goto(url);
+  await page.waitForSelector("main.static");
+  assert.equal(await page.locator("canvas").count(), 0);
+  assert.match(await page.innerText("main"), /18:00/);
+  assert.match(await page.getAttribute("main a", "href"), /maps/);
+  await page.close();
+}
 try {
   const page = await browser.newPage({
     viewport: { width: 390, height: 844 },
@@ -169,7 +188,11 @@ try {
   await page.keyboard.press("Home");
   await check("ticket");
   assert.deepEqual(errors, []);
-  console.log("Shared invitation, missing photo and mobile journey passed");
+  await page.close();
+  for (const mode of ["model", "webgl"]) await checkFallback(url, mode);
+  console.log(
+    "Shared invitation, missing photo, mobile journey and static fallbacks passed",
+  );
 } finally {
   await browser.close();
   server.httpServer.close();

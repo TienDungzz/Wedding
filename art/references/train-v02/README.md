@@ -25,4 +25,4 @@ Sáu cửa sổ lớn nằm giữa hai cửa lên xuống mỗi bên, rèm kem v
 - Đặt hai điểm neo mỗi toa tại X bằng ± nửa chiều dài thân, Y bằng 0, Z bằng 0,65 D. Điểm neo sau đầu tàu dùng cùng cao độ. Mỗi nửa móc vươn 0,20 D tới tâm khớp trên đường thẳng.
 - Tách thân, giá chuyển, trục bánh và móc. Cho giá chuyển xoay theo ray, hai nửa móc hướng về khớp chung. Quay bánh theo quãng đường riêng chia bán kính. Xích phụ không được chạm ray.
 - Kiểm tra khi đứng yên, chạy tiến, lùi và qua cua chữ S nhỏ nhất của tuyến. Chụp từ trên để thấy khe hở, kiểm tra mặt bên để thấy bánh tiếp xúc ray. Điều chỉnh khoảng hở nếu góc thân hoặc bậc va nhau.
-- So sánh ảnh Three.js với từng mặt bên và toàn cảnh. Ghi số tam giác, lệnh vẽ, dung lượng và FPS trên thiết bị thử. Các số đo ở đây chưa được kiểm chứng bằng mô hình 3D.
+- So sánh ảnh Three.js với từng mặt bên và toàn cảnh. Ghi số tam giác, lệnh vẽ, dung lượng và FPS trên thiết bị thử. Xem [mô hình Three.js, ảnh đối chiếu và kết quả kiểm thử](../../train/README.md).

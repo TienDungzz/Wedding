@@ -2,6 +2,11 @@
 
 ## 2026-12-31
 
+- Ghi nhận người dùng duyệt [đầu máy V3](art/engine/v3/README.md) sau khi nâng tấm chắn ở `79f4336`. Giữ nguyên GLB đã duyệt.
+- Phase 4.1 — Dựng [toa khách](art/train/README.md), ghép hai đoàn đỏ và ngà trên tuyến, thêm giá chuyển, trục bánh và móc nối. Kiểm tra kích thước và khoảng hở khi đổi chiều.
+- Phase 4.2 — Dựng nhà ga, nhân vật, cảnh dã ngoại, cầu mưa thu, cầu hôn, cổng hoa và đôi nhẫn. Chuẩn bị trước cảnh kế tiếp. Hiển thị thiệp HTML nếu mô hình không tải được.
+- Phase 4.3 — Lưu [18 ảnh kiểm tra](art/phase4/README.md) và ghi khác biệt với mockup. Tách hẳn cảnh sau ga khỏi đường tàu.
+
 - Nâng mép dưới tấm chắn đầu tàu V3 thêm 0,06 lần đường kính bánh chủ động. Đã đo [khoảng hở trên GLB](art/engine/v3/clearance.png) tại tâm và phía trên hai ray.
 - Chỉnh tấm chắn trước đầu tàu V3 thành 9 nan dẹt, viền dưới chữ V nông và khung đỡ. Đã kiểm tra khe hở và khoảng sáng trên GLB, chụp lại [ảnh trước và sau](art/engine/v3/pilot.png).
 - Sửa lỗi lệch tiến trình khi xoay màn hình, kể cả khi mở ảnh hoặc đọc thiệp. Bổ sung kiểm thử dọc – ngang – dọc ở sáu chương sau khi xuống ga.

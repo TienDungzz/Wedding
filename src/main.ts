@@ -1,23 +1,39 @@
+import { steam, contact } from "./light";
 import { journeyAt, starts } from "./journey";
 import { invitation } from "./invitation";
 import * as T from "three";
-import { createStage, stationFacade } from "./stage";
+import { createStage } from "./stage";
+import { stationFacade } from "./station";
 import { controls } from "./controls";
-import { route, station, spacing } from "./path";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import { loadFleet } from "./fleet";
+import { route, station } from "./path";
 const scene = new T.Scene(),
   camera = new T.PerspectiveCamera(40, 1, 0.1, 110);
 const output = document.querySelector("output")!;
 const canvas = document.querySelector("canvas")!;
 const renderer = new T.WebGLRenderer({ canvas, alpha: true });
-scene.fog = new T.FogExp2(0xffefd2, 0.032);
-scene.add(new T.HemisphereLight(0xfff5ec, 0xad9285, 1.65));
-const sun = new T.DirectionalLight(0xffedc2, 2.45);
-sun.position.set(5, 9, 4);
-scene.add(sun);
-const pi = Math.PI,
-  gold = 0xe6ad50,
-  dark = 0x251f27,
-  light = 0xffefa9;
+const paths = [route(-1), route(1)];
+const trains = await loadFleet(scene, paths);
+const clouds = trains.map((train) => {
+  for (const { pivot } of train.cars) contact(pivot, 10, 1.94, -0.157);
+  return steam(train.group);
+});
+const env = new RoomEnvironment();
+const pmrem = new T.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(env, 0.025).texture;
+scene.environmentIntensity = 0.49;
+pmrem.dispose();
+env.dispose();
+renderer.toneMapping = T.ACESFilmicToneMapping;
+scene.fog = new T.Fog(0xffeed2, 20, 65);
+scene.add(new T.HemisphereLight(0xffeedb, 0xefad72, 0.8));
+const sun = new T.DirectionalLight(0xffe2ba, 2.8);
+sun.position.set(8, 7, 4);
+const back = new T.DirectionalLight(0xffbc65, 3.4);
+back.position.set(-1, 3, -4);
+scene.add(sun, back);
+const pi = Math.PI;
 const shapes = {
   box: new T.BoxGeometry(),
   tube: new T.CylinderGeometry(0.5, 0.5, 1, 20),
@@ -50,9 +66,9 @@ function part(
   batches.get(key)!.push({ node, color });
   return node;
 }
-function compile(root: T.Group, dynamic = false) {
+function compile(root: T.Group) {
   root.updateMatrixWorld();
-  const updates: Array<() => void> = [];
+
   for (const [key, list] of batches) {
     const mesh = new T.InstancedMesh(
       shapes[key],
@@ -62,18 +78,9 @@ function compile(root: T.Group, dynamic = false) {
     mesh.frustumCulled = false;
     list.forEach(({ color }, i) => mesh.setColorAt(i, new T.Color(color)));
     scene.add(mesh);
-    updates.push(() => {
-      list.forEach(({ node }, i) => mesh.setMatrixAt(i, node.matrixWorld));
-      mesh.instanceMatrix.needsUpdate = true;
-    });
+    list.forEach(({ node }, i) => mesh.setMatrixAt(i, node.matrixWorld));
   }
   batches.clear();
-  function update() {
-    root.updateMatrixWorld();
-    updates.forEach((f) => f());
-  }
-  update();
-  return dynamic ? update : () => {};
 }
 let seed = 77;
 function random() {
@@ -109,8 +116,42 @@ function bridge(path: ReturnType<typeof route>) {
     if (Math.abs(u) > 2.15) part(g, "box", 0x99836d, 0, -4, 0, 0.28, 2, 1.86);
   }
 }
+function riverBanks() {
+  for (const side of [-1, 1]) {
+    for (let i = 0; i < 114; i++) {
+      const x = i * 0.56 - 35;
+      const z = side * (8.44 + 2.45 * random());
+      const height = 1.4 + random() * 4.25;
+      part(
+        land,
+        "ball",
+        i % 2 ? 0x4c693e : 0x809449,
+        x,
+        -3.82,
+        z,
+        4.1,
+        height,
+        3.1,
+      );
+      for (let j = 0; j < 7; j++) {
+        const w = 0.178 + random() * 0.33;
+        part(
+          land,
+          "leaf",
+          j % 5 ? 0xfffae9 : 0xf7cf72,
+          x + random() - 0.5,
+          -3.82 + height * 0.45 + random() * 0.28,
+          z - side * random() * 0.49,
+          w,
+          w,
+          w,
+        );
+      }
+    }
+  }
+}
 function garden() {
-  part(land, "box", 0x739e99, 0, -4.45, 0, 78, 0.3, 76);
+  part(land, "box", 0x479b94, 0, -4.45, 0, 78, 0.3, 76);
   for (let i = 0; i < 105; i++) {
     const x = random() * 64 - 32,
       z = (random() > 0.5 ? 1 : -1) * (14 + random() * 16);
@@ -169,8 +210,9 @@ function garden() {
       0.09,
     );
 }
-const paths = [route(-1), route(1)];
+
 paths.forEach(bridge);
+riverBanks();
 garden();
 compile(land);
 const platform = new T.Mesh(
@@ -182,114 +224,25 @@ scene.add(platform);
 const hall = stationFacade(scene);
 hall.rotation.y = -pi / 2;
 hall.position.set(paths[0](station).position.x + 4, 0, 0);
-const renderStage = createStage();
-const fleet = new T.Group();
-function wheels(g: T.Group, engine: boolean) {
-  const spin: T.Group[] = [],
-    rods: T.Object3D[] = [];
-  for (const s of [-1, 1]) {
-    for (const x of [-1, 0, 1]) {
-      const hub = new T.Group();
-      hub.position.set(x, 0.425, s * 0.49);
-      g.add(hub);
-      spin.push(hub);
-      part(hub, "tube", dark, 0, 0, 0, 0.82, 0.15, 0.82, pi / 2);
-      part(hub, "tube", gold, 0, 0, s * 0.085, 0.72, 0.04, 0.72, pi / 2);
-      part(hub, "tube", 0x53232c, 0, 0, s * 0.11, 0.62, 0.04, 0.62, pi / 2);
-      for (let i = 0; i < 6; i++)
-        part(
-          hub,
-          "box",
-          gold,
-          0,
-          0,
-          s * 0.14,
-          0.62,
-          0.035,
-          0.03,
-          0,
-          (i * pi) / 6,
-        );
-      part(hub, "tube", gold, 0, 0, s * 0.16, 0.17, 0.09, 0.17, pi / 2);
-    }
-    if (engine)
-      rods.push(part(g, "box", 0xecc589, 0, 0.42, s * 0.72, 2.14, 0.09, 0.08));
-  }
-  return (d: number) => {
-    const a = -d / 0.41;
-    spin.forEach((h) => (h.rotation.z = a));
-    rods.forEach((r) => {
-      r.position.x = 0.22 * Math.cos(a);
-      r.position.y = 0.425 + 0.22 * Math.sin(a);
-    });
-  };
+const stage = createStage(scene.environment);
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
+let weatherFrame = 0;
+let pending: WebGLSync | null = null;
+const gl = canvas.getContext("webgl2")!;
+
+// Leave the GPU queue free for input, especially when using a software renderer.
+function animateWeather(progress: number, ms: number) {
+  if (
+    progress < starts.rain ||
+    progress >= starts.ceremony ||
+    reduceMotion.matches
+  )
+    return false;
+  if (ms - weatherFrame < 50) return false;
+  return (
+    !pending || gl.getSyncParameter(pending, gl.SYNC_STATUS) === gl.SIGNALED
+  );
 }
-function engine(g: T.Group, c: number) {
-  part(g, "tube", c, 0.47, 1.4, 0, 1.02, 2.08, 1.02, 0, pi / 2);
-  for (const x of [-0.45, 0.1, 0.84, 1.5])
-    part(g, "tube", gold, x, 1.4, 0, 1.07, 0.065, 1.07, 0, pi / 2);
-  for (const [x, r, col] of [
-    [1.56, 0.99, dark],
-    [1.62, 0.56, gold],
-    [1.69, 0.41, light],
-  ])
-    part(g, "tube", col, x, 1.4, 0, r, 0.12, r, 0, pi / 2);
-  for (const [x, y, r, h, col] of [
-    [1.12, 2.12, 0.31, 0.65, dark],
-    [1.12, 2.46, 0.46, 0.12, gold],
-    [1.12, 2.56, 0.47, 0.12, dark],
-    [0.44, 1.97, 0.32, 0.29, gold],
-    [-0.14, 2, 0.33, 0.36, gold],
-  ])
-    part(g, "tube", col, x, y, 0, r, h, r);
-  part(g, "box", c, -1, 1.55, 0, 1.03, 1.32, 1.24);
-  for (let i = -4; i <= 4; i++)
-    part(g, "box", gold, 1.72, 0.55, i * 0.14, 0.054, 0.79, 0.05, 0, 0.57);
-}
-function vehicle(c: number, isEngine: boolean) {
-  const g = new T.Group();
-  fleet.add(g);
-  const x = isEngine ? -1 : 0,
-    w = isEngine ? 1.22 : 3.26;
-  part(g, "box", dark, 0, 0.82, 0, 3.29, 0.21, 1.32);
-  part(g, "box", gold, 0, 0.93, 0, 3.32, 0.055, 1.36);
-  if (isEngine) engine(g, c);
-  else part(g, "box", c, 0, 1.56, 0, 3.15, 1.28, 1.27);
-  part(g, "box", gold, x, 2.2, 0, w, 0.09, 1.47);
-  part(g, "box", dark, x, 2.32, 0, w + 0.06, 0.18, 1.51);
-  part(g, "ball", dark, x, 2.39, 0, w, 0.21, 1.46);
-  for (const s of [-1, 1]) {
-    part(g, "box", gold, x, 1.18, s * 0.642, w - 0.15, 0.05, 0.04);
-    for (let i = 0; i < (isEngine ? 2 : 6); i++) {
-      const a = x + (i - (isEngine ? 0.5 : 2.5)) * 0.49;
-      part(g, "box", gold, a, 1.75, s * 0.644, 0.43, 0.64, 0.055);
-      part(g, "box", light, a, 1.75, s * 0.68, 0.34, 0.53, 0.05);
-      part(g, "box", dark, a, 1.85, s * 0.71, 0.35, 0.04, 0.03);
-    }
-  }
-  const rotate = wheels(g, isEngine);
-  const smoke = isEngine
-    ? Array.from({ length: 12 }, () =>
-        part(g, "ball", 0xfff4dd, 0, 0, 0, 1, 1, 1),
-      )
-    : [];
-  return (p: ReturnType<ReturnType<typeof route>>, d: number, t: number) => {
-    g.position.copy(p.position);
-    g.rotation.y = p.yaw;
-    rotate(d);
-    smoke.forEach((n, i) => {
-      const u = (i / 12 + t * 0.42) % 1;
-      n.position.set(1.12 - 3 * u * u, 2.62 + u * 1.94, 0.18 * Math.sin(9 * u));
-      n.scale.setScalar((0.15 + u) * Math.min(1, 6 * (1 - u)));
-    });
-  };
-}
-const trains = [0x81192f, 0xffefd0].map((c) => [
-  vehicle(c, true),
-  vehicle(c, false),
-  vehicle(c, false),
-]);
-const update = compile(fleet, true);
 let auto = false,
   dual = false,
   orbit = false,
@@ -368,6 +321,7 @@ function showChapter(state: State) {
   const { chapter } = state;
   if (panel.dataset.chapter === chapter) return;
   panel.dataset.chapter = chapter;
+  stage.preload(chapter);
   panel.scrollTop = 0;
   showPhoto(chapter);
   const paper = !state.trains.length;
@@ -390,6 +344,7 @@ function showChapter(state: State) {
   panel.querySelector("footer p")!.textContent = paper
     ? "Cuộn để tiếp tục hành trình"
     : "Cuộn hoặc vuốt để theo tàu";
+  if (chapter === "ending") panel.querySelector("footer p")!.textContent = "";
 }
 
 function stopAuto() {
@@ -411,7 +366,18 @@ function render(ms: number) {
       ? renderedProgress
       : Math.min(1, Math.max(0, scrollY / max));
   if (scrollY !== restoredY) restoredY = -1;
-  if (!demo && !resized && progress === renderedProgress) return;
+  if (
+    !demo &&
+    !resized &&
+    progress === renderedProgress &&
+    !animateWeather(progress, ms)
+  )
+    return;
+  if (pending) {
+    gl.deleteSync(pending);
+    pending = null;
+  }
+  weatherFrame = ms;
   resized = false;
   renderedProgress = progress;
   const state = journeyAt(demo ? starts.arrival : progress);
@@ -423,49 +389,62 @@ function render(ms: number) {
       : Math.min(1, (starts.meeting - state.progress) / 0.012),
   );
   if (!state.trains.length) {
-    const people = renderStage(renderer, state, camera.aspect);
-    recordStats(progress, ms, people);
+    renderPeople(state, progress, ms);
     return;
   }
   const d = demo ? 12 + progress * 36 : state.trains[0];
-  trains.forEach((cars, i) =>
-    cars.forEach((move, j) => {
-      const offset = (demo ? d - i * 0.6 : state.trains[i]) - spacing * j;
-      move(paths[i](offset), offset, demo ? ms / 1000 : d / 5);
-    }),
+  trains.forEach((train, i) =>
+    train.place(demo ? d - i * 0.6 : state.trains[i]),
   );
-  update();
+  for (const update of clouds) update(demo ? ms / 1000 : d / 5);
   positionCamera(d, state, dt);
   renderer.render(scene, camera);
   recordStats(progress, ms);
 }
 
+function renderPeople(state: State, progress: number, ms: number) {
+  const animated = state.chapter === "rain" || state.chapter === "proposal";
+  const time = animated ? ms / 1000 : state.local * 3;
+  const people = stage.show(
+    renderer,
+    state,
+    camera.aspect,
+    reduceMotion.matches ? 0 : time,
+  );
+  if (animated && !reduceMotion.matches)
+    pending = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
+  recordStats(progress, ms, people);
+}
+
 function positionCamera(d: number, state: State, dt: number) {
-  const target = paths[0](d).position;
-  target.y = 1.18;
-  target.x -= 1;
-  if (dual || !demo) {
-    target.z = (paths[0](d).position.z + paths[1](d).position.z) / 2;
-    target.y = 0.2;
-  }
+  const target = paths[0](d - 1.1).position;
+  const reveal = demo
+    ? Number(dual)
+    : T.MathUtils.smoothstep(state.progress, 0, 0.13);
+  target.y = 1.15 + reveal * 0.22;
+  target.z += 3.3 * reveal;
+  target.x -= reveal * 2.3;
+  trains[1].group.visible = reveal > 0.45;
   if (orbit) angle += dt * 0.55;
-  const a = !demo ? state.camera.angle : orbit ? angle : dual ? -pi / 2 : 0.55;
-  camera.fov = camera.aspect < 1 ? 72 : 40;
+  const a = demo ? (orbit ? angle : dual ? -pi / 2 : 0.52) : state.camera.angle;
+  camera.fov = camera.aspect < 1 ? 65 : 39;
+  const halfWidth =
+    Math.tan(T.MathUtils.degToRad(camera.fov / 2)) * camera.aspect;
+  const r = T.MathUtils.lerp(
+    Math.min(6.35, 4.45 / halfWidth),
+    Math.max(16, 6.6 / halfWidth),
+    reveal,
+  );
+  camera.fov = T.MathUtils.lerp(
+    T.MathUtils.radToDeg(2 * Math.atan(4.45 / r / camera.aspect)),
+    camera.fov,
+    reveal,
+  );
   camera.updateProjectionMatrix();
-  const r = !demo
-    ? Math.max(state.camera.radius, 9.8 / camera.aspect)
-    : dual
-      ? Math.max(13, 9.8 / camera.aspect)
-      : Math.max(10, 4.6 / camera.aspect);
+  const elevation = demo ? (dual ? 0.64 : 0.23) : state.camera.elevation;
   camera.position
     .copy(target)
-    .add(
-      new T.Vector3(
-        Math.sin(a) * r,
-        r * (!demo ? state.camera.elevation : dual ? 0.64 : 0.29),
-        Math.cos(a) * r,
-      ),
-    );
+    .add(new T.Vector3(Math.sin(a) * r, r * elevation, Math.cos(a) * r));
   camera.lookAt(target);
 }
 
@@ -473,7 +452,7 @@ function recordStats(progress: number, ms: number, people = 0) {
   const { calls, triangles } = renderer.info.render;
   output.dataset.stats = JSON.stringify({
     people,
-    cars: people ? 0 : trains.flat().length,
+    cars: people ? 0 : trains.reduce((n, train) => n + train.cars.length, 0),
     calls,
     triangles,
     progress,

@@ -39,6 +39,7 @@ export function journeyAt(value: number) {
   const start = starts[chapter];
   const end = starts[chapters[index + 1]] ?? 1;
   const distance = 12 + 36 * ease(progress, starts.arrival, bend.stop);
+  const reveal = ease(progress, 0, 0.13);
   const turn = ease(progress, bend.enter, bend.exit);
   const zoom = ease(progress, starts.ending, 1);
   return {
@@ -50,8 +51,9 @@ export function journeyAt(value: number) {
     people: progress < starts.meeting ? 0 : 2,
     camera: {
       focus: chapter,
-      angle: -Math.PI / 2 + 0.28 * Math.sin(Math.PI * turn),
-      elevation: 1.05 - 0.12 * turn,
+      angle:
+        0.52 - (0.52 + Math.PI / 2) * reveal + 0.28 * Math.sin(Math.PI * turn),
+      elevation: 0.23 + 0.42 * reveal - 0.12 * turn,
       radius: 15 - 2 * turn - 7 * zoom,
     },
   };
