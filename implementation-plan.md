@@ -1,6 +1,6 @@
 # Kế hoạch triển khai Wedding — The Journey to Us
 
-**Phase 4 hoàn tất ngày 2026-12-31** — Người dùng đã duyệt cả 17 trang của [bộ mockup V04](art/references/story-v04/review.pdf). Đã kiểm chứng dữ liệu thiệp và tiến trình tám chương.
+**Phase 4 · Đang duyệt phong cảnh** — Người dùng đã duyệt cả 17 trang của [bộ mockup V04](art/references/story-v04/review.pdf). Đã kiểm chứng dữ liệu thiệp và tiến trình tám chương.
 
 **Trạng thái** — Đã chọn ý tưởng chuyến tàu với hôn nhân là đích đến. Đã dựng [tám chương trong Three.js](art/phase4/README.md) với đầu máy V3 đã duyệt. Phase 0 còn thiếu vé HTML và luồng mở thiệp.
 
@@ -76,9 +76,9 @@ Mốc chất lượng đặt ra là 8/10 so với vé v03. Người dùng đã d
 - [x] 4.2 Tích hợp các mùa, mưa thu, đom đóm và cổng hoa. Tải trước cảnh kế tiếp, tái sử dụng cây và thanh tà vẹt.
   - 2026-12-31 — Đã kiểm tra cảnh mùa hè, cầu mưa, đom đóm và cổng hoa trong Chromium. Chuẩn bị sẵn cảnh kế tiếp, vẽ cây và tà vẹt theo nhóm, giảm số khung hình khi dừng cuộn.
 - [x] 4.3 Đối chiếu ảnh từng chặng với mockup ở khung dọc và ngang. Kiểm tra cận cảnh đôi nhẫn.
-  - 2026-12-31 — Chromium kiểm tra 390 × 844 → 844 × 390 → 390 × 844 ở cả sáu chương sau khi xuống ga. Giữ đúng chương, hai nhân vật và không có tàu, kể cả khi đang mở ảnh hoặc đọc thiệp. Đã [đối chiếu 18 ảnh](art/phase4/README.md) ở 1280 × 720 và 390 × 844, gồm cận cảnh hai nhẫn. Chưa có đánh giá mỹ thuật của người dùng cho các bản dựng mới.
+  - 2026-12-31 — Chromium kiểm tra 390 × 844 → 844 × 390 → 390 × 844 ở cả sáu chương sau khi xuống ga. Giữ đúng chương, hai nhân vật và không có tàu, kể cả khi đang mở ảnh hoặc đọc thiệp. Đã [đối chiếu 18 ảnh](art/phase4/README.md) ở 1280 × 720 và 390 × 844, gồm cận cảnh hai nhẫn. Người dùng đánh giá phong cảnh ở bản đầu chưa đạt. Đã cập nhật [phong cảnh V02](art/phase4/README.md) và kiểm tra thêm 10 mốc từ vé tới ga ở 390 × 844. Bản chỉnh đang chờ đánh giá mỹ thuật.
 
-**Kiểm chứng Phase 4** — 22/22 kiểm thử đạt và build thành công. Chromium đã thử cuộn xuôi, ngược, bỏ qua, xem lại và xoay màn hình. Khi tắt WebGL hoặc trả về HTTP 404 cho toa khách, thiệp HTML vẫn hiển thị lịch và liên kết bản đồ.
+**Kiểm chứng Phase 4** — 23/23 kiểm thử đạt và build thành công. Chromium đã thử cuộn xuôi, ngược, bỏ qua, xem lại và xoay màn hình. Khi tắt WebGL hoặc trả về HTTP 404 cho toa khách, thiệp HTML vẫn hiển thị lịch và liên kết bản đồ.
 
 **Đạt khi** — Tàu chỉ xuất hiện ở vé và cảnh đến ga. Từ khi hai người bước xuống, tất cả góc máy và giao diện phụ đều không còn tàu, kể cả khi thay đổi tỷ lệ màn hình.
 

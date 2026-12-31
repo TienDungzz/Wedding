@@ -1,18 +1,17 @@
+import { backdrop, nursery } from "./garden";
+import { masonry, meadow, paving, randomStream, water } from "./surfaces";
 import { aura } from "./light";
 import * as T from "three";
 import {
   group,
   part,
-  limb,
   batch,
+  flower,
   ball,
-  bud,
   cylinder,
   ring,
-  flower,
   ivory,
   wine,
-  pine,
   gold,
 } from "./model";
 import { stationFacade } from "./station";
@@ -26,19 +25,6 @@ function arch(parent: T.Group) {
   const gate = group(parent, 0, 0, -0.74);
   for (const s of [-1, 1]) {
     part(gate, gold, s * 1.59, 1, 0, 0.086, 2, 0.086, cylinder);
-    for (let i = 0; i <= 14; i++) {
-      const a = (i * Math.PI) / 28;
-      const x = s * 1.59 * Math.cos(a),
-        y = 1.81 + 1.59 * Math.sin(a);
-      part(gate, pine, x, y, 0, 0.48, 0.426, 0.355, bud);
-      flower(gate, x, y, 0.158, 0.3);
-      flower(gate, x + 0.085 * s, y + 0.16, 0.175, 0.193);
-    }
-    for (let i = 0; i < 8; i++) {
-      const x = s * (1.59 + 0.07 * Math.sin(i * 2));
-      part(gate, pine, x, 0.233 * i, 0, 0.36, 0.41, 0.32, bud);
-      flower(gate, x, 0.233 * i, 0.152, 0.216);
-    }
     part(
       gate,
       gold,
@@ -87,7 +73,8 @@ function picnic(parent: T.Group) {
       ball,
     );
   }
-  const mill = group(parent, 4.55, 0.1, -8);
+  const mill = group(parent, 3.32, 0, -8);
+  part(mill, 0x55622f, 0, -0.29, 0, 5.2, 0.72, 2.28, ball);
   part(mill, ivory, 0, 0.94, 0, 0.95, 1.89, 0.95, cylinder);
   part(mill, wine, 0, 1.98, 0, 1.1, 0.72, 1.1, ball);
   for (let i = 0; i < 2; i++)
@@ -102,7 +89,7 @@ function rainBridge(parent: T.Group) {
       parent,
       i % 2 ? 0x796058 : 0x9b8075,
       0,
-      -0.077,
+      -0.088,
       i * 0.312,
       3.4,
       0.15,
@@ -134,142 +121,138 @@ function rainBridge(parent: T.Group) {
   }
 }
 
-function trees(parent: T.Group, autumn: boolean, s: number) {
-  for (let i = 0; i < 19; i++) {
-    const x = s * (3.94 + Math.abs(Math.sin(i * 29)) * 10);
-    const z = -1 - i * 0.57;
-    part(
-      parent,
-      autumn ? 0x9e603b : 0x577642,
-      x,
-      -0.32,
-      z,
-      4.64,
-      1.385,
-      4.9,
-      bud,
-    );
-    const h = 1.7 + 1.6 * Math.sin(i * 4) ** 2;
-    part(parent, 0x693821, x, h * 0.26, z, 0.19, h, 0.19, cylinder);
-    part(
-      parent,
-      autumn ? 0xb15025 : 0x35583b,
-      x,
-      h * 0.656,
-      z,
-      1.78,
-      h * 0.926,
-      1.82,
-      bud,
-    );
-    part(
-      parent,
-      autumn ? 0xe38b32 : 0x688045,
-      x + 0.25,
-      h * 0.75,
-      z,
-      1.39,
-      h * 0.754,
-      1.41,
-      bud,
-    );
-  }
-}
-
-function garden(parent: T.Group, chapter: Chapter) {
+function beds(parent: T.Scene, chapter: Chapter) {
   const autumn = chapter === "rain",
     summer = chapter === "summer";
-  for (const s of [-1, 1]) {
-    trees(parent, autumn, s);
-    for (let i = 0; i < 43; i++) {
-      const z = 2.52 - (i % 13) * 0.511;
-      const x =
-        s * (1.75 + Math.sin(i * 32) * 0.35 + Math.floor(i / 13) * 0.433);
-      const h = 0.26 + 0.42 * Math.sin(i * 1.71) ** 2;
-      part(
-        parent,
-        i % 3 ? 0x466336 : 0x688040,
-        x,
-        0.032,
-        z,
-        0.754,
-        h * 1.41,
-        0.66,
-        bud,
-      );
-      if (autumn) continue;
-      limb(parent, pine, [x, 0.079, z], [x, h, z], 0.025);
-      flower(
-        parent,
-        x,
-        h,
-        z,
-        summer ? 0.309 : 0.169,
-        summer ? 0xffb717 : ivory,
-      );
-    }
-  }
-}
-
-function hills(parent: T.Group, chapter: Chapter) {
   const night = chapter === "proposal";
-  const lake = night || chapter === "summer" || chapter === "rain";
-  const grass = night ? 0x394b36 : 0x82a44b;
-  const stone = 0xd6ab85;
-  part(parent, night ? 0x1c3357 : 0x4d969c, 0, -0.19, -4, 50, 0.15, 36);
-  for (let i = -8; i <= 8; i++) {
-    const height = 2.7 + 4 * Math.cos(i * 2.5) ** 2;
-    part(
-      parent,
-      lake ? 0x64814e : 0x567d52,
-      i * 2.5,
-      -0.19,
-      -12 + Math.sin(i) * 2,
-      7,
-      height,
-      5,
-      bud,
-    );
+  const garden = nursery(parent, night);
+  const random = randomStream(184);
+  for (const s of [-1, 1]) {
+    for (let i = 0; i < 17; i++) {
+      const x = s * (2.72 + random() * 7.2);
+      const h = 1.52 + random() * 2.21;
+      const z = -2.3 - random() * 3;
+      const kind = autumn ? "maple" : i % 3 ? "orchard" : "cypress";
+      garden.add(kind, x, -0.26, z, h * (kind === "cypress" ? 0.88 : 1.15), h);
+      garden.add("rose", x, -0.25, z + 0.28, 2.5, 1);
+    }
+    for (let i = 0; i < 64; i++) {
+      const z = 3.61 - random() * 6.3;
+      const x = s * ((autumn ? 1.88 : night ? 1.91 : 1.48) + random() * 2.4);
+      const h = 0.37 + random() ** 2 * 0.54;
+      garden.add(
+        summer && i % 3 ? "sunflower" : "rose",
+        x,
+        -0.17,
+        z,
+        h * 1.41,
+        h,
+      );
+    }
+    for (let i = 0; i < 16; i++) {
+      const x = s * ((summer || night ? 0.48 : 1.19) + random() * 1.67);
+      const z = 2.17 + random() * 1.46;
+      if (!autumn)
+        garden.add(
+          summer ? "sunflower" : "rose",
+          x,
+          -0.088,
+          z,
+          0.64,
+          0.26 + random() * 0.24,
+        );
+    }
   }
-  if (chapter === "rain") return;
-  part(
-    parent,
-    lake ? grass : stone,
-    0,
-    -0.144,
-    lake ? 2.84 : 0,
-    20,
-    0.285,
-    lake ? 8.74 : 13,
-  );
-  if (!lake)
-    for (let i = -10; i <= 7; i++)
-      part(parent, ivory, 0, 0.001, i * 0.5, 2.55, 0.002, 0.49);
-  if (night) {
-    for (const x of [-1.317, 1.421]) {
-      part(parent, gold, x, 0.231, 0.63, 0.205, 0.381, 0.209);
-      part(parent, 0xffba42, x, 0.231, 0.639, 0.212, 0.261, 0.22);
-      part(parent, 0x533327, x, 0.454, 0.63, 0.25, 0.12, 0.25, ball);
+  if (chapter === "ceremony" || chapter === "ending") garland(garden);
+  if (summer || night) wildflowers(parent, night);
+  garden.plant();
+}
+
+function wildflowers(scene: T.Scene, night: boolean) {
+  const plants = group(scene);
+  const random = randomStream(394);
+  for (let i = 0; i < 84; i++) {
+    const x = 3.8 * random() - 1.9,
+      z = 1.11 + random() * 3.64;
+    const w = 0.036 + random() ** 2 * 0.105;
+    const h = 0.027 + random() * 0.089;
+    part(plants, 0x425520, x, h / 2, z, 0.011, h, 0.011);
+    const head = flower(plants, x, h, z, w, night || i % 4 ? ivory : 0xf7b02d);
+    head.rotation.set(-0.23 - random() * 0.92, random() - 0.5, i * 0.68);
+  }
+  batch(plants);
+}
+
+function garland(garden: ReturnType<typeof nursery>) {
+  for (const s of [-1, 1]) {
+    for (let j = 0; j < 26; j++) {
+      const angle = (Math.max(0, j - 9) * Math.PI) / 32;
+      const y = j < 9 ? j * 0.205 : 1.81 + 1.59 * Math.sin(angle);
+      const w = 0.41 + 0.19 * Math.sin(2.79 * j) ** 2;
+      garden.add("rose", s * 1.59 * Math.cos(angle), y - w * 0.48, -0.67, w, w);
     }
   }
 }
 
-export function surroundings(parent: T.Object3D, chapter: Chapter) {
+function aisle(parent: T.Scene) {
+  const carpet = new T.Mesh(
+    new T.PlaneGeometry(2.17, 9),
+    new T.MeshStandardMaterial({ color: 0xffe8c3 }),
+  );
+  carpet.rotation.x = -Math.PI / 2;
+  carpet.position.set(0, 0.005, 1.7);
+  parent.add(carpet);
+  const frame = group(parent);
+  for (const s of [-1, 1]) {
+    part(frame, gold, s * 1.06, 0.007, 1.71, 0.035, 0.005, 9);
+    for (const z of [-1.84, -0.17, 1.246, 2.424, 3.77]) {
+      const x = s * 1.24;
+      part(frame, gold, x, 0.151, z, 0.185, 0.295, 0.185);
+      part(frame, 0xffffad, x, 0.165, z, 0.189, 0.208, 0.19);
+      part(frame, gold, x, 0.313, z, 0.219, 0.092, 0.212, ball);
+      aura(parent, x, 0.169, z + 0.109, 0.93, 0xffc460);
+    }
+  }
+  batch(frame);
+}
+
+function landscape(parent: T.Scene, chapter: Chapter) {
+  backdrop(parent, chapter);
+  const night = chapter === "proposal";
+  const summer = chapter === "summer";
+  if (night || summer || chapter === "rain") {
+    water(parent, -0.124, false, night);
+    if (chapter === "rain") paving(parent, 3.3, 12, -1, masonry(true));
+    else paving(parent, 19, 8, 2.59, meadow(night));
+  } else paving(parent, 22, 13, 0, masonry());
+  if (chapter === "ceremony" || chapter === "ending") aisle(parent);
+  beds(parent, chapter);
+}
+
+function lanterns(parent: T.Group) {
+  for (const x of [-1.18, 1.215]) {
+    part(parent, gold, x, 0.231, 0.63, 0.205, 0.381, 0.209);
+    part(parent, 0xffba42, x, 0.231, 0.639, 0.212, 0.261, 0.22);
+    part(parent, 0x533327, x, 0.454, 0.63, 0.25, 0.12, 0.25, ball);
+  }
+}
+
+export function surroundings(parent: T.Scene, chapter: Chapter) {
   const set = group(parent);
-  hills(set, chapter);
-  garden(set, chapter);
+  landscape(parent, chapter);
+  if (chapter === "proposal") lanterns(set);
   if (chapter === "summer") picnic(set);
   if (chapter === "rain") rainBridge(set);
   if (chapter === "ceremony" || chapter === "ending") arch(set);
   batch(set);
   if (["meeting", "ceremony", "ending"].includes(chapter)) {
     const station = stationFacade(parent);
-    station.position.z = -4.5;
+    station.position.z = -5.6;
+    station.scale.setScalar(0.78);
   }
   if (chapter === "proposal") {
-    for (const x of [-1.317, 1.421])
-      aura(parent, x, 0.23, 0.79, 1.14, 0xffa72c);
-    aura(parent, -1.94, 3.41, -5, 2.85, 0xffe3ac);
+    for (const x of [-1.18, 1.215]) aura(parent, x, 0.23, 0.79, 1.14, 0xffa72c);
+    aura(parent, -1.76, 3.18, -5, 2.85, 0xffe3ac);
     const moon = new T.Mesh(
       ball,
       new T.MeshBasicMaterial({
@@ -278,7 +261,7 @@ export function surroundings(parent: T.Object3D, chapter: Chapter) {
         fog: false,
       }),
     );
-    moon.position.set(-1.94, 3.41, -5);
+    moon.position.set(-1.76, 3.18, -5);
     moon.scale.setScalar(0.816);
     parent.add(moon);
   }

@@ -7,7 +7,9 @@ const browser = await chromium.launch({
   executablePath: process.env.CHROME || "/usr/bin/chromium",
   args: ["--enable-unsafe-swiftshader"],
 });
-const folder = process.env.FRAMES || "art/phase4";
+const folder =
+  process.env.FRAMES ||
+  (process.env.TRANSITIONS ? "art/phase4/transitions" : "art/phase4");
 mkdirSync(folder, { recursive: true });
 async function measure(page) {
   const fps = await page.evaluate(async () => {
@@ -33,16 +35,17 @@ async function capture(width, height) {
     reducedMotion: "reduce",
     viewport: { width, height },
   });
-  page.on("console", (m) => {
-    if (m.type() === "error") console.log(m.text());
-  });
   const errors = [];
+  page.on("console", (m) => {
+    if (m.type() === "error") errors.push(m.text());
+  });
   page.on("pageerror", (error) => errors.push(error));
   await page.goto(server.resolvedUrls.local[0]);
   await page.waitForSelector("section[data-chapter]");
-  for (const [i, p] of [
-    0, 0.18, 0.34, 0.42, 0.53, 0.64, 0.74, 0.86, 1,
-  ].entries()) {
+  const progress = process.env.TRANSITIONS
+    ? [0, 0.021, 0.04, 0.056, 0.063, 0.08, 0.11, 0.21, 0.26, 0.32]
+    : [0, 0.18, 0.34, 0.42, 0.53, 0.64, 0.74, 0.86, 1];
+  for (const [i, p] of progress.entries()) {
     await page.evaluate(
       (p) =>
         scrollTo(0, p * (document.documentElement.scrollHeight - innerHeight)),
@@ -74,7 +77,7 @@ async function capture(width, height) {
   await page.close();
 }
 try {
-  await capture(1280, 720);
+  if (!process.env.TRANSITIONS) await capture(1280, 720);
   await capture(390, 844);
 } finally {
   await browser.close();

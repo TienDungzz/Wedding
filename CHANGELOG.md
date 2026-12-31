@@ -2,6 +2,9 @@
 
 ## 2026-12-31
 
+- Chỉnh [phong cảnh Phase 4](art/phase4/README.md) theo phản hồi về bản đầu. Thêm núi trời theo mùa, cây hoa, lòng suối, vòm cầu đá, mái ngói và đèn sân ga. Camera nâng qua ống khói để lộ tàu ngà. Giữ nguyên GLB đầu máy V3 và toa khách.
+- Chụp lại 18 ảnh dọc và ngang, thêm 10 mốc chuyển góc máy trên điện thoại. Bài kiểm tra ảnh báo lỗi khi Chromium ghi lỗi kết xuất. Thêm kiểm thử đường bay của đom đóm qua 240 bước để tránh nhảy vị trí trước mặt nhân vật.
+
 - Ghi nhận người dùng duyệt [đầu máy V3](art/engine/v3/README.md) sau khi nâng tấm chắn ở `79f4336`. Giữ nguyên GLB đã duyệt.
 - Phase 4.1 — Dựng [toa khách](art/train/README.md), ghép hai đoàn đỏ và ngà trên tuyến, thêm giá chuyển, trục bánh và móc nối. Kiểm tra kích thước và khoảng hở khi đổi chiều.
 - Phase 4.2 — Dựng nhà ga, nhân vật, cảnh dã ngoại, cầu mưa thu, cầu hôn, cổng hoa và đôi nhẫn. Chuẩn bị trước cảnh kế tiếp. Hiển thị thiệp HTML nếu mô hình không tải được.

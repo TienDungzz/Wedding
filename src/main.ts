@@ -1,3 +1,4 @@
+import { valley } from "./valley";
 import { steam, contact } from "./light";
 import { journeyAt, starts } from "./journey";
 import { invitation } from "./invitation";
@@ -26,7 +27,7 @@ scene.environmentIntensity = 0.49;
 pmrem.dispose();
 env.dispose();
 renderer.toneMapping = T.ACESFilmicToneMapping;
-scene.fog = new T.Fog(0xffeed2, 20, 65);
+scene.fog = new T.Fog(0xffe0b9, 17, 86);
 scene.add(new T.HemisphereLight(0xffeedb, 0xefad72, 0.8));
 const sun = new T.DirectionalLight(0xffe2ba, 2.8);
 sun.position.set(8, 7, 4);
@@ -34,187 +35,7 @@ const back = new T.DirectionalLight(0xffbc65, 3.4);
 back.position.set(-1, 3, -4);
 scene.add(sun, back);
 const pi = Math.PI;
-const shapes = {
-  box: new T.BoxGeometry(),
-  tube: new T.CylinderGeometry(0.5, 0.5, 1, 20),
-  ball: new T.IcosahedronGeometry(0.5, 1),
-  leaf: new T.IcosahedronGeometry(0.5, 0),
-};
-const batches = new Map<
-  keyof typeof shapes,
-  { node: T.Object3D; color: number }[]
->();
-function part(
-  parent: T.Object3D,
-  key: keyof typeof shapes,
-  color: number,
-  x: number,
-  y: number,
-  z: number,
-  w: number,
-  h: number,
-  d: number,
-  rx = 0,
-  rz = 0,
-) {
-  const node = new T.Object3D();
-  node.position.set(x, y, z);
-  node.scale.set(w, h, d);
-  node.rotation.set(rx, 0, rz);
-  parent.add(node);
-  if (!batches.has(key)) batches.set(key, []);
-  batches.get(key)!.push({ node, color });
-  return node;
-}
-function compile(root: T.Group) {
-  root.updateMatrixWorld();
-
-  for (const [key, list] of batches) {
-    const mesh = new T.InstancedMesh(
-      shapes[key],
-      new T.MeshLambertMaterial(),
-      list.length,
-    );
-    mesh.frustumCulled = false;
-    list.forEach(({ color }, i) => mesh.setColorAt(i, new T.Color(color)));
-    scene.add(mesh);
-    list.forEach(({ node }, i) => mesh.setMatrixAt(i, node.matrixWorld));
-  }
-  batches.clear();
-}
-let seed = 77;
-function random() {
-  seed = (seed * 16807) % 2147483647;
-  return seed / 2147483647;
-}
-const land = new T.Group();
-function bridge(path: ReturnType<typeof route>) {
-  for (let i = -80; i < station * 4 + 8; i++) {
-    const d = i * 0.25 + 0.125,
-      p = path(d),
-      g = new T.Group();
-    g.position.copy(p.position);
-    g.rotation.y = p.yaw;
-    land.add(g);
-    part(g, "box", 0x634838, 0, -0.09, 0, 0.16, 0.1, 1.42);
-    for (const s of [-1, 1])
-      part(g, "box", 0x52484a, 0, -0.02, s * 0.47, 0.27, 0.07, 0.08);
-    const u = ((d + 20) % 5) - 2.5,
-      h = 3.15 - Math.sqrt(Math.max(0, 4.84 - u * u));
-    part(
-      g,
-      "box",
-      i % 3 ? 0xc6ad8a : 0xbda583,
-      0,
-      -0.22 - h / 2,
-      0,
-      0.29,
-      h,
-      1.9,
-    );
-    part(g, "box", 0xe0c7a3, 0, -0.21, 0, 0.27, 0.16, 2.04);
-    if (Math.abs(u) > 2.15) part(g, "box", 0x99836d, 0, -4, 0, 0.28, 2, 1.86);
-  }
-}
-function riverBanks() {
-  for (const side of [-1, 1]) {
-    for (let i = 0; i < 114; i++) {
-      const x = i * 0.56 - 35;
-      const z = side * (8.44 + 2.45 * random());
-      const height = 1.4 + random() * 4.25;
-      part(
-        land,
-        "ball",
-        i % 2 ? 0x4c693e : 0x809449,
-        x,
-        -3.82,
-        z,
-        4.1,
-        height,
-        3.1,
-      );
-      for (let j = 0; j < 7; j++) {
-        const w = 0.178 + random() * 0.33;
-        part(
-          land,
-          "leaf",
-          j % 5 ? 0xfffae9 : 0xf7cf72,
-          x + random() - 0.5,
-          -3.82 + height * 0.45 + random() * 0.28,
-          z - side * random() * 0.49,
-          w,
-          w,
-          w,
-        );
-      }
-    }
-  }
-}
-function garden() {
-  part(land, "box", 0x479b94, 0, -4.45, 0, 78, 0.3, 76);
-  for (let i = 0; i < 105; i++) {
-    const x = random() * 64 - 32,
-      z = (random() > 0.5 ? 1 : -1) * (14 + random() * 16);
-    part(
-      land,
-      "ball",
-      i % 2 ? 0x849950 : 0x667e48,
-      x,
-      -5,
-      z,
-      11,
-      6 + random() * 4,
-      9,
-    );
-    const h = 2 + random() * 5;
-    part(land, "tube", 0x644428, x, -1, z, 0.24, 4, 0.24);
-    part(land, "ball", i % 2 ? 0x405f36 : 0x577436, x, 1, z, 1.7, h, 1.7);
-    if (i % 3 === 0)
-      for (let j = 0; j < 13; j++)
-        part(
-          land,
-          "leaf",
-          0xfffbea,
-          x + random() * 2 - 1,
-          2 + random(),
-          z + random() * 2 - 1,
-          0.9,
-          0.7,
-          0.9,
-        );
-  }
-  for (let i = 0; i < 60; i++) {
-    const a = (i * pi) / 30;
-    part(
-      land,
-      "ball",
-      0x68825c,
-      45 * Math.sin(a),
-      -5,
-      45 * Math.cos(a),
-      23,
-      15 + random() * 15,
-      22,
-    );
-  }
-  for (let i = 0; i < 220; i++)
-    part(
-      land,
-      "leaf",
-      0xd4e7cd,
-      random() * 60 - 30,
-      -4.29,
-      random() * 14 - 7,
-      random() * 2,
-      0.04,
-      0.09,
-    );
-}
-
-paths.forEach(bridge);
-riverBanks();
-garden();
-compile(land);
+valley(scene, paths);
 const platform = new T.Mesh(
   new T.BoxGeometry(5, 0.42, 13),
   new T.MeshLambertMaterial({ color: 0xe5ccab }),
@@ -421,10 +242,10 @@ function positionCamera(d: number, state: State, dt: number) {
   const reveal = demo
     ? Number(dual)
     : T.MathUtils.smoothstep(state.progress, 0, 0.13);
-  target.y = 1.15 + reveal * 0.22;
+  target.y = 1.23 + reveal * (camera.aspect > 1 ? 1.55 : 0.23);
   target.z += 3.3 * reveal;
   target.x -= reveal * 2.3;
-  trains[1].group.visible = reveal > 0.45;
+  trains[1].group.visible = !demo || dual;
   if (orbit) angle += dt * 0.55;
   const a = demo ? (orbit ? angle : dual ? -pi / 2 : 0.52) : state.camera.angle;
   camera.fov = camera.aspect < 1 ? 65 : 39;
@@ -432,7 +253,7 @@ function positionCamera(d: number, state: State, dt: number) {
     Math.tan(T.MathUtils.degToRad(camera.fov / 2)) * camera.aspect;
   const r = T.MathUtils.lerp(
     Math.min(6.35, 4.45 / halfWidth),
-    Math.max(16, 6.6 / halfWidth),
+    Math.max(16, 6.65 / halfWidth),
     reveal,
   );
   camera.fov = T.MathUtils.lerp(
@@ -441,10 +262,19 @@ function positionCamera(d: number, state: State, dt: number) {
     reveal,
   );
   camera.updateProjectionMatrix();
-  const elevation = demo ? (dual ? 0.64 : 0.23) : state.camera.elevation;
+  const elevation = demo
+    ? dual
+      ? 0.64
+      : 0.23
+    : state.camera.elevation * (camera.aspect > 1 ? 0.67 : 0.86);
+  // Lift clear of the near chimney before pulling back across the second track.
+  const lift =
+    3.2 *
+    T.MathUtils.smoothstep(reveal, 0, 0.17) *
+    (1 - T.MathUtils.smoothstep(reveal, 0.2, 0.82));
   camera.position
     .copy(target)
-    .add(new T.Vector3(Math.sin(a) * r, r * elevation, Math.cos(a) * r));
+    .add(new T.Vector3(Math.sin(a) * r, r * elevation + lift, Math.cos(a) * r));
   camera.lookAt(target);
 }
 

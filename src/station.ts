@@ -1,3 +1,4 @@
+import { aura } from "./light";
 import * as T from "three";
 import {
   group,
@@ -55,26 +56,65 @@ function portal(parent: T.Group, x: number, z: number) {
   part(door, pine, 0, 1.64, 0, 1.22, 1.22, 0.13, ball);
   part(door, 0xffbd58, 0, 1.65, 0.065, 1.01, 1.01, 0.05, ball);
   for (const s of [-1, 1]) {
-    part(door, 0xffbe69, s * 0.26, 1.18, 0.086, 0.47, 0.99, 0.04);
+    part(door, 0xf69836, s * 0.26, 1.18, 0.086, 0.47, 0.99, 0.04);
     part(door, gold, s * 0.58, 0.86, 0.091, 0.05, 1.72, 0.05);
     part(door, gold, s * 0.26, 0.37, 0.091, 0.4, 0.41, 0.05);
     part(door, wine, s * 0.26, 0.37, 0.116, 0.35, 0.36, 0.03);
+  }
+  for (const y of [0.84, 1.23, 1.61])
+    part(door, 0x3e3226, 0, y, 0.118, 1.07, 0.039, 0.035);
+  for (const s of [-1, 1]) {
+    part(door, 0x453323, s * 0.277, 1.163, 0.12, 0.034, 0.983, 0.044);
+    limb(door, 0x453323, [0, 1.65, 0.131], [s * 0.367, 2.015, 0.131], 0.034);
+    part(door, gold, s * 0.088, 0.94, 0.159, 0.051, 0.147, 0.063, cylinder);
   }
   part(door, pine, 0, 1.26, 0.12, 0.05, 1.75, 0.06);
   part(door, pine, 0, 1.65, 0.12, 1.12, 0.074, 0.06);
   part(door, gold, 0, 1.66, 0.085, 0.57, 0.57, 0.5, ring);
 }
 
+function canopy(hall: T.Group, x: number) {
+  const frame = group(hall, x, 0, 1.625);
+  for (const s of [-1, 1]) {
+    limb(frame, pine, [s * 0.725, 1.916, 0], [s * 0.265, 2.556, 0], 0.049);
+    part(frame, gold, s * 0.539, 2.421, 0.025, 0.117, 0.117, 0.19, ring);
+  }
+  part(frame, 0x453027, 0, 2.42, 0, 0.028, 0.41, 0.028, cylinder);
+  part(frame, gold, 0, 2.24, 0, 0.234, 0.104, 0.234, cylinder);
+  part(frame, 0xffdd83, 0, 2.113, 0, 0.227, 0.28, 0.227, ball);
+  part(frame, gold, 0, 1.996, 0, 0.135, 0.053, 0.135, cylinder);
+}
+
+function eaves(hall: T.Group, side: number) {
+  for (let row = 0; row < 9; row++) {
+    const offset = 0.16 + row * 0.187;
+    part(
+      hall,
+      row % 2 ? 0x21473d : 0x1b3b33,
+      0,
+      3.51 - offset * 0.446,
+      side * offset,
+      12.67,
+      0.035,
+      0.067,
+    );
+  }
+  for (const x of [2.28, 3.89, 5.37]) {
+    portal(hall, x * side, 1);
+    canopy(hall, x * side);
+  }
+}
+
 export function stationFacade(parent: T.Object3D) {
   const hall = group(parent);
-  part(hall, 0xf3d6a3, 0, 1.36, 0, 12, 2.72, 2);
+  part(hall, 0xd8b789, 0, 1.36, 0, 12, 2.72, 2);
   part(hall, ivory, 0, 0.14, 0, 12.4, 0.28, 2.24);
   for (const s of [-1, 1]) {
     part(hall, pine, 0, 3, s * 0.81, 12.69, 0.22, 1.95).rotation.x = s * 0.42;
     for (let i = -28; i <= 28; i++)
       part(
         hall,
-        0x427563,
+        0x31594a,
         i * 0.221,
         3.1,
         s * 0.81,
@@ -90,9 +130,13 @@ export function stationFacade(parent: T.Object3D) {
       for (let i = 0; i < 4; i++)
         flower(hall, s * x + i * 0.12 - 0.16, 2.52 - 0.1 * (i % 2), 1.73, 0.25);
     }
-    for (const x of [2.28, 3.89, 5.37]) portal(hall, x * s, 1);
+    eaves(hall, s);
   }
   clock(hall);
   portal(hall, 0, 1.33);
-  return batch(hall);
+  batch(hall);
+  for (const s of [-1, 1])
+    for (const x of [2.28, 3.89, 5.37])
+      aura(hall, x * s, 2.11, 1.795, 1.06, 0xffbe55);
+  return hall;
 }

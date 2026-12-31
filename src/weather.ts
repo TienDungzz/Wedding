@@ -3,9 +3,22 @@ import * as T from "three";
 import type { starts } from "./journey";
 
 const drop = new T.BoxGeometry(0.005, 0.153, 0.005);
-const firefly = new T.PlaneGeometry(0.162, 0.162);
+const firefly = new T.PlaneGeometry(0.111, 0.111);
 const petal = new T.SphereGeometry(0.019, 6, 4);
 const point = new T.Object3D();
+
+// Seed each path once so fireflies never jump across the couple.
+function trajectory(i: number) {
+  const phase = i * 7.123;
+  const z = 2.62 - ((i * 0.731) % 1) * 7;
+  const home = 1.85 + Math.sin(phase) * 1.68;
+  const base = Math.sin(i * 83) * 4.38;
+  const startX = base + 0.275 * Math.cos(phase);
+  const startY = home + 0.159 * Math.sin(phase);
+  const low =
+    Math.abs(startX) < 1.18 && startY > 0.64 && startY < 2.28 && z > 0;
+  return { phase, z, home, base, low };
+}
 
 export function weather(scene: T.Scene, chapter: keyof typeof starts) {
   const rain = chapter === "rain",
@@ -27,16 +40,16 @@ export function weather(scene: T.Scene, chapter: keyof typeof starts) {
   );
   instances.frustumCulled = false;
   scene.add(instances);
+  const paths = Array.from({ length: instances.count }, (_, i) =>
+    trajectory(i),
+  );
   return (time: number) => {
     for (let i = 0; i < instances.count; i++) {
-      const phase = i * 7.123;
-      const z = 2.62 - ((i * 0.731) % 1) * 7;
+      const { phase, z, home, base, low } = paths[i];
       const y = night
-        ? 1.85 + Math.sin(phase) * 1.68 + 0.159 * Math.sin(time * 2 + phase)
+        ? (home + 0.159 * Math.sin(time * 2 + phase)) * (low ? 0.22 : 1)
         : 5 - ((i * 0.319 + time * (rain ? 1.85 : 0.146)) % 1) * 5;
-      const x =
-        Math.sin(i * 83) * 4.38 +
-        (rain ? y * 0.25 : 0.275 * Math.cos(phase + time));
+      const x = base + (rain ? y * 0.25 : 0.275 * Math.cos(phase + time));
       point.position.set(x, y, z);
       point.rotation.set(
         rain || night ? 0 : time + phase,

@@ -34,6 +34,28 @@
       );
       padding: 6vh 12px;
     }
+    section[data-chapter]::before,
+    section[data-chapter]::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: min(18vw, 28vh);
+      aspect-ratio: 1;
+      background: url("/valley/garden.webp") right bottom/300% 200%;
+      pointer-events: none;
+      transform: translate(-14%, -18%);
+      z-index: -1;
+    }
+    section[data-chapter]::after {
+      left: auto;
+      right: 0;
+      transform: scaleX(-1) translate(-18%, -23%);
+    }
+    section[data-chapter="proposal"]::before,
+    section[data-chapter="proposal"]::after {
+      filter: brightness(0.67);
+    }
     small {
       letter-spacing: 0.28em;
       font: 600 11px system-ui;
