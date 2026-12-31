@@ -1,6 +1,9 @@
 <!doctype html>
 <html lang="vi">
-  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  />
   <title>Wedding Express · Thử nghiệm 3D</title>
   <style>
     * {
@@ -22,7 +25,12 @@
     section {
       pointer-events: none;
       text-align: center;
-      background: linear-gradient(#fffae9c9, transparent 32%, transparent 70%, #17271ed9);
+      background: linear-gradient(
+        #fffae9c9,
+        transparent 32%,
+        transparent 70%,
+        #17271ed9
+      );
       padding: 6vh 12px;
     }
     small {
@@ -54,12 +62,89 @@
     main {
       height: 400vh;
     }
-    main.static { height: auto; min-height: 100vh; text-align: center; padding: 12vh 1rem; background: #fffdf8; }
-    small { text-transform: uppercase; }
-    section img { max-width: 95%; max-height: 32vh; border-radius: 8px; }
-    #details { pointer-events: auto; line-height: 1.5; }
-    section.paper { background: #fffaf1; overflow: auto; pointer-events: auto; }
-    .paper footer { position: static; color: inherit; margin-top: 5vh; }
+    main.static {
+      height: auto;
+      min-height: 100vh;
+      text-align: center;
+      padding: 12vh 1rem;
+      background: #fffdf8;
+    }
+    small {
+      text-transform: uppercase;
+    }
+    section img {
+      height: 9vh;
+      border: 3px solid ivory;
+      border-radius: 8px;
+      position: absolute;
+      right: 5%;
+      bottom: 24%;
+    }
+    html:has(dialog[open]) {
+      overflow: hidden;
+    }
+    dialog {
+      text-align: center;
+      background: #fffaf1;
+      color: inherit;
+      border: 0;
+      border-radius: 16px;
+      max-width: 94vw;
+    }
+    dialog img {
+      max-width: 80vw;
+      max-height: 65vh;
+      display: block;
+    }
+    dialog::backdrop {
+      background: #17271ec9;
+    }
+    section h1 {
+      max-width: 28ch;
+      text-shadow: 0 1px 5px white;
+    }
+    section.paper h1 {
+      font-size: clamp(20px, 3vw, 36px);
+    }
+    section[data-chapter="ceremony"] {
+      overflow: auto;
+      pointer-events: auto;
+      background: linear-gradient(
+        #fffaf1 0%,
+        #fffaf1bf 20%,
+        transparent 38%,
+        transparent 60%,
+        #fffaf1 80%
+      );
+    }
+    section[data-chapter="ceremony"] footer p {
+      display: none;
+    }
+    section[data-chapter="ceremony"] {
+      padding-block: 3vh;
+    }
+    section[data-chapter="ceremony"] footer {
+      position: static;
+      color: inherit;
+    }
+
+    #details {
+      pointer-events: auto;
+      margin: 48vh auto 0;
+      font-size: 15px;
+      line-height: 1.3;
+      width: min(96%, 390px);
+      padding: 8px;
+      border-radius: 16px;
+      background: #fffaf1ed;
+    }
+
+    #details p {
+      margin: 3px;
+    }
+    #details h1 {
+      margin: 4px;
+    }
     output {
       position: fixed;
       bottom: 0;
@@ -75,11 +160,17 @@
     <div id="details" hidden></div>
     <footer>
       <p>Cuộn hoặc vuốt để theo tàu</p>
-      <button id="skip">Đến ngay lễ đường</button><button id="replay" hidden>Xem lại</button>
+      <button id="read" hidden></button
+      ><button id="skip">Đến ngay lễ đường</button
+      ><button id="replay" hidden>Xem lại</button>
       <button id="auto">Chạy thử</button><button id="view">Hai đoàn tàu</button
       ><button id="orbit">Xoay góc nhìn</button>
     </footer>
   </section>
+  <dialog>
+    <article></article>
+    <form method="dialog"><button>Đóng</button></form>
+  </dialog>
   <output></output>
   <script type="module" src="/src/entry.ts"></script>
 </html>

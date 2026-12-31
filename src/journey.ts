@@ -51,7 +51,7 @@ export function journeyAt(value: number) {
     camera: {
       focus: chapter,
       angle: -Math.PI / 2 + 0.28 * Math.sin(Math.PI * turn),
-      elevation: 0.8 - 0.2 * turn,
+      elevation: 1.05 - 0.12 * turn,
       radius: 15 - 2 * turn - 7 * zoom,
     },
   };

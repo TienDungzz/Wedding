@@ -2,6 +2,7 @@
 
 ## 2026-12-31
 
+- Hoàn tất Phase 3. Thử toàn tuyến với hai đoàn tàu, mỗi đầu máy kéo hai toa khách. Thêm sân ga, nhân vật và đạo cụ dạng khối. Hỗ trợ bàn phím, dừng khi đọc thiệp hoặc xem ảnh và kiểm tra luồng bằng Chromium.
 - Hoàn tất Phase 2. Thêm kiểm thử ranh giới chương, cuộn ngược, bỏ qua, xem lại, mở chung liên kết trên hai kích thước màn hình và thiếu ảnh.
 - Hiển thị ảnh mẫu ở cảnh mùa hè và mưa. Khi tải ảnh thất bại, giữ lời dẫn và các nút điều hướng.
 

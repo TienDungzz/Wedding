@@ -1,9 +1,14 @@
 import { CatmullRomCurve3, Vector3 } from "three";
-export function route(side: number) {
+export const spacing = 3.66;
+export const station = 48;
+export function route(side: 1 | -1) {
   const line = new CatmullRomCurve3(
     Array.from({ length: 101 }, (_, i) => {
       const x = i - 50;
-      return new Vector3(x, 0, side * (3.8 - 1.6 * Math.sin(x * 0.124)));
+      // Translate the same bend for both lines, with straight approaches at each end.
+      const t = Math.max(0, Math.min(1, (x + 13) / 19));
+      const bend = 1.7 * (t * t * (3 - 2 * t) - 1);
+      return new Vector3(x, 0, side * 3.3 + bend);
     }),
   );
   line.arcLengthDivisions = 1000;

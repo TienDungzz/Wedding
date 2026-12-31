@@ -1,8 +1,8 @@
 # Kế hoạch triển khai Wedding — The Journey to Us
 
-**Phase 2 hoàn tất ngày 2026-12-31** — Người dùng đã duyệt cả 17 trang của [bộ mockup V04](art/references/story-v04/review.pdf). Đã kiểm chứng dữ liệu thiệp và tiến trình tám chương.
+**Phase 3 hoàn tất ngày 2026-12-31** — Người dùng đã duyệt cả 17 trang của [bộ mockup V04](art/references/story-v04/review.pdf). Đã kiểm chứng dữ liệu thiệp và tiến trình tám chương.
 
-**Trạng thái** — Đã chọn ý tưởng chuyến tàu với hôn nhân là đích đến. Đã chọn Hybrid 3D và thử nghiệm riêng phần đường sắt. Phase 0 còn thiếu vé HTML và luồng mở thiệp.
+**Trạng thái** — Đã chọn ý tưởng chuyến tàu với hôn nhân là đích đến. Đã chạy thử tám chương bằng khối 3D. Phase 0 còn thiếu vé HTML và luồng mở thiệp.
 
 **Mục tiêu bản đầu** — Khách mở vé mời trên điện thoại, theo chân hai người từ hai tuyến tàu riêng đến một lễ đường chung. Khách cần xem nhanh giờ, địa điểm hoặc chỉ đường có thể chọn “Đến ngay lễ đường” từ màn hình đầu tiên.
 
@@ -53,9 +53,15 @@ Vé khởi hành v03 đã duyệt trên cả hai thiết bị. Cảnh “Hai ng�
 
 ## Phase 3 — Chạy thử toàn tuyến bằng khối đơn giản
 
-- [ ] 3.1 Dựng đường cong theo sơ đồ đã duyệt. Đặt từng toa theo khoảng cách dọc đường ray và hướng tiếp tuyến để toa sau bám cua.
-- [ ] 3.2 Đồng bộ cuộn, vuốt và bàn phím với camera. Tạm dừng điều khiển tàu khi khách đang xem ảnh hoặc đọc thiệp.
-- [ ] 3.3 Thử hai tàu chạy song song cùng chiều, dừng ở lễ đường, bỏ qua từ giữa đường và xem lại từ đầu.
+- [x] 3.1 Dựng đường cong theo sơ đồ đã duyệt. Đặt từng toa theo khoảng cách dọc đường ray và hướng tiếp tuyến để toa sau bám cua.
+- [x] 3.2 Đồng bộ cuộn, vuốt và bàn phím với camera. Tạm dừng điều khiển tàu khi khách đang xem ảnh hoặc đọc thiệp.
+- [x] 3.3 Thử hai tàu chạy song song cùng chiều, dừng ở lễ đường, bỏ qua từ giữa đường và xem lại từ đầu.
+
+**Kiểm chứng ngày 2026-12-31** — 16/16 kiểm thử và build đạt.
+
+- 3.1 — Đo vị trí ba phần của từng đoàn tàu tại 361 mốc, kiểm tra khoảng cách giữa hai ray và sai số ngang ở trục bánh xe dưới 0,04 đơn vị.
+- 3.2 — Chromium 390 × 844 đã thử vuốt, cuộn ngược, phím điều hướng và khóa tiến trình khi mở ảnh hoặc thiệp.
+- 3.3 — Kiểm tra hai tàu cùng dừng, bỏ qua giữa đường và xem lại. Từ cảnh gặp gỡ, bản thử hiển thị hai nhân vật và không còn tàu. Chạy lại bằng `npm run build && npm run test:journey`.
 
 **Đạt khi** — Tàu không trượt khỏi ray ở khúc cua, camera không nhảy khi đổi chiều và không xuất hiện nhân vật trùng ở ga gặp gỡ.
 

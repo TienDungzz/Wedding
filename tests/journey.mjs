@@ -23,15 +23,52 @@ try {
   await page.goto(url);
   const check = async (chapter) => {
     await page.waitForSelector('section[data-chapter="' + chapter + '"]');
-    assert.equal(
-      await page.locator("canvas").isVisible(),
-      ["ticket", "arrival"].includes(chapter),
-    );
+    assert.ok(await page.locator("canvas").isVisible());
+    const stats = await page
+      .locator("output")
+      .evaluate((node) => JSON.parse(node.dataset.stats));
+    const rail = ["ticket", "arrival"].includes(chapter);
+    assert.equal(stats.people, rail ? 0 : 2);
+    assert.equal(stats.cars, rail ? 6 : 0);
+    assert.ok(stats.calls > 0);
   };
   await check("ticket");
+  const touch = await page.context().newCDPSession(page);
+  for (const y of [620, 550, 460, 370, 320, 300, 295]) {
+    await touch.send("Input.dispatchTouchEvent", {
+      type: y === 620 ? "touchStart" : "touchMove",
+      touchPoints: [{ x: 180, y }],
+    });
+  }
+  await touch.send("Input.dispatchTouchEvent", {
+    type: "touchEnd",
+    touchPoints: [],
+  });
+  await check("arrival");
+  await page.keyboard.press("Home");
+  await check("ticket");
+  await page.keyboard.press("ArrowDown");
+  await check("arrival");
+  await page.evaluate(() => scrollTo(0, Math.round(innerHeight * 0.6)));
+  await page.waitForFunction(
+    () =>
+      JSON.parse(document.querySelector("output").dataset.stats).progress >
+      0.19,
+  );
   await page.tap("#skip");
   await check("ceremony");
   assert.match(await page.innerText("#details"), /18:00/);
+  async function verifyPause() {
+    await page.tap("#read");
+    await page.locator("dialog").waitFor();
+    const before = await page.evaluate(() => scrollY);
+    await page.keyboard.press("End");
+    await page.mouse.wheel(0, 500);
+    await page.keyboard.press("Escape");
+    await page.locator("dialog").waitFor({ state: "hidden" });
+    assert.equal(await page.evaluate(() => scrollY), before);
+  }
+  await verifyPause();
   const desktop = await browser.newPage({
     viewport: { width: 1440, height: 900 },
     timezoneId: "America/New_York",
@@ -82,10 +119,17 @@ try {
         () => document.querySelector("section img")?.naturalWidth > 0,
       );
     }
+    if (chapter === "rain") await verifyPause();
     if (chapter === "ceremony")
       assert.match(await page.innerText("#details"), /18:00/);
   }
   await page.evaluate(() => scrollTo(0, 0));
+  await check("ticket");
+  await page.keyboard.press("End");
+  await check("ending");
+  await page.keyboard.press("ArrowUp");
+  await check("ceremony");
+  await page.keyboard.press("Home");
   await check("ticket");
   assert.deepEqual(errors, []);
   console.log("Shared invitation, missing photo and mobile journey passed");

@@ -1,7 +1,9 @@
 import { journeyAt, starts } from "./journey";
 import { invitation } from "./invitation";
 import * as T from "three";
-import { route } from "./path";
+import { createStage, stationFacade } from "./stage";
+import { controls } from "./controls";
+import { route, station, spacing } from "./path";
 const scene = new T.Scene(),
   camera = new T.PerspectiveCamera(40, 1, 0.1, 110);
 const output = document.querySelector("output")!;
@@ -80,7 +82,7 @@ function random() {
 }
 const land = new T.Group();
 function bridge(path: ReturnType<typeof route>) {
-  for (let i = -80; i < 320; i++) {
+  for (let i = -80; i < station * 4 + 8; i++) {
     const d = i * 0.25 + 0.125,
       p = path(d),
       g = new T.Group();
@@ -167,10 +169,20 @@ function garden() {
       0.09,
     );
 }
-const paths = [route(1), route(-1)];
+const paths = [route(-1), route(1)];
 paths.forEach(bridge);
 garden();
 compile(land);
+const platform = new T.Mesh(
+  new T.BoxGeometry(5, 0.42, 13),
+  new T.MeshLambertMaterial({ color: 0xe5ccab }),
+);
+platform.position.set(paths[0](station).position.x + 4.5, -0.21, 0);
+scene.add(platform);
+const hall = stationFacade(scene);
+hall.rotation.y = -pi / 2;
+hall.position.set(paths[0](station).position.x + 4, 0, 0);
+const renderStage = createStage();
 const fleet = new T.Group();
 function wheels(g: T.Group, engine: boolean) {
   const spin: T.Group[] = [],
@@ -275,6 +287,7 @@ function vehicle(c: number, isEngine: boolean) {
 const trains = [0x81192f, 0xffefd0].map((c) => [
   vehicle(c, true),
   vehicle(c, false),
+  vehicle(c, false),
 ]);
 const update = compile(fleet, true);
 let auto = false,
@@ -302,7 +315,9 @@ button("orbit", (b) => {
   orbit = !orbit;
   b.textContent = orbit ? "Dừng xoay" : "Xoay góc nhìn";
 });
+let renderedProgress = -1;
 function resize() {
+  renderedProgress = -1;
   camera.aspect = innerWidth / innerHeight;
   camera.updateProjectionMatrix();
   renderer.setSize(innerWidth, innerHeight, false);
@@ -333,7 +348,11 @@ function showPhoto(chapter: State["chapter"]) {
   if (!photo?.src) return;
   const image = new Image();
   image.alt = photo.alt;
-  image.onerror = () => image.remove();
+  image.onerror = () => {
+    if (!image.isConnected) return;
+    image.remove();
+    document.getElementById("read")!.hidden = true;
+  };
   image.src = photo.src;
   info.before(image);
 }
@@ -346,7 +365,10 @@ function showChapter(state: State) {
   showPhoto(chapter);
   const paper = !state.trains.length;
   panel.classList.toggle("paper", paper);
-  canvas.hidden = paper;
+  const read = document.getElementById("read")!;
+  read.hidden = chapter !== "ceremony" && !panel.querySelector("img");
+  read.textContent = chapter === "ceremony" ? "Đọc thiệp" : "Xem ảnh";
+  if (chapter === "ceremony") stopAuto();
   info.hidden = chapter !== "ceremony";
   panel.querySelector("h1")!.textContent =
     chapter === "ticket"
@@ -363,23 +385,41 @@ function showChapter(state: State) {
     : "Cuộn hoặc vuốt để theo tàu";
 }
 
+function stopAuto() {
+  auto = false;
+  document.querySelector("#auto")!.textContent = "Chạy thử";
+}
+const dialog = controls(jump, stopAuto);
 function render(ms: number) {
   const dt = Math.min(0.2, (ms - last) / 1000);
   last = ms;
+  requestAnimationFrame(render);
+  if (dialog.open) return;
   const max = scrollRange();
   if (auto) scrollTo(0, Math.min(max, scrollY + (dt * max) / 19));
   if (auto && scrollY >= max)
     document.querySelector<HTMLButtonElement>("#auto")!.click();
   const progress = scrollY / max;
+  if (!demo && progress === renderedProgress) return;
+  renderedProgress = progress;
   const state = journeyAt(demo ? starts.arrival : progress);
   showChapter(state);
-  requestAnimationFrame(render);
-  if (!state.trains.length) return;
+  // Fade the railway out before switching to the courtyard.
+  canvas.style.opacity = String(
+    state.progress >= starts.meeting
+      ? 1
+      : Math.min(1, (starts.meeting - state.progress) / 0.012),
+  );
+  if (!state.trains.length) {
+    const people = renderStage(renderer, state, camera.aspect);
+    recordStats(progress, ms, people);
+    return;
+  }
   const d = demo ? 12 + progress * 36 : state.trains[0];
   trains.forEach((cars, i) =>
     cars.forEach((move, j) => {
-      const offset = (demo ? d - i * 0.6 : state.trains[i]) - 3.66 * j;
-      move(paths[i](offset), offset, ms / 1000);
+      const offset = (demo ? d - i * 0.6 : state.trains[i]) - spacing * j;
+      move(paths[i](offset), offset, demo ? ms / 1000 : d / 5);
     }),
   );
   update();
@@ -393,7 +433,7 @@ function positionCamera(d: number, state: State, dt: number) {
   target.y = 1.18;
   target.x -= 1;
   if (dual || !demo) {
-    target.z = 0;
+    target.z = (paths[0](d).position.z + paths[1](d).position.z) / 2;
     target.y = 0.2;
   }
   if (orbit) angle += dt * 0.55;
@@ -417,9 +457,11 @@ function positionCamera(d: number, state: State, dt: number) {
   camera.lookAt(target);
 }
 
-function recordStats(progress: number, ms: number) {
+function recordStats(progress: number, ms: number, people = 0) {
   const { calls, triangles } = renderer.info.render;
   output.dataset.stats = JSON.stringify({
+    people,
+    cars: people ? 0 : trains.flat().length,
     calls,
     triangles,
     progress,

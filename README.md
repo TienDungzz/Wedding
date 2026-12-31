@@ -21,7 +21,7 @@ Khách cần xem nhanh giờ và địa điểm có thể chọn **Đến ngay l
 
 ## Bắt đầu phát triển
 
-Phase 2 đã có mã nguồn và bộ kiểm thử luồng tám chương.
+Phase 3 chạy thử tám chương với mô hình khối đơn giản.
 
 Xem [đầu tàu Blender trong Three.js](art/engine/README.md) tại `/?engine` sau khi chạy máy chủ.
 
@@ -52,4 +52,6 @@ Playwright dùng Chromium tại `/usr/bin/chromium` hoặc đường dẫn trong
 
 Chạy `npm run dev` và mở trang chính để thử tám chương. Mở `/?poc` để dùng các nút kiểm tra riêng của bản thử đường sắt. Sau `npm run build`, chạy `npm run test:journey` để kiểm tra luồng trên Chromium. Đặt biến môi trường `CHROME` nếu trình duyệt nằm ngoài `/usr/bin/chromium`.
 
-Các mốc tạm trong [src/journey.ts](src/journey.ts) tính theo tỷ lệ cuộn. Tàu chạy từ 8%, vào cua ở 14%, ra khỏi cua ở 24%, dừng ở 32% và rời khung hình ở 36%. Nút đến lễ đường chuyển đến 80%. Xem lại đưa khách về đầu vé. Từ cảnh gặp gỡ, bản thử hiển thị lời dẫn, ảnh mẫu và thông tin lễ cưới trong khi chờ dựng cảnh.
+Các mốc tạm trong [src/journey.ts](src/journey.ts) tính theo tỷ lệ cuộn. Tàu chạy từ 8%, vào cua ở 14%, ra khỏi cua ở 24%, dừng ở 32% và rời khung hình ở 36%. Nút đến lễ đường chuyển đến 80%. Xem lại đưa khách về đầu vé. Từ cảnh gặp gỡ, một cặp nhân vật dạng khối xuất hiện thay cho tàu. Bối cảnh và đạo cụ dùng để kiểm tra vị trí, chưa phải tạo hình cuối.
+
+Cuộn, vuốt dọc hoặc dùng phím mũi tên và Page Up / Page Down để chuyển chương. Home về đầu, End đến đoạn kết. “Xem ảnh” và “Đọc thiệp” mở hộp thoại, dừng chạy tự động và khóa cuộn hành trình. Đóng bằng nút Đóng hoặc Escape rồi cuộn tiếp. Khi đến lịch cưới, chế độ chạy tự động dừng để khách đọc.
