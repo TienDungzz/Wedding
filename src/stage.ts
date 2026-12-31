@@ -47,9 +47,102 @@ export function stationFacade(parent: T.Object3D) {
   return hall;
 }
 
-function person(parent: T.Group, color: number) {
+type Point = [number, number, number];
+const skin = 0xf1bd95,
+  hair = 0x412933,
+  suit = 0x34465b;
+
+function limb(
+  parent: T.Group,
+  color: number,
+  a: Point,
+  b: Point,
+  width: number,
+) {
+  const start = new T.Vector3(...a),
+    end = new T.Vector3(...b);
+  const direction = end.clone().sub(start);
+  const center = start.lerp(end, 0.5);
+  const mesh = block(
+    parent,
+    color,
+    center.x,
+    center.y,
+    center.z,
+    width,
+    direction.length() + 0.035,
+    width,
+  );
+  mesh.quaternion.setFromUnitVectors(
+    new T.Vector3(0, 1, 0),
+    direction.normalize(),
+  );
+}
+
+function profile(parent: T.Group, x: number, y: number, facing: number) {
+  const head = new T.Group();
+  parent.add(head);
+  head.position.set(x, y, 0);
+  head.rotation.z = facing > 0 ? 0.27 : 0.42;
+  block(head, skin, 0, 0, 0, 0.59, 0.64, 0.57, ball);
+  block(head, hair, -facing * 0.08, 0.17, 0, 0.61, 0.4, 0.59, ball);
+  block(head, skin, facing * 0.29, -0.03, 0, 0.1, 0.09, 0.1, ball);
+  block(head, hair, facing * 0.22, 0.02, 0.19, 0.045, 0.06, 0.045, ball);
+  if (facing < 0) block(head, hair, 0.23, -0.13, -0.08, 0.38, 0.85, 0.52, ball);
+}
+
+function kneel(g: T.Group) {
+  const trousers = 0x333041;
+  limb(g, trousers, [-0.75, 0.54, 0.14], [-0.79, 0.11, 0.14], 0.22);
+  limb(g, trousers, [-0.79, 0.11, 0.14], [-1.27, 0.11, 0.14], 0.18);
+  block(g, hair, -1.3, 0.14, 0.14, 0.17, 0.28, 0.23);
+  limb(g, trousers, [-0.75, 0.54, -0.14], [-0.25, 0.57, -0.14], 0.22);
+  limb(g, trousers, [-0.25, 0.57, -0.14], [-0.31, 0.1, -0.14], 0.19);
+  block(g, hair, -0.22, 0.075, -0.14, 0.38, 0.15, 0.23);
+  limb(g, suit, [-0.76, 0.48, 0], [-0.68, 1.04, 0], 0.46);
+  profile(g, -0.7, 1.36, 1);
+  for (const side of [-1, 1]) {
+    const elbow: Point = [-0.5, 0.82, side * 0.28];
+    limb(g, suit, [-0.66, 1.06, side * 0.24], elbow, 0.16);
+    limb(g, suit, elbow, [-0.19, 0.99, side * 0.1], 0.145);
+    block(g, skin, -0.13, 1.02, side * 0.08, 0.22, 0.14, 0.15, ball);
+  }
+  block(g, wine, -0.1, 1.13, 0, 0.32, 0.12, 0.27);
+  block(g, wine, -0.27, 1.27, 0, 0.06, 0.27, 0.27).rotation.z = 0.22;
+  block(g, brass, -0.1, 1.26, 0, 0.075, 0.075, 0.2, ring);
+  block(g, ivory, -0.1, 1.34, 0, 0.07, 0.06, 0.07, ball);
+}
+
+function receive(g: T.Group) {
+  for (const side of [-1, 1]) {
+    limb(g, skin, [0.62, 0.62, side * 0.12], [0.62, 0.1, side * 0.12], 0.14);
+    block(g, ivory, 0.57, 0.06, side * 0.12, 0.29, 0.12, 0.16);
+    const elbow: Point = [0.37, 1.1, side * 0.24];
+    limb(g, ivory, [0.57, 1.36, side * 0.2], elbow, 0.16);
+    limb(g, skin, elbow, [0.27, 1.39, side * 0.06], 0.12);
+    block(g, skin, 0.27, 1.41, side * 0.06, 0.13, 0.17, 0.13, ball);
+  }
+  block(g, ivory, 0.59, 1.24, 0, 0.4, 0.48, 0.45).rotation.z = 0.1;
+  const skirt = new T.Mesh(
+    new T.CylinderGeometry(0.22, 0.5, 0.79, 16),
+    materials.get(ivory),
+  );
+  skirt.position.set(0.62, 0.65, 0);
+  g.add(skirt);
+  profile(g, 0.52, 1.77, -1);
+}
+
+function person(
+  parent: T.Group,
+  color: number,
+  pose: (group: T.Group) => void,
+) {
+  const actor = new T.Group(),
+    posed = new T.Group();
+  parent.add(actor);
+  pose(posed);
   const figure = new T.Group();
-  parent.add(figure);
+  actor.add(figure, posed);
   block(figure, color, 0, 0.92, 0, 0.61, 1.05, 0.45);
   block(figure, 0xf1bd95, 0, 1.73, 0, 0.59, 0.64, 0.57, ball);
   block(figure, 0x412933, 0, 1.93, -0.03, 0.63, 0.37, 0.59, ball);
@@ -58,7 +151,11 @@ function person(parent: T.Group, color: number) {
     block(figure, color, side * 0.37, 1, 0, 0.15, 0.73, 0.25).rotation.z =
       side * 0.15;
   }
-  return figure;
+  return (x: number, proposing: boolean) => {
+    figure.position.x = x;
+    figure.visible = !proposing;
+    posed.visible = proposing;
+  };
 }
 
 function scenery() {
@@ -99,8 +196,8 @@ export function createStage() {
   scene.add(...Object.values(props));
   const pair = new T.Group();
   scene.add(pair);
-  const left = person(pair, 0x34465b),
-    right = person(pair, ivory);
+  const left = person(pair, suit, kneel),
+    right = person(pair, ivory, receive);
   return (renderer: T.WebGLRenderer, state: State, aspect: number) => {
     const { chapter, local } = state;
     hall.visible = ground.visible =
@@ -117,9 +214,8 @@ export function createStage() {
           : 0xf8e8cd,
     );
     const gap = chapter === "meeting" ? 0.5 + 1.25 * (1 - local) ** 2 : 0.5;
-    left.position.x = -gap;
-    right.position.x = gap;
-    left.scale.y = props.proposal.visible ? 0.68 : 1;
+    left(-gap, props.proposal.visible);
+    right(gap, props.proposal.visible);
     camera.aspect = aspect;
     camera.updateProjectionMatrix();
     const distance = state.camera.radius * Math.max(0.65, 0.55 / aspect);
