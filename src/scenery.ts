@@ -1,6 +1,6 @@
 import { backdrop, nursery } from "./garden";
 import { masonry, meadow, paving, randomStream, water } from "./surfaces";
-import { aura } from "./light";
+import { aura, glow } from "./light";
 import * as T from "three";
 import {
   group,
@@ -121,7 +121,32 @@ function rainBridge(parent: T.Group) {
   }
 }
 
+function rootShadows(scene: T.Scene, bases: number[][]) {
+  const material = new T.MeshBasicMaterial({
+    transparent: true,
+    opacity: 0.68,
+    map: glow,
+    color: 0x251b0d,
+    depthWrite: false,
+  });
+  const shade = new T.InstancedMesh(
+    new T.PlaneGeometry(1, 1),
+    material,
+    bases.length,
+  );
+  const basis = new T.Object3D();
+  basis.rotation.x = -Math.PI / 2;
+  bases.forEach(([x, z, w], i) => {
+    basis.position.set(x, 0.009, z);
+    basis.scale.set(w * 1.9, w * 1.13, 1);
+    basis.updateMatrix();
+    shade.setMatrixAt(i, basis.matrix);
+  });
+  scene.add(shade);
+}
+
 function beds(parent: T.Scene, chapter: Chapter) {
+  const bases: number[][] = [];
   const autumn = chapter === "rain",
     summer = chapter === "summer";
   const night = chapter === "proposal";
@@ -129,29 +154,31 @@ function beds(parent: T.Scene, chapter: Chapter) {
   const random = randomStream(184);
   for (const s of [-1, 1]) {
     for (let i = 0; i < 17; i++) {
-      const x = s * (2.72 + random() * 7.2);
+      const x = s * (3.44 + random() * 7.2);
       const h = 1.52 + random() * 2.21;
       const z = -2.3 - random() * 3;
       const kind = autumn ? "maple" : i % 3 ? "orchard" : "cypress";
       garden.add(kind, x, -0.26, z, h * (kind === "cypress" ? 0.88 : 1.15), h);
-      garden.add("rose", x, -0.25, z + 0.28, 2.5, 1);
+      garden.add("rose", x, -0.25, z + 0.28, 1.48, 1.013);
     }
-    for (let i = 0; i < 64; i++) {
+    for (let i = 0; i < 90; i++) {
       const z = 3.61 - random() * 6.3;
-      const x = s * ((autumn ? 1.88 : night ? 1.91 : 1.48) + random() * 2.4);
-      const h = 0.37 + random() ** 2 * 0.54;
+      const x = s * ((autumn ? 1.88 : night ? 1.91 : 1.58) + random() * 1.72);
+      const h = 0.304 + random() ** 2 * 0.37;
+      bases.push([x, z, h * 1.26]);
       garden.add(
         summer && i % 3 ? "sunflower" : "rose",
         x,
-        -0.17,
+        -h * 0.138,
         z,
-        h * 1.41,
+        h * 1.18,
         h,
       );
     }
     for (let i = 0; i < 16; i++) {
       const x = s * ((summer || night ? 0.48 : 1.19) + random() * 1.67);
       const z = 2.17 + random() * 1.46;
+      if (!autumn) bases.push([x, z, 0.57]);
       if (!autumn)
         garden.add(
           summer ? "sunflower" : "rose",
@@ -166,6 +193,7 @@ function beds(parent: T.Scene, chapter: Chapter) {
   if (chapter === "ceremony" || chapter === "ending") garland(garden);
   if (summer || night) wildflowers(parent, night);
   garden.plant();
+  rootShadows(parent, bases);
 }
 
 function wildflowers(scene: T.Scene, night: boolean) {
@@ -189,7 +217,14 @@ function garland(garden: ReturnType<typeof nursery>) {
       const angle = (Math.max(0, j - 9) * Math.PI) / 32;
       const y = j < 9 ? j * 0.205 : 1.81 + 1.59 * Math.sin(angle);
       const w = 0.41 + 0.19 * Math.sin(2.79 * j) ** 2;
-      garden.add("rose", s * 1.59 * Math.cos(angle), y - w * 0.48, -0.67, w, w);
+      garden.add(
+        "rose",
+        s * 1.59 * Math.cos(angle),
+        y - w * 0.48,
+        -0.67 + j * 0.003 + s * 0.002,
+        w,
+        w,
+      );
     }
   }
 }
@@ -252,7 +287,7 @@ export function surroundings(parent: T.Scene, chapter: Chapter) {
   }
   if (chapter === "proposal") {
     for (const x of [-1.18, 1.215]) aura(parent, x, 0.23, 0.79, 1.14, 0xffa72c);
-    aura(parent, -1.76, 3.18, -5, 2.85, 0xffe3ac);
+    aura(parent, -1.89, 2.48, -5, 2.85, 0xffe3ac);
     const moon = new T.Mesh(
       ball,
       new T.MeshBasicMaterial({
@@ -261,7 +296,7 @@ export function surroundings(parent: T.Scene, chapter: Chapter) {
         fog: false,
       }),
     );
-    moon.position.set(-1.76, 3.18, -5);
+    moon.position.set(-1.89, 2.48, -5);
     moon.scale.setScalar(0.816);
     parent.add(moon);
   }

@@ -64,7 +64,7 @@ function leaves(index: number, night: boolean) {
   const material = new T.MeshBasicMaterial({
     map: plants,
     color: night ? 0xa6a5c5 : 0xffffff,
-    alphaTest: 0.4,
+    alphaTest: 0.5,
     alphaToCoverage: true,
     side: T.DoubleSide,
     toneMapped: false,
@@ -90,18 +90,37 @@ function leaves(index: number, night: boolean) {
         "#include <map_fragment>",
         `
       #include <map_fragment>
+      // Unassociated white matte survives in the atlas, even between cypresses.
+      // Estimate coverage from the original texel before fog or instance tint.
+      vec3 texel = sampledDiffuseColor.rgb;
+      float high = max(texel.r,max(texel.g,texel.b));
+      float low = min(texel.r,min(texel.g,texel.b));
+      float chroma = (high-low)/max(.01,high);
+      float matte = (1.-smoothstep(.20,.53,chroma))*smoothstep(.19,.54,low);
+      float evergreen = step(.5,vMapUv.y)*step(.33334,vMapUv.x)*step(vMapUv.x,.66666);
+      float coverage = smoothstep(.72,.98,sampledDiffuseColor.a);
+      float detail = 1.-matte*max(evergreen,1.-smoothstep(.89,.985,sampledDiffuseColor.a));
+      if(coverage*detail<.53) discard;
+      // Do not let the coverage derivative turn a clear texel into a white pixel.
+      diffuseColor.a = 1.;
+      float boundary = 1.-smoothstep(.85,.98,sampledDiffuseColor.a);
+      diffuseColor.rgb *= mix(vec3(1.),vec3(.48,.55,.26),boundary*matte);
+
       float edge=length(vec2(leafUV.x*1.97,(leafUV.y-.49)*1.91));
-      float noise=diffuseColor.g-diffuseColor.b*.74;
       if(vMapUv.y<.5) {
-        diffuseColor.a*=1.-smoothstep(.78,1.,edge-noise*.17);
-        diffuseColor.rgb*=.34+.73*smoothstep(.04,.86,leafUV.y);
+        diffuseColor.a*=1.-smoothstep(.81,1.01,edge-.13*chroma);
+        diffuseColor.rgb*=.17+.86*smoothstep(.16,.85,leafUV.y);
       } else {
-        diffuseColor.rgb*=.44+.65*smoothstep(.06,.79,leafUV.y);
+        diffuseColor.rgb*=.40+.66*smoothstep(.06,.79,leafUV.y);
       }
       `,
       );
   };
   material.customProgramCacheKey = () => "rooted-tree";
+  return { shape: tileGeometry(index), material };
+}
+
+function tileGeometry(index: number) {
   const shape = quad.clone();
   const uv = shape.getAttribute("uv");
   for (let i = 0; i < uv.count; i++) {
@@ -111,7 +130,7 @@ function leaves(index: number, night: boolean) {
       (1 - Math.floor(index / 3) + 0.008 + uv.getY(i) * 0.984) / 2,
     );
   }
-  return { shape, material };
+  return shape;
 }
 
 export function nursery(parent: T.Object3D, night = false) {

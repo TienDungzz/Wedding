@@ -51,9 +51,9 @@ function stage(chapter: Chapter, environment: T.Texture) {
   function pose(local: number, time: number) {
     const gap =
       chapter === "ending"
-        ? 0.376
+        ? 0.348
         : chapter === "meeting"
-          ? 0.543 + 0.236 * (1 - local) ** 2
+          ? 0.505 + 0.21 * (1 - local) ** 2
           : chapter === "proposal" || chapter === "summer"
             ? 0.649
             : 0.436;
@@ -70,12 +70,12 @@ function frame(camera: T.PerspectiveCamera, state: State, aspect: number) {
   const end = chapter === "ending";
   const zoom = end ? T.MathUtils.smoothstep(local, 0, 1) : 0;
   const height =
-    chapter === "summer" ? 0.749 : end ? 1.52 - 0.052 * zoom : 1.17;
+    chapter === "summer" ? 0.749 : end ? 1.59 - 0.023 * zoom : 1.17;
   const width =
     chapter === "proposal" ? 3.51 : chapter === "summer" ? 3.64 : 2.96;
   const halfFov = Math.tan(T.MathUtils.degToRad(camera.fov / 2));
   const radius = end
-    ? Math.max(3.68 - 1.49 * zoom, (1.59 - 0.81 * zoom) / aspect)
+    ? Math.max(3.92 - 1.21 * zoom, (2.12 - 0.43 * zoom) / aspect)
     : Math.max(5.42 - local * 0.38, width / (2 * aspect * halfFov));
   const y =
     chapter === "ceremony" && aspect < 1
@@ -96,7 +96,7 @@ function frame(camera: T.PerspectiveCamera, state: State, aspect: number) {
   camera.updateProjectionMatrix();
   const tilt = chapter === "summer" ? 0.154 : end ? 0.045 : 0.096;
   camera.position.set(
-    0.239 * Math.sin(Math.PI * local),
+    (end ? 0.075 : 0.239) * Math.sin(Math.PI * local),
     y + tilt * radius,
     radius,
   );

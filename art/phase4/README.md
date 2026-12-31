@@ -1,5 +1,27 @@
 # Đối chiếu Phase 4 · 2026-12-31
 
+## 4.5 · Hai nhân vật V02 và khu vườn
+
+[Mockup V04](../references/story-v04/review.pdf) đã được duyệt. Bản dựng nhân vật V02 trong Three.js đang chờ duyệt. Ảnh dưới đây dùng dữ liệu mẫu, Chromium với SwiftShader và chế độ giảm chuyển động.
+
+| Mốc | 1280 × 720 | 390 × 844 | Chi tiết cần xem |
+| --- | --- | --- | --- |
+| 42% · Gặp gỡ | [Ngang](couple/1280-3.jpg) | [Dọc](couple/390-3.jpg) | Tán cây hai bên cửa, mắt nhìn nhau, vali và bó hoa |
+| 53% · Dã ngoại | [Ngang](couple/1280-4.jpg) | [Dọc](couple/390-4.jpg) | Tư thế ngồi và tay nâng máy ảnh |
+| 64% · Mưa thu | [Ngang](couple/1280-5.jpg) | [Dọc](couple/390-5.jpg) | Hai tay giữ cùng cán ô |
+| 74% · Cầu hôn | [Ngang](couple/1280-6.jpg) | [Dọc](couple/390-6.jpg) | Một gối chạm đất, hộp nhẫn mở, hai người nhìn nhau |
+| 86% · Lễ cưới | [Ngang](couple/1280-7.jpg) | [Dọc](couple/390-7.jpg) | Vest đen, váy ren, lịch cưới và cổng hoa |
+| 100% · Đôi nhẫn | [Ngang](couple/1280-8.jpg) | [Dọc](couple/390-8.jpg) | Góc nghiêng, mắt khép và hai vòng nhẫn |
+
+![Cảnh gặp gỡ trong bản dựng V02](couple/1280-3.jpg)
+
+- **Kích thước và góc nhìn**. Ở tư thế đứng chuẩn, tâm đầu cách mặt đất 1,727 đơn vị. Cảnh gặp gỡ dùng hệ số 1,055 cho chú rể và 0,939 cho cô dâu. Máy quay phối cảnh có góc nhìn dọc 38°. Hai người quay về phía nhau khoảng 46° khi gặp mặt và 76° khi cầu hôn.
+- **Mô hình và vật liệu**. [Khuôn mặt](../../src/portrait.ts) có lưới tạo khối mũi, má, cằm và hốc mắt. Canvas vẽ các nét mặt. [Tóc](../../src/hair.ts) gồm các lọn thuôn theo đường cong, tô màu tại đỉnh. [Trang phục](../../src/clothing.ts) có ve áo, hoa cài, vải xếp ly và họa tiết ren. [Phụ kiện](../../src/details.ts) dùng vật liệu da, vải và kim loại mô phỏng trong Three.js. Nhân vật được dựng bằng mã, không có GLB riêng.
+- **Chuyển động**. Hai người tiến gần theo tiến trình cuộn ở cảnh 03. Tư thế đầu, tay và chân được đặt riêng cho mỗi cảnh rồi ghép nhóm. Ở cảnh cuối máy quay tiến gần và đôi nhẫn xoay. Các khớp chưa chuyển động liên tục giữa hai tư thế.
+- **Cây và ánh sáng**. [Vật liệu lá](../../src/garden.ts) loại nền trắng theo độ trong suốt và sắc độ trước khi nhuộm màu. Cây vẫn dùng ảnh phẳng xoay theo máy quay, có bóng dưới bụi hoa. Các cụm lá còn lặp lại khi nhìn gần.
+
+Sau khi build, chạy `FRAMES=art/phase4/couple node tests/scenes.mjs` để chụp 18 ảnh, gồm cả vé, cầu và ga. Ở mốc 42% trên khung dọc, Chromium ghi nhận 50 lệnh vẽ và 247.334 tam giác. Chưa đo trên thiết bị thật.
+
 ## 4.4 · Ga Bình Minh
 
 [Mockup ngang](../references/story-v06/02-desktop.png) và [mockup dọc](../references/story-v06/02-mobile.png) đã được duyệt. Bảng dưới là ảnh kết xuất từ Three.js bằng Chromium với SwiftShader, bật chuyển động. Nhấn phím mũi tên xuống hai lần từ đầu hành trình để xem đúng lúc hai đoàn tàu dừng.

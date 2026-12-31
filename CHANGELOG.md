@@ -2,6 +2,9 @@
 
 ## 2026-12-31
 
+- Phase 4.5 — Loại nền trắng giữa các tán cây, thêm bóng dưới bụi hoa và chỉnh khoảng cách giữa các cụm cây. Dựng lại khuôn mặt, tóc, trang phục và bàn tay của hai nhân vật ở cảnh 03–08. Chỉnh tư thế cầm vali, ô, hộp nhẫn và góc máy cận cảnh cuối trên điện thoại.
+- Lưu [18 ảnh đối chiếu nhân vật V02 và khu vườn](art/phase4/README.md) ở hai kích thước màn hình. Kiểm tra thêm bản HTML ngoại tuyến ở 1594 × 753. Bản 3D đang chờ duyệt mỹ thuật.
+
 - Phase 4.4 — Dựng [Ga Bình Minh trong Three.js](art/phase4/README.md) với mái vòm kính, sân ga đảo, đồng hồ và biển ga. Chỉnh đoạn ray vào ga để hai tàu dừng song song. Máy quay đi dưới đồng hồ rồi chuyển sang địa điểm riêng của cảnh 03. Thêm điểm dừng khi dùng bàn phím.
 - Kiểm tra 401 mốc trên mỗi đường ray và năm tỷ lệ khung hình. Lưu 12 ảnh ngang và dọc. Ảnh khi cuộn ngược về ga trùng với lúc tàu dừng. Build, 30 kiểm thử và hành trình trên Chromium đều đạt.
 
