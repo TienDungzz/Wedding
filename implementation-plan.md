@@ -69,9 +69,10 @@ Vé khởi hành v03 đã duyệt trên cả hai thiết bị. Cảnh “Hai ng�
 
 [Đoàn tàu đỏ V02](art/references/train-v02/README.md) đã được duyệt. Khi dựng thử, kiểm tra hai khớp nối và hai toa khách dùng chung một GLB.
 
-Chỉ mở rộng cảnh khi người dùng đánh giá [đầu tàu trong Three.js](art/engine/README.md) đạt ít nhất 8/10 so với vé v03. Bản thử 02 là mốc đối chiếu. [Thiết kế V3](art/references/engine-v03/README.md) đã duyệt về tạo hình. Bản GLB V3 chưa được đánh giá trong Three.js.
+Chỉ mở rộng cảnh khi người dùng đánh giá [đầu tàu trong Three.js](art/engine/README.md) đạt ít nhất 8/10 so với vé v03. Bản thử 02 là mốc đối chiếu. [Thiết kế V3](art/references/engine-v03/README.md) đã duyệt về tạo hình. [Mô hình GLB V3 và ảnh Three.js](art/engine/v3/README.md) đang chờ người dùng đánh giá.
 
 - [ ] 4.1 Dựng tàu, nhân vật, nhà ga và đạo cụ theo mockup đã duyệt. Kiểm tra tỉ lệ, điểm xoay bánh xe, và cửa toa khi xuất GLB.
+  - 2026-12-31 — Đã xuất đầu tàu V3 riêng và kiểm chứng kích thước, tâm bánh, cần piston, hành trình con trượt từ GLB. Đã ghi [ảnh đối chiếu và chuyển động](art/engine/v3/README.md). Chưa ghép vào tuyến hoặc dựng các mô hình còn lại.
 - [ ] 4.2 Tích hợp các mùa, mưa thu, đom đóm và cổng hoa. Tải trước cảnh kế tiếp, tái sử dụng cây và thanh tà vẹt.
 - [ ] 4.3 Đối chiếu ảnh từng chặng với mockup ở khung dọc và ngang. Kiểm tra cận cảnh đôi nhẫn.
 

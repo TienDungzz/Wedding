@@ -23,7 +23,7 @@ Khách cần xem nhanh giờ và địa điểm có thể chọn **Đến ngay l
 
 Phase 3 chạy thử tám chương với mô hình khối đơn giản.
 
-Xem [đầu tàu Blender trong Three.js](art/engine/README.md) tại `/?engine` sau khi chạy máy chủ.
+Xem [đầu tàu V3 và bảng đối chiếu](art/engine/v3/README.md). Mở `/?engine=v3` sau khi chạy máy chủ để xem mô hình Three.js, thử bộ truyền và so sánh các góc máy. [Bản thử 02](art/engine/README.md) vẫn ở `/?engine`.
 
 Bản thử dùng Node.js 24.22.3, npm 11, TypeScript, Vite và Three.js. Chạy từ thư mục Wedding.
 

@@ -39,5 +39,8 @@ function startInvitation() {
   void import("./main");
 }
 
-if (new URLSearchParams(location.search).has("engine")) void import("./engine");
+if (new URLSearchParams(location.search).get("engine") === "v3")
+  void import("./review");
+else if (new URLSearchParams(location.search).has("engine"))
+  void import("./engine");
 else startInvitation();
