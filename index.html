@@ -322,6 +322,44 @@
     section[data-chapter="meeting"] h1 {
       max-width: 42ch;
     }
+    section[data-chapter="rain"] {
+      background: linear-gradient(
+        #0f2038ad,
+        transparent 24%,
+        transparent 75%,
+        #21100bc7
+      );
+      color: #fff5de;
+    }
+    section[data-chapter="rain"]::before,
+    section[data-chapter="rain"]::after,
+    section[data-chapter="rain"] small {
+      display: none;
+    }
+    section.paper[data-chapter="rain"] > h1 {
+      margin: 0.6vh auto;
+      font-size: clamp(20px, min(5.3vw, 4.6vh), 40px);
+      text-shadow:
+        0 1px 6px #211526,
+        0 1px 12px #251419;
+    }
+    section[data-chapter="rain"] footer {
+      bottom: 1.7vh;
+    }
+    section[data-chapter="rain"] footer p {
+      margin: 5px;
+      text-shadow: 0 1px 6px #381607;
+    }
+    @media (max-width: 600px) {
+      section[data-chapter="rain"] img {
+        height: min(6vh, 10vw);
+        bottom: 14%;
+      }
+    }
+    section[data-chapter="rain"] button {
+      background: #3b1715ba;
+      padding: 8px 13px;
+    }
     output {
       position: fixed;
       bottom: 0;

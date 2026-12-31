@@ -1,5 +1,26 @@
 # Đối chiếu Phase 4 · 2026-12-31
 
+## 4.7 · Cảnh 05 dưới mưa
+
+[Mockup V04 đã duyệt](../references/story-v04/05.png) · [Bản trước](couple-v03/1280-5.jpg) · [Bản dựng đang chờ duyệt](rain/rain-1280-0.64.jpg)
+
+![Hai người nắm tay trên cầu đá](rain/rain-1280-0.64.jpg)
+
+Thêm `?scene=rain` vào địa chỉ thiệp để mở ở mốc 64%. Địa chỉ gốc vẫn bắt đầu bằng vé.
+
+| Chế độ | Ảnh kiểm tra |
+| --- | --- |
+| Giảm chuyển động | [1280 × 720](rain/rain-1280-0.64.jpg) · [1594 × 753](rain/rain-1594-0.64.jpg) · [390 × 844](rain/rain-390-0.64.jpg) · [844 × 390](rain/rain-844-0.64.jpg) |
+| Cuộn trên điện thoại | [58,6%](rain/rain-390-0.586.jpg) · [61,5%](rain/rain-390-0.615.jpg) · [68,5%](rain/rain-390-0.685.jpg) |
+| Cuộn trên máy tính | [63,5%](rain/rain-1280-0.635.jpg) |
+
+- **Bố cục**. [Nền WebP](../../src/bridge.webp) được tạo bằng ImageGen từ tranh 05 sau khi bỏ hai nhân vật, ô và bóng của họ. Cầu, nắng và thung lũng là một lớp ảnh cố định. Khung dọc lấy phần giữa ảnh. Góc nhìn dọc 23° chỉ áp dụng cho cảnh này.
+- **Nhân vật**. [Tư thế đi trên cầu](../../src/rainWalk.ts) dùng hai nhân vật V03 với tâm cách nhau 0,658 đơn vị. Chú rể cầm ô và nắm tay cô dâu. Cô dâu cầm hoa ở tay còn lại. Kiểm tra đường cán ô qua khoảng trống giữa hai khuôn mặt, bàn tay nắm nhau và giày tiếp xúc với cầu.
+- **Ô và mưa**. [Mô hình ô Three.js](../../src/umbrella.ts) có bán kính 0,799 đơn vị, 10 nan, vải đỏ sẫm, cán gỗ, đầu bịt kim loại và hạt nước. [Cảnh cầu](../../src/rainBridge.ts) dùng hình học chân và giày để tạo phản chiếu. Khi cuộn, đôi chân bước theo tiến độ, hai người và ô cùng dịch chuyển. Mưa và lá phong chuyển động theo thời gian. Chế độ giảm chuyển động giữ nguyên một tư thế.
+- **Giới hạn**. Chuyển động thân trên và bàn tay vẫn cố định theo tư thế. Phản chiếu chỉ dựng phần chân và giày. Cảnh dùng 71 lệnh vẽ và 293.072 tam giác trên Chromium với SwiftShader ở mốc 64%. Chưa đo hiệu năng trên điện thoại thật.
+
+Sau khi build, chạy `node tests/rain.mjs` để chụp lại. Bài kiểm tra mở thẳng cảnh mưa, kiểm tra hai người và không có tàu, đổi kích thước rồi so khớp từng byte của hai ảnh dọc trước và sau khi quay lại từ cảnh cầu hôn ở chế độ giảm chuyển động.
+
 ## 4.6 · Hai nhân vật V03
 
 Người dùng muốn tăng chi tiết cho hai nhân vật V02. V03 giữ phong cách và trang phục của [mockup V04](../references/story-v04/review.pdf). Bản dựng Three.js đang chờ duyệt.

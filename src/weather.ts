@@ -2,7 +2,7 @@ import { glow } from "./light";
 import * as T from "three";
 import type { starts } from "./journey";
 
-const drop = new T.BoxGeometry(0.005, 0.153, 0.005);
+const drop = new T.PlaneGeometry(0.004, 0.148);
 const firefly = new T.PlaneGeometry(0.111, 0.111);
 const petal = new T.SphereGeometry(0.019, 6, 4);
 const point = new T.Object3D();
@@ -29,14 +29,14 @@ export function weather(scene: T.Scene, chapter: keyof typeof starts) {
     fog: !night,
     blending: night ? T.AdditiveBlending : T.NormalBlending,
     transparent: true,
-    opacity: rain ? 0.54 : 0.94,
+    opacity: rain ? 0.34 : 0.94,
     depthWrite: false,
     toneMapped: false,
   });
   const instances = new T.InstancedMesh(
     rain ? drop : night ? firefly : petal,
     material,
-    rain ? 536 : night ? 139 : 58,
+    rain ? 1836 : night ? 139 : 58,
   );
   instances.frustumCulled = false;
   scene.add(instances);
@@ -50,7 +50,11 @@ export function weather(scene: T.Scene, chapter: keyof typeof starts) {
         ? (home + 0.159 * Math.sin(time * 2 + phase)) * (low ? 0.22 : 1)
         : 5 - ((i * 0.319 + time * (rain ? 1.85 : 0.146)) % 1) * 5;
       const x = base + (rain ? y * 0.25 : 0.275 * Math.cos(phase + time));
-      point.position.set(x, y, z);
+      point.position.set(
+        x,
+        rain && Math.abs(x) < 0.91 && y < 2.4 && z > -0.92 ? -5 : y,
+        z,
+      );
       point.rotation.set(
         rain || night ? 0 : time + phase,
         0,

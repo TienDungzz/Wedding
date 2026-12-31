@@ -332,4 +332,6 @@ function recordStats(progress: number, ms: number, people = 0) {
   if (location.search.includes("qa"))
     output.textContent = calls + " calls · " + triangles + " triangles";
 }
+if (!demo && new URLSearchParams(location.search).get("scene") === "rain")
+  jump(0.64);
 requestAnimationFrame(render);

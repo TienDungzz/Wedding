@@ -219,3 +219,24 @@ function hairAccessories(head: T.Group, wedding: boolean) {
   }
   part(head, ivory, 0, 0.062, -0.384, 0.115, 0.11, 0.099, ball);
 }
+
+export function ribbon(head: T.Group) {
+  for (const s of [-1, 1]) {
+    const strip = new T.PlaneGeometry(0.088, 0.364, 5, 16);
+    const { position, uv } = strip.attributes;
+    for (let i = 0; i < position.count; i++) {
+      const t = 1 - uv.getY(i);
+      const x = position.getX(i);
+      position.setXYZ(
+        i,
+        0.233 + x + t * (0.148 + s * 0.062),
+        0.078 - 0.325 * t + 0.025 * Math.sin(t * 6 + s),
+        -0.366 - 0.112 * t + 0.023 * Math.sin(t * 6 + s) - x * 0.76,
+      );
+    }
+    strip.computeVertexNormals();
+    const tail = part(head, ivory, 0, 0, 0, 1, 1, 1, strip);
+    tail.material = tail.material.clone();
+    tail.material.side = T.DoubleSide;
+  }
+}

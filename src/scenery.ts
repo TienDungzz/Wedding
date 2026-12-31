@@ -17,7 +17,6 @@ import {
 import { stationFacade } from "./station";
 import type { starts } from "./journey";
 type Chapter = keyof typeof starts;
-const canopy = new T.SphereGeometry(1, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2);
 
 function arch(parent: T.Group) {
   const gate = group(parent, 0, 0, -0.74);
@@ -81,44 +80,6 @@ function picnic(parent: T.Group) {
   part(mill, gold, 0, 1.73, 0.611, 0.24, 0.24, 0.192, ball);
 }
 
-function rainBridge(parent: T.Group) {
-  for (let i = -20; i <= 13; i++)
-    part(
-      parent,
-      i % 2 ? 0x796058 : 0x9b8075,
-      0,
-      -0.088,
-      i * 0.312,
-      3.4,
-      0.15,
-      0.304,
-    );
-  for (const s of [-1, 1]) {
-    for (let i = -5; i < 4; i++) {
-      part(parent, 0xb18a6c, s * 1.64, 0.355, i * 1.073, 0.211, 0.853, 0.211);
-      part(parent, gold, s * 1.64, 0.79, i * 1.073, 0.207, 0.207, 0.207, ball);
-    }
-    part(parent, 0xc09162, s * 1.64, 0.61, 0, 0.147, 0.124, 10);
-  }
-  part(parent, 0x43222e, 0, 1.786, 0.247, 0.035, 1.396, 0.035, cylinder);
-  part(parent, wine, 0, 2.283, 0.247, 1.234, 0.402, 1.144, canopy);
-  part(parent, gold, 0, 2.682, 0.247, 0.064, 0.118, 0.064, cylinder);
-  for (let i = 0; i < 12; i++) {
-    const a = (i * Math.PI) / 6;
-    part(
-      parent,
-      wine,
-      Math.sin(a) * 0.99,
-      2.283,
-      0.247 + Math.cos(a) * 0.912,
-      0.653,
-      0.173,
-      0.495,
-      ball,
-    ).rotation.y = a;
-  }
-}
-
 function rootShadows(scene: T.Scene, bases: number[][]) {
   const material = new T.MeshBasicMaterial({
     transparent: true,
@@ -145,8 +106,7 @@ function rootShadows(scene: T.Scene, bases: number[][]) {
 
 function beds(parent: T.Scene, chapter: Chapter) {
   const bases: number[][] = [];
-  const autumn = chapter === "rain",
-    summer = chapter === "summer";
+  const summer = chapter === "summer";
   const night = chapter === "proposal";
   const garden = nursery(parent, night);
   const random = randomStream(184);
@@ -155,13 +115,13 @@ function beds(parent: T.Scene, chapter: Chapter) {
       const x = s * (3.44 + random() * 7.2);
       const h = 1.52 + random() * 2.21;
       const z = -2.3 - random() * 3;
-      const kind = autumn ? "maple" : i % 3 ? "orchard" : "cypress";
+      const kind = i % 3 ? "orchard" : "cypress";
       garden.add(kind, x, -0.26, z, h * (kind === "cypress" ? 0.88 : 1.15), h);
       garden.add("rose", x, -0.25, z + 0.28, 1.48, 1.013);
     }
     for (let i = 0; i < 90; i++) {
       const z = 3.61 - random() * 6.3;
-      const x = s * ((autumn ? 1.88 : night ? 1.91 : 1.58) + random() * 1.72);
+      const x = s * ((night ? 1.91 : 1.58) + random() * 1.72);
       const h = 0.304 + random() ** 2 * 0.37;
       bases.push([x, z, h * 1.26]);
       garden.add(
@@ -176,16 +136,15 @@ function beds(parent: T.Scene, chapter: Chapter) {
     for (let i = 0; i < 16; i++) {
       const x = s * ((summer || night ? 0.48 : 1.19) + random() * 1.67);
       const z = 2.17 + random() * 1.46;
-      if (!autumn) bases.push([x, z, 0.57]);
-      if (!autumn)
-        garden.add(
-          summer ? "sunflower" : "rose",
-          x,
-          -0.088,
-          z,
-          0.64,
-          0.26 + random() * 0.24,
-        );
+      bases.push([x, z, 0.57]);
+      garden.add(
+        summer ? "sunflower" : "rose",
+        x,
+        -0.088,
+        z,
+        0.64,
+        0.26 + random() * 0.24,
+      );
     }
   }
   if (chapter === "ceremony" || chapter === "ending") garland(garden);
@@ -253,10 +212,9 @@ function landscape(parent: T.Scene, chapter: Chapter) {
   backdrop(parent, chapter);
   const night = chapter === "proposal";
   const summer = chapter === "summer";
-  if (night || summer || chapter === "rain") {
+  if (night || summer) {
     water(parent, -0.124, false, night);
-    if (chapter === "rain") paving(parent, 3.3, 12, -1, masonry(true));
-    else paving(parent, 19, 8, 2.59, meadow(night));
+    paving(parent, 19, 8, 2.59, meadow(night));
   } else paving(parent, 22, 13, 0, masonry());
   if (chapter === "ceremony" || chapter === "ending") aisle(parent);
   beds(parent, chapter);
@@ -275,7 +233,6 @@ export function surroundings(parent: T.Scene, chapter: Chapter) {
   landscape(parent, chapter);
   if (chapter === "proposal") lanterns(set);
   if (chapter === "summer") picnic(set);
-  if (chapter === "rain") rainBridge(set);
   if (chapter === "ceremony" || chapter === "ending") arch(set);
   batch(set);
   if (["meeting", "ceremony", "ending"].includes(chapter)) {

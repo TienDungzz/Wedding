@@ -2,6 +2,9 @@
 
 ## 2026-12-31
 
+- Phase 4.7 — Dựng lại [cảnh mưa trên cầu đá](art/phase4/README.md) theo tranh 05. Hai người nhìn nhau, nắm tay và bước theo chiều cuộn. Chú rể che ô, cô dâu cầm bó hoa. Thêm lá phong, phản chiếu chân và tư thế tĩnh cho chế độ giảm chuyển động.
+- Thêm đường dẫn xem trước `?scene=rain`, kiểm tra quay về từ cảnh cầu hôn và lưu tám ảnh đối chiếu ở bốn kích thước màn hình.
+
 - Phase 4.6 — Chỉnh tỷ lệ, đường nét khuôn mặt và tóc của hai nhân vật. Tạo vai áo, tay áo và quần theo tư thế, thêm hoa thêu, khăn voan và ánh sáng viền ở lễ cưới. Đặt nhẫn lên ngón tay trong cảnh kết theo mockup 08.
 - Bổ sung [ảnh đối chiếu nhân vật V02 và V03](art/phase4/README.md), thông số vật liệu và chi phí kết xuất ở khung dọc.
 
