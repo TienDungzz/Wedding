@@ -2,6 +2,7 @@
 
 ## 2026-12-31
 
+- Sửa lỗi lệch tiến trình khi xoay màn hình, kể cả khi mở ảnh hoặc đọc thiệp. Bổ sung kiểm thử dọc – ngang – dọc ở sáu chương sau khi xuống ga.
 - Bắt đầu 4.1. Xuất đầu tàu V3, thêm trình xem Three.js tại `/?engine=v3`, kiểm thử bộ truyền trên GLB và lưu [bảng đối chiếu](art/engine/v3/README.md). Giữ nguyên bản 02 và hành trình Phase 3.
 - Sửa cảnh cầu hôn V04. Nhân vật nam quỳ một gối và nâng hộp nhẫn mở, nhân vật nữ quay về phía anh và đưa tay lên trước ngực. Giữ tư thế cũ ở các cảnh khác.
 - Hoàn tất Phase 3. Thử toàn tuyến với hai đoàn tàu, mỗi đầu máy kéo hai toa khách. Thêm sân ga, nhân vật và đạo cụ dạng khối. Hỗ trợ bàn phím, dừng khi đọc thiệp hoặc xem ảnh và kiểm tra luồng bằng Chromium.

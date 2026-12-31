@@ -58,15 +58,47 @@ try {
   await page.tap("#skip");
   await check("ceremony");
   assert.match(await page.innerText("#details"), /18:00/);
+  async function rotate(chapter) {
+    const progress = await page
+      .locator("output")
+      .evaluate((node) => JSON.parse(node.dataset.stats).progress);
+    for (const [width, height] of [
+      [844, 390],
+      [390, 844],
+    ]) {
+      await page.setViewportSize({ width, height });
+      await page.waitForFunction(
+        (w) => document.querySelector("canvas").width === w,
+        width,
+      );
+      await page.evaluate(
+        () =>
+          new Promise((done) =>
+            requestAnimationFrame(() => requestAnimationFrame(() => done())),
+          ),
+      );
+      assert.equal(
+        await page.locator("section").getAttribute("data-chapter"),
+        chapter,
+      );
+      await check(chapter);
+      const current = await page
+        .locator("output")
+        .evaluate((node) => JSON.parse(node.dataset.stats).progress);
+      assert.ok(Math.abs(current - progress) < 0.001);
+    }
+  }
   async function verifyPause() {
     await page.tap("#read");
     await page.locator("dialog").waitFor();
     const before = await page.evaluate(() => scrollY);
+    await rotate(await page.locator("section").getAttribute("data-chapter"));
+    assert.ok(await page.locator("dialog").isVisible());
     await page.keyboard.press("End");
     await page.mouse.wheel(0, 500);
     await page.keyboard.press("Escape");
     await page.locator("dialog").waitFor({ state: "hidden" });
-    assert.equal(await page.evaluate(() => scrollY), before);
+    assert.ok(Math.abs((await page.evaluate(() => scrollY)) - before) <= 1);
   }
   await verifyPause();
   const desktop = await browser.newPage({
@@ -101,6 +133,7 @@ try {
     [0.85, "ceremony"],
     [1, "ending"],
   ];
+  const rotated = new Set();
   for (const [progress, chapter] of [...steps, ...steps.reverse()]) {
     await page.evaluate(
       (p) =>
@@ -108,6 +141,10 @@ try {
       progress,
     );
     await check(chapter);
+    if (!rotated.has(chapter) && progress >= 0.4) {
+      await rotate(chapter);
+      rotated.add(chapter);
+    }
     if (chapter === "summer") {
       await page.locator("section img").waitFor({ state: "detached" });
       assert.ok(failedPhotos > 0);

@@ -75,6 +75,7 @@ Chỉ mở rộng cảnh khi người dùng đánh giá [đầu tàu trong Three
   - 2026-12-31 — Đã xuất đầu tàu V3 riêng và kiểm chứng kích thước, tâm bánh, cần piston, hành trình con trượt từ GLB. Đã ghi [ảnh đối chiếu và chuyển động](art/engine/v3/README.md). Chưa ghép vào tuyến hoặc dựng các mô hình còn lại.
 - [ ] 4.2 Tích hợp các mùa, mưa thu, đom đóm và cổng hoa. Tải trước cảnh kế tiếp, tái sử dụng cây và thanh tà vẹt.
 - [ ] 4.3 Đối chiếu ảnh từng chặng với mockup ở khung dọc và ngang. Kiểm tra cận cảnh đôi nhẫn.
+  - 2026-12-31 — Chromium kiểm tra 390 × 844 → 844 × 390 → 390 × 844 ở cả sáu chương sau khi xuống ga. Giữ đúng chương, hai nhân vật và không có tàu, kể cả khi đang mở ảnh hoặc đọc thiệp. Phần đối chiếu mỹ thuật từng cảnh còn chờ.
 
 **Đạt khi** — Tàu chỉ xuất hiện ở vé và cảnh đến ga. Từ khi hai người bước xuống, tất cả góc máy và giao diện phụ đều không còn tàu, kể cả khi thay đổi tỷ lệ màn hình.
 

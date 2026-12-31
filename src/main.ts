@@ -316,8 +316,15 @@ button("orbit", (b) => {
   b.textContent = orbit ? "Dừng xoay" : "Xoay góc nhìn";
 });
 let renderedProgress = -1;
+let resized = false;
+let restoredY = -1;
 function resize() {
-  renderedProgress = -1;
+  if (renderedProgress >= 0) {
+    // Preserve the chapter even if rotation rounds to a pixel across a boundary.
+    scrollTo(0, Math.round(renderedProgress * scrollRange()));
+    restoredY = scrollY;
+  }
+  resized = true;
   camera.aspect = innerWidth / innerHeight;
   camera.updateProjectionMatrix();
   renderer.setSize(innerWidth, innerHeight, false);
@@ -394,13 +401,18 @@ function render(ms: number) {
   const dt = Math.min(0.2, (ms - last) / 1000);
   last = ms;
   requestAnimationFrame(render);
-  if (dialog.open) return;
+  if (dialog.open && !resized) return;
   const max = scrollRange();
   if (auto) scrollTo(0, Math.min(max, scrollY + (dt * max) / 19));
   if (auto && scrollY >= max)
     document.querySelector<HTMLButtonElement>("#auto")!.click();
-  const progress = scrollY / max;
-  if (!demo && progress === renderedProgress) return;
+  const progress =
+    restoredY >= 0 && scrollY === restoredY
+      ? renderedProgress
+      : Math.min(1, Math.max(0, scrollY / max));
+  if (scrollY !== restoredY) restoredY = -1;
+  if (!demo && !resized && progress === renderedProgress) return;
+  resized = false;
   renderedProgress = progress;
   const state = journeyAt(demo ? starts.arrival : progress);
   showChapter(state);
