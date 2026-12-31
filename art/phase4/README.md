@@ -1,8 +1,30 @@
 # Đối chiếu Phase 4 · 2026-12-31
 
+## 4.6 · Hai nhân vật V03
+
+Người dùng muốn tăng chi tiết cho hai nhân vật V02. V03 giữ phong cách và trang phục của [mockup V04](../references/story-v04/review.pdf). Bản dựng Three.js đang chờ duyệt.
+
+| Cảnh | Bản V02 | V03 · 1280 × 720 | V03 · 390 × 844 | Chi tiết đối chiếu |
+| --- | --- | --- | --- | --- |
+| 03 · Gặp gỡ | [Trước](couple/1280-3.jpg) | [Ngang](couple-v03/1280-3.jpg) | [Dọc](couple-v03/390-3.jpg) | Ngôi tóc, đường cằm, cổ áo và gấu váy |
+| 04 · Dã ngoại | [Trước](couple/1280-4.jpg) | [Ngang](couple-v03/1280-4.jpg) | [Dọc](couple-v03/390-4.jpg) | Tay áo khi nâng máy ảnh và nếp quần lúc ngồi |
+| 05 · Mưa thu | [Trước](couple/1280-5.jpg) | [Ngang](couple-v03/1280-5.jpg) | [Dọc](couple-v03/390-5.jpg) | Mặt nhìn thẳng, cổ tay và cán ô |
+| 06 · Cầu hôn | [Trước](couple/1280-6.jpg) | [Ngang](couple-v03/1280-6.jpg) | [Dọc](couple-v03/390-6.jpg) | Tư thế quỳ, cánh tay nâng hộp và tóc nhìn nghiêng |
+| 07 · Lễ cưới | [Trước](couple/1280-7.jpg) | [Ngang](couple-v03/1280-7.jpg) | [Dọc](couple-v03/390-7.jpg) | Lễ phục đen, váy thêu và khăn voan |
+| 08 · Đôi nhẫn | [Trước](couple/1280-8.jpg) | [Ngang](couple-v03/1280-8.jpg) | [Dọc](couple-v03/390-8.jpg) | Khoảng cách hai gương mặt, ngón tay và hai nhẫn |
+
+![Cảnh cuối của bản V03](couple-v03/1280-8.jpg)
+
+- **Tỷ lệ và góc máy**. Ở tư thế đứng chuẩn, tâm đầu cao 1,682 đơn vị trước khi áp dụng tỷ lệ nhân vật. Hệ số đầu của chú rể là 0,79 và của cô dâu là 0,817. Góc quay thân khi gặp gỡ khoảng 54° mỗi bên. Trong cảnh kết, khoảng cách giữa hai trục thân là 0,61 đơn vị, góc nhìn dọc 38°.
+- **Chất liệu**. [Tóc](../../src/hair.ts) dùng lọn uốn có vân sợi, [vest và quần](../../src/tailoring.ts) dùng lưới uốn theo khớp và vân dệt. [Hoa văn](../../src/embroidery.ts) dùng chung trên váy, tay áo và voan trong. Vạt voan dài được dựng bằng một lưới riêng. Ánh sáng viền ấm xuất hiện ở hai cảnh lễ cưới.
+- **Chuyển động**. Cặp đôi tiến lại gần theo cuộn ở cảnh 03. Máy quay tiến gần ở cảnh 08, [nhẫn gắn với các ngón tay](../../src/details.ts) và không còn xoay độc lập. Tư thế khớp, nếp tóc và voan vẫn cố định trong từng cảnh. Nhân vật được dựng trực tiếp trong Three.js.
+- **Kiểm tra**. Ở mốc 42% trên khung dọc, bản V03 cần 60 lệnh vẽ và 289.240 tam giác, so với 50 lệnh và 247.334 tam giác của V02. Mốc cuối dùng 69 lệnh vẽ và 317.062 tam giác. Đây là thống kê kết xuất từ Chromium với SwiftShader. Chưa đo tốc độ trên điện thoại thật.
+
+Để chụp lại, chạy `npm run build` rồi `FRAMES=art/phase4/couple-v03 node tests/scenes.mjs`. Các ảnh dùng dữ liệu mẫu và chế độ giảm chuyển động.
+
 ## 4.5 · Hai nhân vật V02 và khu vườn
 
-[Mockup V04](../references/story-v04/review.pdf) đã được duyệt. Bản dựng nhân vật V02 trong Three.js đang chờ duyệt. Ảnh dưới đây dùng dữ liệu mẫu, Chromium với SwiftShader và chế độ giảm chuyển động.
+[Mockup V04](../references/story-v04/review.pdf) đã được duyệt. Giữ ảnh V02 để đối chiếu với V03. Ảnh dưới đây dùng dữ liệu mẫu, Chromium với SwiftShader và chế độ giảm chuyển động.
 
 | Mốc | 1280 × 720 | 390 × 844 | Chi tiết cần xem |
 | --- | --- | --- | --- |

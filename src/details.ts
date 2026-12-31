@@ -75,6 +75,48 @@ export function ringBox(torso: T.Group) {
   part(box, ivory, 0, 0.179, 0.021, 0.045, 0.052, 0.047, bud);
 }
 
+const band = new T.TorusGeometry(0.019, 0.0065, 10, 32);
+const gem = new T.OctahedronGeometry(0.013);
+
+function fingers(parent: T.Group, bride: boolean) {
+  for (let i = 0; i < 4; i++) {
+    const length = [0.063, 0.071, 0.067, 0.052][i];
+    const x = (i - 1.5) * 0.028 * (bride ? -1 : 1);
+    const finger = group(parent, x, 0.032, 0.011);
+    finger.rotation.z = 0.04 * (1.5 - i);
+    part(finger, skin, 0, length * 0.35, 0, 0.033, length * 0.96, 0.037, ball);
+    const tip = group(finger, 0, length * 0.69, 0);
+    tip.rotation.x = -0.49;
+    part(tip, skin, 0, 0.014, 0, 0.031, 0.056, 0.033, ball);
+    part(tip, 0xffc0a8, 0, 0.021, 0.014, 0.019, 0.022, 0.005, ball);
+    if (i !== 2) continue;
+    part(finger, gold, 0, 0.027, 0, 1, 1, 1, band).rotation.x = Math.PI / 2;
+    if (bride) part(finger, ivory, 0, 0.027, 0.025, 1, 1, 1, gem);
+  }
+}
+
+function joinedHand(parent: T.Group, hand: Point, bride: boolean) {
+  const base = group(parent, ...hand);
+  const y = new T.Vector3(0, bride ? 0.59 : 0.37, 1).normalize();
+  const z = new T.Vector3(bride ? 1 : -1, 0, 0);
+  const x = y.clone().cross(z);
+  base.setRotationFromMatrix(new T.Matrix4().makeBasis(x, y, z));
+
+  part(base, skin, 0, 0.001, 0, 0.133, 0.122, 0.072, ball);
+  part(
+    base,
+    skin,
+    bride ? 0.053 : -0.053,
+    0.009,
+    -0.01,
+    0.059,
+    0.099,
+    0.054,
+    ball,
+  ).rotation.z = 0.52;
+  fingers(base, bride);
+}
+
 export function wrist(
   parent: T.Group,
   elbow: Point,
@@ -82,6 +124,7 @@ export function wrist(
   s: number,
   bride: boolean,
   relaxed: boolean,
+  joined: boolean,
 ) {
   const axis = new T.Vector3(...hand).sub(new T.Vector3(...elbow));
   const base = group(parent, ...hand);
@@ -89,11 +132,13 @@ export function wrist(
   const w = bride ? 0.86 : 1;
   base.scale.setScalar(w);
   if (!bride) {
-    part(base, ivory, 0, -0.064, 0, 0.139, 0.039, 0.14, cylinder);
-    part(base, gold, s * 0.069, -0.062, 0, 0.022, 0.022, 0.022, bud);
+    part(base, ivory, 0, -0.064, 0, 0.123, 0.053, 0.123, cylinder);
+    part(base, gold, s * 0.061, -0.048, 0, 0.022, 0.022, 0.022, bud);
   } else
     part(base, gold, 0, -0.064, 0, 0.066, 0.066, 0.074, ring).rotation.x =
       Math.PI / 2;
+  if (!bride) sleeveButtons(base, s);
+  if (joined) return joinedHand(parent, hand, bride);
   part(base, skin, 0, 0.012, 0, 0.94, 0.89, 1.15, palm);
   part(
     base,
@@ -119,6 +164,14 @@ export function wrist(
       0.059,
       ball,
     );
+  }
+}
+
+function sleeveButtons(base: T.Group, s: number) {
+  for (let i = 0; i < 3; i++) {
+    const y = -0.085 - i * 0.024;
+    part(base, 0x3c261c, s * 0.067, y, 0.011, 0.014, 0.019, 0.019, bud);
+    part(base, gold, s * 0.073, y, 0.011, 0.006, 0.009, 0.009, bud);
   }
 }
 

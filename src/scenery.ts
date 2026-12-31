@@ -18,8 +18,6 @@ import { stationFacade } from "./station";
 import type { starts } from "./journey";
 type Chapter = keyof typeof starts;
 const canopy = new T.SphereGeometry(1, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2);
-const band = new T.TorusGeometry(1, 0.138, 16, 72);
-const diamond = new T.OctahedronGeometry(0.03);
 
 function arch(parent: T.Group) {
   const gate = group(parent, 0, 0, -0.74);
@@ -300,15 +298,4 @@ export function surroundings(parent: T.Scene, chapter: Chapter) {
     moon.scale.setScalar(0.816);
     parent.add(moon);
   }
-}
-
-export function weddingBands(parent: T.Object3D) {
-  const pair = group(parent, 0, 1.278, 0.312);
-  for (const s of [-1, 1]) {
-    const hoop = part(pair, gold, s * 0.053, 0, 0, 0.083, 0.083, 0.113, band);
-    hoop.rotation.y = s * 0.435;
-    hoop.rotation.x = s * 0.3;
-  }
-  part(pair, ivory, 0.06, 0.092, 0.021, 1, 1, 1, diamond);
-  return pair;
 }

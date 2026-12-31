@@ -2,6 +2,9 @@
 
 ## 2026-12-31
 
+- Phase 4.6 — Chỉnh tỷ lệ, đường nét khuôn mặt và tóc của hai nhân vật. Tạo vai áo, tay áo và quần theo tư thế, thêm hoa thêu, khăn voan và ánh sáng viền ở lễ cưới. Đặt nhẫn lên ngón tay trong cảnh kết theo mockup 08.
+- Bổ sung [ảnh đối chiếu nhân vật V02 và V03](art/phase4/README.md), thông số vật liệu và chi phí kết xuất ở khung dọc.
+
 - Phase 4.5 — Loại nền trắng giữa các tán cây, thêm bóng dưới bụi hoa và chỉnh khoảng cách giữa các cụm cây. Dựng lại khuôn mặt, tóc, trang phục và bàn tay của hai nhân vật ở cảnh 03–08. Chỉnh tư thế cầm vali, ô, hộp nhẫn và góc máy cận cảnh cuối trên điện thoại.
 - Lưu [18 ảnh đối chiếu nhân vật V02 và khu vườn](art/phase4/README.md) ở hai kích thước màn hình. Kiểm tra thêm bản HTML ngoại tuyến ở 1594 × 753. Bản 3D đang chờ duyệt mỹ thuật.
 

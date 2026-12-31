@@ -3,7 +3,7 @@ import * as T from "three";
 import { journeyAt, starts } from "./journey";
 import { group } from "./model";
 import { actor } from "./couple";
-import { surroundings, weddingBands } from "./scenery";
+import { surroundings } from "./scenery";
 import { weather } from "./weather";
 
 type State = ReturnType<typeof journeyAt>;
@@ -46,12 +46,11 @@ function stage(chapter: Chapter, environment: T.Texture) {
   const right = actor(pair, true, chapter);
   for (const person of [left, right])
     contact(person, chapter === "summer" ? 1.76 : 1.36, 1.52, 0.017);
-  const bands = chapter === "ending" ? weddingBands(scene) : null;
   const atmosphere = weather(scene, chapter);
   function pose(local: number, time: number) {
     const gap =
       chapter === "ending"
-        ? 0.348
+        ? 0.305
         : chapter === "meeting"
           ? 0.505 + 0.21 * (1 - local) ** 2
           : chapter === "proposal" || chapter === "summer"
@@ -59,7 +58,6 @@ function stage(chapter: Chapter, environment: T.Texture) {
             : 0.436;
     left.position.x = -gap;
     right.position.x = gap;
-    if (bands) bands.rotation.y = 0.29 * Math.sin(local * Math.PI);
     atmosphere(time);
   }
   return { scene, pair, pose };
@@ -70,12 +68,12 @@ function frame(camera: T.PerspectiveCamera, state: State, aspect: number) {
   const end = chapter === "ending";
   const zoom = end ? T.MathUtils.smoothstep(local, 0, 1) : 0;
   const height =
-    chapter === "summer" ? 0.749 : end ? 1.59 - 0.023 * zoom : 1.17;
+    chapter === "summer" ? 0.749 : end ? 1.59 - 0.012 * zoom : 1.17;
   const width =
     chapter === "proposal" ? 3.51 : chapter === "summer" ? 3.64 : 2.96;
   const halfFov = Math.tan(T.MathUtils.degToRad(camera.fov / 2));
   const radius = end
-    ? Math.max(3.92 - 1.21 * zoom, (2.12 - 0.43 * zoom) / aspect)
+    ? Math.max(3.92 - 1.69 * zoom, (2.12 - 0.52 * zoom) / aspect)
     : Math.max(5.42 - local * 0.38, width / (2 * aspect * halfFov));
   const y =
     chapter === "ceremony" && aspect < 1

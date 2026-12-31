@@ -1,5 +1,7 @@
 import * as T from "three";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
+import { painted } from "./hallMaterials";
+import { randomStream } from "./surfaces";
 import { part, ball, ivory, flower, type Point } from "./model";
 
 // Give each sweep a tapered section, with fine strand ridges running root to tip.
@@ -35,70 +37,94 @@ function lock(points: Point[], radius: number, tone: number) {
   return geo;
 }
 
+function swept(side: number, i: number, bride: boolean) {
+  const d = i * 0.041;
+  const x = bride ? -0.075 : 0.123;
+  const wave = bride ? 0.014 : 0.048;
+  return lock(
+    [
+      [x, 0.256 + 0.62 * d, 0.158 - 0.96 * d],
+      [x + side * 0.084, 0.274 + 0.59 * d, 0.228 - 0.86 * d],
+      [side * 0.176, 0.201 + 0.7 * d, 0.248 - 0.8 * d],
+      [side * 0.253, 0.157 + wave + 0.57 * d, 0.18 - 0.72 * d],
+      [side * 0.312, 0.164 + wave + 0.26 * d, 0.076 - d],
+      [side * 0.321, 0.105 + 0.08 * d, -0.071 - d * 0.79],
+      [side * 0.23, 0.028, -0.275],
+    ],
+    (bride ? 0.062 : 0.057) + 0.008 * Math.sin(i * 2),
+    0.92 + 0.19 * Math.cos(i * 2),
+  );
+}
+
 function fringe(bride: boolean) {
   const locks: T.BufferGeometry[] = [];
-  const parting = bride ? -0.065 : 0.145;
   for (const s of [-1, 1]) {
-    for (let i = 0; i < 5; i++) {
-      const d = i * 0.042;
+    for (let i = 0; i < 5; i++) locks.push(swept(s, i, bride));
+    for (let i = 0; i < 3; i++) {
+      const d = i * 0.047;
       locks.push(
         lock(
           [
-            [parting, 0.224 + d * 0.67, 0.156 - d * 0.9],
-            [parting + s * 0.076, 0.255 + d * 0.57, 0.218 - d * 0.94],
-            [s * (0.207 - d * 0.13), 0.21 + d * 0.68, 0.214 - d],
-            [s * (0.297 + d * 0.18), 0.132 + d * 0.42, 0.119 - d],
-            [s * 0.312, 0.06 + d * 0.12, -0.027 - d],
-            [s * 0.228, -0.068, -0.224],
+            [s * 0.091, 0.333, -0.024],
+            [s * 0.254, 0.244, 0.094 - d],
+            [s * 0.321, 0.135, 0.025 - d],
+            [s * 0.327, 0.055 - d * 0.45, -0.139],
+            [s * 0.238, 0.064 - d, -0.26],
+            [s * 0.172, -0.163, -0.26],
           ],
-          0.055 + (bride ? 0.015 : 0),
-          0.95 + (i % 2) * 0.21,
+          0.067,
+          0.85 + i * 0.12,
         ),
       );
     }
     locks.push(
       lock(
         [
-          [s * 0.168, 0.263, 0.148],
-          [s * 0.279, 0.16, 0.132],
-          [s * 0.314, 0.067, 0.106],
-          [s * 0.305, -0.071, 0.082],
+          [s * 0.166, 0.26, 0.152],
+          [s * 0.264, 0.134, 0.175],
+          [s * 0.315, 0.044, 0.113],
+          [s * 0.296, -0.084, 0.107],
         ],
-        0.036,
-        0.78,
+        0.035,
+        0.74,
       ),
     );
   }
   if (!bride)
-    locks.push(
-      lock(
-        [
-          [0.147, 0.235, 0.176],
-          [0.04, 0.277, 0.246],
-          [-0.122, 0.205, 0.268],
-          [-0.202, 0.102, 0.223],
-        ],
-        0.052,
-        1.17,
-      ),
-    );
+    for (let i = 0; i < 3; i++) {
+      const d = 0.043 * i;
+      locks.push(
+        lock(
+          [
+            [0.153, 0.25 + d, 0.162],
+            [0.081, 0.293 + d * 0.62, 0.26 - d * 0.65],
+            [-0.075, 0.215 + d, 0.284 - d * 0.44],
+            [-0.203, 0.172 + d, 0.233 - d * 0.45],
+            [-0.28, 0.2 + d * 0.48, 0.114 - d * 0.8],
+            [-0.334, 0.082, 0.02 - d],
+          ],
+          0.046,
+          0.89 + i * 0.16,
+        ),
+      );
+    }
   return locks;
 }
-
 function waves() {
   return Array.from({ length: 12 }, (_, i) => {
     const a = (i * 2) / 11 - 1;
     const x = a * 0.28;
-    const z = -0.275 + 0.13 * a * a;
+    const z = -0.295 + 0.19 * a * a;
+    const curl = 0.046 * Math.sin(i * 1.7);
     return lock(
       [
         [x * 0.54, 0.26, -0.148],
         [x, 0.04, z],
         [x * 0.97, -0.17, z - 0.025],
-        [x * 1.1, -0.36, z - 0.105],
-        [x * 0.91, -0.53, z - 0.041],
-        [x * 1.06, -0.689, z - 0.065],
-        [x * 0.81, -0.78 + 0.06 * Math.sin(i), z + 0.009],
+        [x * 1.1, -0.34 + curl, z - 0.127],
+        [x * 0.88, -0.52 + curl, z - 0.023],
+        [x * 1.02, -0.676 + curl, z - 0.143],
+        [x * 0.81, -0.884 + 0.047 * Math.sin(i), z - 0.026],
       ],
       0.094 + 0.015 * Math.sin(i),
       0.87 + 0.29 * Math.cos(i * 2),
@@ -110,17 +136,49 @@ const styles = [
   mergeGeometries(fringe(false)),
   mergeGeometries([...fringe(true), ...waves()]),
 ];
+const streaks = painted(256, 256, (c) => {
+  c.fillStyle = "#d2b7a6";
+  c.fillRect(0, 0, 256, 256);
+  const random = randomStream(471);
+  for (let i = 0; i < 320; i++) {
+    const x = random() * 256;
+    c.strokeStyle = i % 3 ? "#fff4dc5f" : "#54271b88";
+    c.lineWidth = 0.4 + random() * 2;
+    c.beginPath();
+    c.moveTo(x, 0);
+    c.bezierCurveTo(x + random() * 8, 116, x - random() * 9, 182, x, 256);
+    c.stroke();
+  }
+});
 const hair = new T.MeshStandardMaterial({
-  color: 0x573026,
-  roughness: 0.54,
+  color: 0x582e23,
+  map: streaks,
+  bumpMap: streaks,
+  bumpScale: 0.0025,
+  roughness: 0.47,
   vertexColors: true,
   side: T.DoubleSide,
 });
 export function hairstyle(head: T.Group, bride: boolean, wedding: boolean) {
-  part(head, 0x321916, 0, 0.078, -0.074, 0.703, 0.665, 0.644, ball);
+  part(head, 0x321916, 0, 0.068, -0.075, 0.717, 0.669, 0.638, ball);
   const strands = part(head, 0xffffff, 0, 0, 0, 1, 1, 1, styles[Number(bride)]);
   strands.material = hair;
+  for (const s of [-1, 1])
+    part(
+      head,
+      0x351b17,
+      s * 0.282,
+      0.097,
+      0.081,
+      0.108,
+      0.221,
+      0.192,
+      ball,
+    ).rotation.z = -s * 0.34;
   if (!bride) return;
+  hairAccessories(head, wedding);
+}
+function hairAccessories(head: T.Group, wedding: boolean) {
   for (const s of [-1, 1]) {
     const bow = part(
       head,
@@ -151,12 +209,12 @@ export function hairstyle(head: T.Group, bride: boolean, wedding: boolean) {
       for (let i = 0; i < 5; i++) {
         const f = flower(
           head,
-          s * (0.353 - i * 0.019),
-          0.108 + i * 0.033,
-          0.139 - i * 0.027,
-          0.107,
+          s * (0.405 - i * 0.002),
+          0.099 + 0.061 * Math.sin(i * 2),
+          0.035 - i * 0.045,
+          i === 2 ? 0.139 : 0.083,
         );
-        f.rotation.y = s * 1.06;
+        f.rotation.y = s * 1.44;
       }
   }
   part(head, ivory, 0, 0.062, -0.384, 0.115, 0.11, 0.099, ball);

@@ -15,17 +15,20 @@ import type { starts } from "./journey";
 import { luggage, shoes, wrist, ringBox } from "./details";
 import { skin, portrait } from "./portrait";
 import { hairstyle } from "./hair";
+import { fitted } from "./tailoring";
+import { bridalVeil } from "./embroidery";
 import { dress, suit } from "./clothing";
 type Chapter = keyof typeof starts;
 const eye = 0x241719,
   brown = 0x593424,
-  sage = 0x566943;
+  sage = 0x53653b;
 
 function legs(
   person: T.Group,
   bride: boolean,
   kneel: boolean,
   picnic: boolean,
+  wedding: boolean,
 ) {
   for (const s of [-1, 1]) {
     const z = s * (bride ? 0.081 : 0.112);
@@ -42,19 +45,13 @@ function legs(
       knee.splice(0, 3, s * 0.304, 0.202, 0.288);
       ankle.splice(0, 3, -z, 0.09, 0.47);
     }
-    for (const [a, b] of [
-      [hip, knee],
-      [knee, ankle],
-    ])
-      limb(person, bride ? skin : brown, a, b, bride ? 0.109 : 0.184);
-    part(
+    fitted(
       person,
-      bride ? skin : brown,
-      ...knee,
-      bride ? 0.115 : 0.187,
-      bride ? 0.118 : 0.184,
-      bride ? 0.115 : 0.187,
-      ball,
+      bride ? skin : wedding ? 0x211e23 : brown,
+      hip,
+      knee,
+      ankle,
+      true,
     );
     shoes(person, ankle, bride, kneel && s < 0);
   }
@@ -68,10 +65,10 @@ function hands(
 ) {
   for (const s of [-1, 1]) {
     const shoulder: Point = [s * 0.22, 0.486, 0];
-    const elbow: Point = [s * 0.277, 0.224, 0.069];
+    const elbow: Point = [s * 0.28, 0.221, 0.038];
     const hand: Point = [s * 0.274, -0.031, 0.103];
     if (bride || chapter === "ending")
-      hand.splice(0, 3, s * 0.059, 0.263, 0.323);
+      hand.splice(0, 3, s * 0.054, 0.217, 0.323);
     if (chapter === "proposal") {
       hand.splice(0, 3, s * 0.069, bride ? 0.517 : 0.49, bride ? 0.24 : 0.555);
       elbow[2] = bride ? 0.1 : 0.26;
@@ -84,25 +81,22 @@ function hands(
     if (chapter === "rain" && !bride && s === 1)
       hand.splice(0, 3, 0.362, 0.39, 0.308);
     if (chapter === "ending") {
-      hand[1] = bride ? 0.441 : 0.413;
-      hand[2] = 0.289;
+      hand[0] = s * 0.11;
+      hand[1] = bride ? 0.375 : 0.424;
+      hand[2] = 0.264;
+      elbow[2] = 0.086;
     }
-    const arm = bride ? skin : color;
-    limb(torso, arm, shoulder, elbow, bride ? 0.122 : 0.164);
-    part(
+    fitted(torso, bride ? skin : color, shoulder, elbow, hand);
+    const joined = chapter === "ending" && s === (bride ? 1 : -1);
+    wrist(
       torso,
-      arm,
-      ...elbow,
-      bride ? 0.114 : 0.155,
-      bride ? 0.119 : 0.155,
-      bride ? 0.115 : 0.155,
-      ball,
+      elbow,
+      hand,
+      s,
+      bride,
+      chapter === "meeting" && !bride,
+      joined,
     );
-    const palm = new T.Vector3(...hand);
-    const axis = new T.Vector3(...elbow).sub(palm).normalize();
-    const cuff = palm.addScaledVector(axis, bride ? 0.032 : 0.061).toArray();
-    limb(torso, arm, elbow, cuff, bride ? 0.104 : 0.142);
-    wrist(torso, elbow, hand, s, bride, chapter === "meeting" && !bride);
   }
 }
 
@@ -160,43 +154,63 @@ export function actor(parent: T.Group, bride: boolean, chapter: Chapter) {
   const kneel = chapter === "proposal" && !bride;
   const picnic = chapter === "summer";
   const color = bride ? ivory : wedding ? 0x21212a : sage;
-  if (!bride || !picnic) legs(person, bride, kneel, picnic);
+  if (!bride || !picnic) legs(person, bride, kneel, picnic, wedding);
   const torso = group(person, 0, kneel ? 0.531 : picnic ? 0.191 : 0.804);
   torso.rotation.x = kneel ? 0.04 : 0;
   if (bride) dress(torso, wedding, picnic);
   else suit(torso, color, wedding);
-  part(torso, skin, 0, 0.604, 0, 0.155, 0.247, 0.155, cylinder);
-  const head = group(torso, 0, 0.923, 0.029);
-  head.rotation.x =
-    chapter === "proposal"
-      ? bride
-        ? 0.137
-        : -0.156
-      : chapter === "ending"
-        ? 0.284
-        : 0;
-  head.rotation.y = chapter === "ceremony" ? (bride ? -0.42 : 0.42) : 0;
+  part(torso, 0xda885f, 0, 0.604, 0, 0.157, 0.256, 0.163, cylinder);
+  const head = group(torso, 0, 0.878, 0.029);
+  if (chapter === "proposal") head.rotation.x = bride ? 0.137 : -0.156;
+  head.rotation.y = chapter === "ceremony" ? (bride ? -0.5 : 0.5) : 0;
   portrait(head, bride, chapter === "ending");
-  if (chapter === "meeting") {
+  if (chapter === "ending") {
+    head.position.y = bride ? 0.85 : 0.934;
+    head.rotation.x = bride ? 0.035 : 0.419;
+  }
+  if (chapter === "meeting" || chapter === "ceremony") {
     head.rotation.x = bride ? -0.135 : 0.138;
-    head.rotation.y = bride ? -0.07 : 0.07;
+    head.rotation.y += bride ? -0.07 : 0.07;
   }
   hairstyle(head, bride, wedding);
-  head.scale.setScalar(bride ? 0.921 : 0.891);
-  if (chapter === "meeting" || chapter === "rain" || chapter === "proposal")
+  head.scale.setScalar(bride ? 0.817 : 0.79);
+  if (["meeting", "rain", "proposal", "ceremony"].includes(chapter))
     person.scale.setScalar(bride ? 0.939 : 1.055);
   hands(torso, bride, color, chapter);
   accessories(torso, bride, chapter);
   const angle = {
-    meeting: 0.808,
+    meeting: 0.942,
     summer: 0.91,
     rain: 0.19,
     proposal: 1.32,
-    ceremony: 0.22,
+    ceremony: 0.36,
     ending: 1.32,
     ticket: 0,
     arrival: 0,
   };
   person.rotation.y = (bride ? -1 : 1) * angle[chapter];
-  return batch(person);
+  batch(person);
+  if (wedding) backlight(person);
+  if (bride && wedding) bridalVeil(person);
+  return person;
+}
+
+// The low sun behind the arch catches the outer edges of hair and clothing.
+function backlight(person: T.Group) {
+  for (const mesh of person.children) {
+    if (!(mesh instanceof T.InstancedMesh)) continue;
+    const material: T.MeshStandardMaterial = mesh.material;
+    if (material.metalness) continue;
+    material.onBeforeCompile = (shader) => {
+      shader.fragmentShader = shader.fragmentShader.replace(
+        "#include <opaque_fragment>",
+        `
+        float grazing=1.-clamp(dot(normal,normalize(vViewPosition)),0.,1.);
+        float litSide=smoothstep(-.28,.84,dot(normal,vec3(-.59,.8,0.)));
+        outgoingLight+=vec3(.88,.37,.115)*pow(grazing,3.3)*litSide;
+        #include <opaque_fragment>
+      `,
+      );
+    };
+  }
 }

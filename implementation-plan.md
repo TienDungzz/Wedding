@@ -1,6 +1,6 @@
 # Kế hoạch triển khai Wedding — The Journey to Us
 
-**Phase 4 · Đã dựng Ga Bình Minh và nhân vật V02, chờ duyệt hình ảnh 3D** — Đã duyệt [bộ mockup V04](art/references/story-v04/review.pdf) và [Ga Bình Minh V06](art/references/README.md) cho đoạn vào ga. Đã kiểm chứng dữ liệu thiệp và tiến trình tám chương.
+**Phase 4 · Đã dựng Ga Bình Minh và nhân vật V03, chờ duyệt hình ảnh 3D** — Đã duyệt [bộ mockup V04](art/references/story-v04/review.pdf) và [Ga Bình Minh V06](art/references/README.md) cho đoạn vào ga. Đã kiểm chứng dữ liệu thiệp và tiến trình tám chương.
 
 **Trạng thái** — Đã chọn ý tưởng chuyến tàu với hôn nhân là đích đến. Đã dựng [tám chương trong Three.js](art/phase4/README.md) với đầu máy V3 đã duyệt. Phase 0 còn thiếu vé HTML và luồng mở thiệp.
 
@@ -82,7 +82,10 @@ Mốc chất lượng đặt ra là 8/10 so với vé v03. Người dùng đã d
   - 2026-12-31 — Đã kiểm tra [12 ảnh từ cầu tới cảnh 03](art/phase4/README.md) trên Chromium ở 1280 × 720 và 390 × 844. Ảnh hai tàu dừng ở mốc 32% trùng khớp khi cuộn ngược. Đã đo khoảng hở hai đường ray, kiểm tra góc máy ở năm tỷ lệ, thao tác bỏ qua, xoay màn hình và thiệp dự phòng. Cả 30 kiểm thử và bản build đều đạt. Chưa đo hiệu năng trên thiết bị thật.
 
 - [x] 4.5 Xử lý nền trắng trên cây và chỉnh tạo hình hai nhân vật trong sáu cảnh sau ga theo V04.
-  - 2026-12-31 — Đã [đối chiếu 18 ảnh](art/phase4/README.md) ở 1280 × 720 và 390 × 844. Kiểm tra thêm bản HTML ở 1594 × 753 khi ngắt mạng. Cảnh gặp gỡ không còn mảng nền trắng giữa các cây bách ở những góc đã kiểm tra. Hai người giữ đúng đạo cụ và tư thế của từng chặng. Build và 30 kiểm thử đạt. Chromium đã kiểm tra cuộn hai chiều, bỏ qua đến lễ đường, xoay màn hình, ảnh lỗi và thiệp dự phòng khi thiếu mô hình hoặc WebGL. Chờ người dùng duyệt bản dựng V02.
+  - 2026-12-31 — Đã [đối chiếu 18 ảnh](art/phase4/README.md) ở 1280 × 720 và 390 × 844. Kiểm tra thêm bản HTML ở 1594 × 753 khi ngắt mạng. Cảnh gặp gỡ không còn mảng nền trắng giữa các cây bách ở những góc đã kiểm tra. Hai người giữ đúng đạo cụ và tư thế của từng chặng. Build và 30 kiểm thử đạt. Chromium đã kiểm tra cuộn hai chiều, bỏ qua đến lễ đường, xoay màn hình, ảnh lỗi và thiệp dự phòng khi thiếu mô hình hoặc WebGL. Người dùng đề nghị tăng mức chi tiết của hai nhân vật.
+
+- [x] 4.6 Tăng chi tiết hai nhân vật trong cả sáu cảnh sau ga theo V04 và đặt nhẫn lên ngón tay ở cảnh 08.
+  - 2026-12-31 — Đã kiểm tra [các góc nhìn của V03](art/phase4/README.md) trên Chromium ở 1280 × 720 và 390 × 844. Bản HTML ngoại tuyến đi qua sáu cảnh theo chiều xuôi và ngược. Ở mỗi mốc đều có hai nhân vật và không có tàu. Build và 30 kiểm thử đạt. Chromium đã thử cuộn hai chiều, xoay màn hình, đến ngay lễ đường, xem lại và đọc thiệp dự phòng khi thiếu WebGL hoặc mô hình. Chờ duyệt hình ảnh V03.
 
 **Kiểm chứng 4.1–4.3** — 23/23 kiểm thử đạt và build thành công. Chromium đã thử cuộn xuôi, ngược, bỏ qua, xem lại và xoay màn hình. Khi tắt WebGL hoặc trả về HTTP 404 cho toa khách, thiệp HTML vẫn hiển thị lịch và liên kết bản đồ.
 
