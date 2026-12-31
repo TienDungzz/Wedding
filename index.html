@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="vi">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Wedding Express · Thử nghiệm 3D</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: linear-gradient(#bad4d9, #fff1cf 43%, #adba94);
+      color: #621729;
+      font-family: Georgia, serif;
+    }
+    canvas,
+    section {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    section {
+      pointer-events: none;
+      text-align: center;
+      background: linear-gradient(#fffae9c9, transparent 32%, transparent 70%, #17271ed9);
+      padding: 6vh 12px;
+    }
+    small {
+      letter-spacing: 0.28em;
+      font: 600 11px system-ui;
+    }
+    h1 {
+      font: italic clamp(28px, 4vw, 60px) Georgia;
+      margin: 10px auto;
+    }
+    footer {
+      position: absolute;
+      bottom: 5%;
+      left: 0;
+      width: 100%;
+      color: white;
+    }
+    button {
+      pointer-events: auto;
+      border: 1px solid #fff9;
+      border-radius: 25px;
+      background: #491425db;
+      color: white;
+      padding: 12px 17px;
+      margin: 4px;
+      font: 15px Georgia;
+      cursor: pointer;
+    }
+    main {
+      height: 400vh;
+    }
+    main.static { height: auto; min-height: 100vh; text-align: center; padding: 12vh 1rem; background: #fffdf8; }
+    small { text-transform: uppercase; }
+    section img { max-width: 95%; max-height: 32vh; border-radius: 8px; }
+    #details { pointer-events: auto; line-height: 1.5; }
+    section.paper { background: #fffaf1; overflow: auto; pointer-events: auto; }
+    .paper footer { position: static; color: inherit; margin-top: 5vh; }
+    output {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      font: 12px monospace;
+      background: #fff;
+    }
+  </style>
+  <main></main>
+  <section>
+    <small></small>
+    <h1></h1>
+    <div id="details" hidden></div>
+    <footer>
+      <p>Cuộn hoặc vuốt để theo tàu</p>
+      <button id="skip">Đến ngay lễ đường</button><button id="replay" hidden>Xem lại</button>
+      <button id="auto">Chạy thử</button><button id="view">Hai đoàn tàu</button
+      ><button id="orbit">Xoay góc nhìn</button>
+    </footer>
+  </section>
+  <output></output>
+  <script type="module" src="/src/entry.ts"></script>
+</html>

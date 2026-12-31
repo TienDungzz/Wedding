@@ -1,6 +1,6 @@
 # Kế hoạch triển khai Wedding — The Journey to Us
 
-**Phase 1 hoàn tất ngày 2026-12-30** — Người dùng đã duyệt cả 17 trang của [bộ mockup V04](art/references/story-v04/review.pdf). Tiếp theo là hoàn thiện vé HTML và luồng mở thiệp ở Phase 0.
+**Phase 2 hoàn tất ngày 2026-12-31** — Người dùng đã duyệt cả 17 trang của [bộ mockup V04](art/references/story-v04/review.pdf). Đã kiểm chứng dữ liệu thiệp và tiến trình tám chương.
 
 **Trạng thái** — Đã chọn ý tưởng chuyến tàu với hôn nhân là đích đến. Đã chọn Hybrid 3D và thử nghiệm riêng phần đường sắt. Phase 0 còn thiếu vé HTML và luồng mở thiệp.
 
@@ -41,9 +41,13 @@ Vé khởi hành v03 đã duyệt trên cả hai thiết bị. Cảnh “Hai ng�
 
 ## Phase 2 — Dữ liệu thiệp và tiến trình
 
-- [ ] 2.1 Tách tên hai người, lời mời chung “Trân trọng kính mời Quý khách”, ngày giờ kèm múi giờ, địa chỉ, liên kết bản đồ, ảnh và lời dẫn khỏi mã dựng cảnh. Chuẩn bị dữ liệu minh họa.
-- [ ] 2.2 Ánh xạ tiến trình từ 0 đến 1 sang chương, vị trí tàu và camera. Quy định trạng thái trước và sau khi vào cua, đến ga và xem lại.
-- [ ] 2.3 Viết kiểm thử cho các ranh giới chương, cuộn ngược, bỏ qua, xem lại, mở cùng liên kết trên nhiều thiết bị và thiếu ảnh.
+- [x] 2.1 Tách tên hai người, lời mời chung “Trân trọng kính mời Quý khách”, ngày giờ kèm múi giờ, địa chỉ, liên kết bản đồ, ảnh và lời dẫn khỏi mã dựng cảnh. Chuẩn bị dữ liệu minh họa.
+  - Kiểm chứng 2.1 — 4/4 kiểm thử đạt với TZ=America/New_York, build thành công. Chromium 375 × 812 tắt WebGL hiển thị đủ lời mời, lịch theo giờ Việt Nam và liên kết đúng địa chỉ mẫu.
+- [x] 2.2 Ánh xạ tiến trình từ 0 đến 1 sang chương, vị trí tàu và camera. Quy định trạng thái trước và sau khi vào cua, đến ga và xem lại.
+  - Kiểm chứng 2.2 — 6/6 kiểm thử đạt, build thành công. Chromium 390 × 844 chạy qua tám chương, cuộn ngược, đến ngay lễ đường và xem lại. Các cảnh sau ga đang dùng lời dẫn tạm.
+- [x] 2.3 Viết kiểm thử cho các ranh giới chương, cuộn ngược, bỏ qua, xem lại, mở cùng liên kết trên nhiều thiết bị và thiếu ảnh.
+
+**Kiểm chứng 2.3 ngày 2026-12-31** — 15/15 kiểm thử đạt, gồm bảy ranh giới và 1.001 vị trí theo hai chiều. Build và `npm run test:journey` đạt trên Chromium với hai phiên độc lập 390 × 844 và 1440 × 900. Đã thử bỏ qua, xem lại và lỗi ảnh HTTP 404. Số nhân vật được kiểm tra trong dữ liệu tiến trình, hình ảnh nhân vật sẽ được kiểm tra khi dựng cảnh.
 
 **Đạt khi** — Cùng một vị trí trên hành trình cho cùng số tàu và nhân vật dù đi từ hướng nào. Thiệp vẫn đọc được khi thiếu dữ liệu tùy chọn.
 

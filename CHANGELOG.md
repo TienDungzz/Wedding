@@ -1,7 +1,14 @@
 # Nhật ký thay đổi
 
+## 2026-12-31
+
+- Hoàn tất Phase 2. Thêm kiểm thử ranh giới chương, cuộn ngược, bỏ qua, xem lại, mở chung liên kết trên hai kích thước màn hình và thiếu ảnh.
+- Hiển thị ảnh mẫu ở cảnh mùa hè và mưa. Khi tải ảnh thất bại, giữ lời dẫn và các nút điều hướng.
+
 ## 2026-12-30
 
+- Triển khai 2.2. Đồng bộ hai đoàn tàu và camera theo vị trí cuộn, dừng tàu trước cảnh gặp gỡ. Thêm điều hướng đến lễ đường và xem lại, kiểm tra trên Chromium khổ dọc.
+- Triển khai 2.1 trên nhánh phase/2. Tách dữ liệu thiệp mẫu khỏi Three.js, hiển thị lịch và liên kết bản đồ khi thiếu WebGL. Bổ sung kiểm thử múi giờ và thay dữ liệu.
 - Người dùng đã duyệt cả 17 trang [mockup V04](art/references/story-v04/review.pdf). Hoàn tất Phase 1. Bản dựng Three.js sẽ được đánh giá riêng.
 - Bỏ toa than và trang thiết kế riêng của toa này khỏi [bộ duyệt V04](art/references/story-v04/review.pdf). Mỗi đầu tàu kéo hai toa khách.
 - Bỏ màn hình mở hộp nhẫn trong [V04](art/references/story-v04/review.pdf). Cảnh 06 là kỷ niệm của đôi uyên ương. Bộ duyệt còn 18 trang.

@@ -4,6 +4,12 @@ Wedding là dự án thiệp cưới 3D tương tác dành cho điện thoại. 
 
 **Trạng thái hiện tại** — Đã duyệt toàn bộ [17 trang mockup V04](art/references/story-v04/review.pdf) ngày 2026-12-30. Đã có [bản thử Hybrid 3D](art/poc/README.md). Thiệp hoàn chỉnh chưa được triển khai.
 
+## Dữ liệu thiệp mẫu
+
+Chỉnh [src/invitation.ts](src/invitation.ts) để thay tên, lời mời chung, lịch, địa điểm, ảnh và lời dẫn. Mỗi mốc giờ dùng ISO 8601 có độ lệch UTC. Thiệp hiển thị theo `timeZone` của nơi tổ chức. Khi không có `mapUrl`, thiệp tạo liên kết Google Maps từ địa chỉ.
+
+Minh và An, lịch lễ và địa chỉ chỉ là ví dụ. Hai ảnh minh họa lấy từ mockup V04. Thay dữ liệu, kiểm tra vị trí bản đồ rồi bỏ cờ `sample` trước khi gửi khách.
+
 ## Trải nghiệm dự kiến
 
 - **Khởi hành.** Khách chạm vào tấm vé mời để bấm một lỗ hình trái tim và bắt đầu hành trình.
@@ -15,7 +21,7 @@ Khách cần xem nhanh giờ và địa điểm có thể chọn **Đến ngay l
 
 ## Bắt đầu phát triển
 
-Bản bàn giao Phase 1 gồm thiết kế và tài liệu. Các lệnh dưới đây dùng cho bản thử nghiệm có mã nguồn và package.json, được quản lý riêng.
+Phase 2 đã có mã nguồn và bộ kiểm thử luồng tám chương.
 
 Xem [đầu tàu Blender trong Three.js](art/engine/README.md) tại `/?engine` sau khi chạy máy chủ.
 
@@ -26,7 +32,7 @@ npm ci
 npm run dev
 ```
 
-Cuộn hoặc vuốt để di chuyển tàu. Dùng “Chạy thử” để tự chạy, “Hai đoàn tàu” để đổi camera và “Xoay góc nhìn” để kiểm tra mô hình. Thêm `?qa=1` để xem số lệnh vẽ và tam giác.
+Cuộn hoặc vuốt để di chuyển tàu. Dùng “Chạy thử” để tự chạy. Tại `/?poc`, dùng “Hai đoàn tàu” để đổi camera và “Xoay góc nhìn” để kiểm tra mô hình. Mở `/?poc&qa=1` để xem số lệnh vẽ và tam giác.
 
 ```sh
 npm test
@@ -41,3 +47,9 @@ Playwright dùng Chromium tại `/usr/bin/chromium` hoặc đường dẫn trong
 - [Kế hoạch triển khai](implementation-plan.md) — Các chặng của câu chuyện, công việc và tiêu chí hoàn thành từng giai đoạn.
 - [Quy tắc làm việc](AGENTS.md) — Quản lý nhánh, duyệt hình ảnh tham khảo và kiểm tra trải nghiệm.
 - [Nhật ký thay đổi](CHANGELOG.md) — Những thay đổi đã thực hiện theo ngày.
+
+## Chạy thử tiến trình
+
+Chạy `npm run dev` và mở trang chính để thử tám chương. Mở `/?poc` để dùng các nút kiểm tra riêng của bản thử đường sắt. Sau `npm run build`, chạy `npm run test:journey` để kiểm tra luồng trên Chromium. Đặt biến môi trường `CHROME` nếu trình duyệt nằm ngoài `/usr/bin/chromium`.
+
+Các mốc tạm trong [src/journey.ts](src/journey.ts) tính theo tỷ lệ cuộn. Tàu chạy từ 8%, vào cua ở 14%, ra khỏi cua ở 24%, dừng ở 32% và rời khung hình ở 36%. Nút đến lễ đường chuyển đến 80%. Xem lại đưa khách về đầu vé. Từ cảnh gặp gỡ, bản thử hiển thị lời dẫn, ảnh mẫu và thông tin lễ cưới trong khi chờ dựng cảnh.
