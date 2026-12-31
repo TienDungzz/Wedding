@@ -68,6 +68,19 @@ try {
   await check("ticket");
   await page.keyboard.press("ArrowDown");
   await check("arrival");
+  await page.keyboard.press("ArrowDown");
+  await page.waitForFunction(
+    () =>
+      Math.abs(
+        JSON.parse(document.querySelector("output").dataset.stats).progress -
+          0.32,
+      ) < 0.001,
+  );
+  await check("arrival");
+  await page.keyboard.press("ArrowDown");
+  await check("meeting");
+  await page.keyboard.press("ArrowUp");
+  await check("arrival");
   await page.evaluate(() => scrollTo(0, Math.round(innerHeight * 0.6)));
   await page.waitForFunction(
     () =>

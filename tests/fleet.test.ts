@@ -3,7 +3,7 @@ import { beforeAll, expect, it } from "vitest";
 import { Box3, Group, Vector3 } from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { assemble, diameter as D } from "../src/fleet";
-import { route } from "../src/path";
+import { route, station, platformStart, platformHalfWidth } from "../src/path";
 
 async function model(name: string) {
   const data = new Uint8Array(readFileSync("public/" + name + ".glb"));
@@ -69,3 +69,58 @@ it("articulates both pairs of couplers without body overlap and reverses the whe
   expect(drift).toBeLessThan(0.01);
   console.log({ clearance, drift });
 });
+
+it.each([-1, 1] as const)(
+  "clears the island and stops beside both doors on track %i",
+  (side) => {
+    const path = route(side);
+    const train = assemble(engine, coach, path);
+    const origin = path(station).position.x;
+    const entry = origin - platformStart;
+    const boxes = train.cars.map(({ pivot }) =>
+      new Box3().setFromObject(pivot, true),
+    );
+    let gap = Infinity;
+    for (let i = 0; i <= 400; i++) {
+      const distance = station - Math.abs(i - 200) * 0.1;
+      train.place(distance);
+      train.cars.forEach(({ pivot }, j) => {
+        // Sample both long edges, including the portion leaving the curve.
+        const { min, max } = boxes[j];
+        for (let k = 0; k <= 48; k++) {
+          for (const z of [min.z, max.z]) {
+            const point = new Vector3(min.x + ((max.x - min.x) * k) / 48, 0, z);
+            point.applyQuaternion(pivot.quaternion).add(pivot.position);
+            if (point.x >= entry - 0.12)
+              gap = Math.min(
+                gap,
+                side * point.z - platformHalfWidth - 0.023,
+                4.2 - side * point.z,
+              );
+          }
+        }
+      });
+    }
+    expect(gap).toBeGreaterThan(0.04);
+    train.place(station);
+    const box = new Box3().setFromObject(train.group, true);
+    expect(box.min.x).toBeGreaterThan(entry);
+    expect(box.max.x).toBeLessThan(origin + 2);
+    for (const { body } of train.cars.slice(1)) {
+      for (const k of [-1, 1]) {
+        const p = body
+          .getObjectByName("Door_" + k + "_" + side)!
+          .getWorldPosition(new Vector3());
+        expect(p.x).toBeGreaterThan(entry);
+        expect(p.x).toBeLessThan(origin + 2);
+        expect(p.y).toBeCloseTo(0.54, 1);
+      }
+    }
+    console.log({
+      side,
+      gap,
+      front: origin + 2 - box.max.x,
+      rear: box.min.x - entry,
+    });
+  },
+);

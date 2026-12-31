@@ -2,6 +2,15 @@
 
 ## 2026-12-31
 
+- Phase 4.4 — Dựng [Ga Bình Minh trong Three.js](art/phase4/README.md) với mái vòm kính, sân ga đảo, đồng hồ và biển ga. Chỉnh đoạn ray vào ga để hai tàu dừng song song. Máy quay đi dưới đồng hồ rồi chuyển sang địa điểm riêng của cảnh 03. Thêm điểm dừng khi dùng bàn phím.
+- Kiểm tra 401 mốc trên mỗi đường ray và năm tỷ lệ khung hình. Lưu 12 ảnh ngang và dọc. Ảnh khi cuộn ngược về ga trùng với lúc tàu dừng. Build, 30 kiểm thử và hành trình trên Chromium đều đạt.
+
+- Người dùng đã duyệt [Ga Bình Minh V06](art/references/README.md) trên điện thoại và máy tính. V06 thay riêng đoạn vào ga của cảnh 02. Giữ nguyên cảnh 03. Kết quả dựng ga 3D được ghi ở mục 4.4 trong [kế hoạch](implementation-plan.md).
+- Đổi biển tên ga thành “Ga Bình Minh” trên cả hai mockup V06 của cảnh 02 để phù hợp với thời điểm hai người chưa quen nhau.
+
+- Thêm [mockup V06 cảnh 02](art/references/README.md) cho điện thoại và máy tính theo ý tưởng đã chốt. Mái vòm kính bao trùm hai tàu và sân ga đảo. Tách nhà ga khỏi ngôi nhà ở cảnh 03.
+- Lưu mockup V05 cho đoạn vào ga của cảnh 02 trên điện thoại và máy tính để đối chiếu với V06.
+
 - Chỉnh [phong cảnh Phase 4](art/phase4/README.md) theo phản hồi về bản đầu. Thêm núi trời theo mùa, cây hoa, lòng suối, vòm cầu đá, mái ngói và đèn sân ga. Camera nâng qua ống khói để lộ tàu ngà. Giữ nguyên GLB đầu máy V3 và toa khách.
 - Chụp lại 18 ảnh dọc và ngang, thêm 10 mốc chuyển góc máy trên điện thoại. Bài kiểm tra ảnh báo lỗi khi Chromium ghi lỗi kết xuất. Thêm kiểm thử đường bay của đom đóm qua 240 bước để tránh nhảy vị trí trước mặt nhân vật.
 

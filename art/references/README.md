@@ -18,13 +18,33 @@ Bản v03 dùng hoa trắng, vé trắng ngà và ánh sáng vàng nhạt. [Bả
 
 Ở khung ngang 16:9, dành khoảng 40% chiều rộng cho vé. Đặt hướng dẫn “Nhấp vào vé để khởi hành” và lối tắt “Đến ngay lễ đường” ngay dưới vé. Khi thu hẹp cửa sổ, chuyển sang bố cục dọc trước khi vé che lễ đường.
 
-## Hai người xa lạ v01 — Đã duyệt cả hai bố cục
+## Cảnh 02 · Ga Bình Minh V06 — Đã duyệt cả hai bố cục ngày 2026-12-31
+
+[Điện thoại](story-v06/02-mobile.png) · [Máy tính](story-v06/02-desktop.png)
+
+Giữ đoạn qua cầu của V04. Khi vào ga, tàu đỏ bên trái và tàu ngà bên phải dừng dọc hai mép sân ga đảo. Mái vòm kính khung thép xanh phủ cả hai đường ray. Đồng hồ đồng và biển tên ga treo giữa sảnh, biển số 1 và 2 ở hai bên. Tên “Ga Bình Minh” gợi ánh nắng đầu ngày khi hai người vẫn còn xa lạ. Ghế chờ, đèn và hoa trắng chừa lối đi giữa sân.
+
+Khi cả hai tàu dừng hẳn, máy quay tiến dọc lối giữa, qua dưới đồng hồ, rồi chuyển qua vùng sáng ở cửa kính cuối sảnh sang [cảnh 03](story-v04/03.png). Ngôi nhà ở cảnh 03 thuộc một địa điểm riêng và giữ nguyên thiết kế V04. Từ cảnh này không còn thấy tàu.
+
+Bản ngang đặt lời dẫn trên một dòng, bản dọc chia dòng sau “Trước khi gặp nhau,”. Khi dựng 3D, giữ đầu máy V3 đã duyệt và kiểm tra lại các chữ số La Mã trên mặt đồng hồ vì một số nét trong ảnh tham khảo chưa chính xác.
+
+## Cảnh 02 · Hai người xa lạ V05 — Bản đối chiếu trước V06
+
+[Điện thoại](story-v05/02-mobile.png) · [Máy tính](story-v05/02-desktop.png)
+
+Giữ đoạn qua cầu của V04. Khi hai đoàn tàu tiến vào ga, con suối rẽ sang bên và hai đường ray chạy song song dọc hai mép của một sân ga đảo. Tàu đỏ bên trái, tàu ngà bên phải. Mỗi đường ray có bộ chắn cuối đường để đánh dấu điểm dừng.
+
+Sân ga lát đá, có vạch an toàn ở hai mép. Để thoáng lối đi giữa sân và khoảng đón khách trước cửa toa. Cuối sân có mái che xanh mở hai bên, đồng hồ treo chính giữa. Sau khi tàu dừng, hai người bước xuống từ hai phía để gặp nhau trên cùng sân ga. Từ cảnh 03, góc máy không còn thấy tàu.
+
+V06 giữ bố cục sân ga đảo của V05 và thay mái che nhỏ bằng sảnh ga có mái vòm kính.
+
+## Hai người xa lạ v01 — Giữ đoạn qua cầu
 
 [Điện thoại](strangers-v01-mobile.png) · [Máy tính](strangers-v01-desktop.png)
 
 > Trước khi gặp nhau, mỗi người một hành trình.
 
-Sau khi bấm vé, camera theo tàu đỏ qua cầu rồi nâng lên phía sau để lộ tàu trắng ngà bên kia suối. Khi khách vuốt lên hoặc cuộn xuống, hai tàu tiến đến hai phía của sân ga có tháp đồng hồ. Chuyển sang hồi ức lần đầu gặp nhau.
+Sau khi bấm vé, camera theo tàu đỏ qua cầu rồi nâng lên phía sau để lộ tàu trắng ngà bên kia suối. Từ lúc vào ga, dùng bố cục Ga Bình Minh V06.
 
 ## Đầu tàu V3 — Đã duyệt thiết kế
 
@@ -34,14 +54,16 @@ Sau khi bấm vé, camera theo tàu đỏ qua cầu rồi nâng lên phía sau �
 
 [Toàn đoàn, toa khách và quy chuẩn lắp ráp](train-v02/README.md).
 
-## V04 · Đã duyệt toàn bộ 17 trang ngày 2026-12-30
+## Bảng tổng hợp thiết kế đã duyệt
+
+Bộ V04 được duyệt ngày 2026-12-30. Các tệp dưới đây lưu bản gốc. Ngày 2026-12-31, V06 thay thế riêng đoạn vào ga ở trang 02.
 
 [Bảng 17 trang](story-v04/review.pdf) · [Bản HTML tĩnh](story-v04/index.html) · [Sơ đồ tuyến](story-v04/route.svg)
 
 | Trang | Nội dung | Phiên bản | Trạng thái |
 | --- | --- | --- | --- |
 | 01 | Vé mở đầu | V03 | Đã duyệt hai bố cục |
-| 02 | Hai người xa lạ | V01 | Đã duyệt |
+| 02 | Hai người xa lạ · Ga Bình Minh ([điện thoại](story-v06/02-mobile.png), [máy tính](story-v06/02-desktop.png)) | V01 qua cầu, V06 vào ga | Đã duyệt hai bố cục |
 | 03 | [Gặp gỡ](story-v04/03.png) | V04 | Đã duyệt |
 | 04 | [Những ngày yêu nhau](story-v04/04.png) | V04 | Đã duyệt |
 | 05 | [Thử thách](story-v04/05.png) | V04 | Đã duyệt |
@@ -57,6 +79,6 @@ Trang 03–08 dùng chung tranh nền cho hai khung hình. Bố cục dọc ưu 
 
 Quy ước giữa các cảnh đã duyệt
 
-- Minh mặc áo xanh sage, An mặc váy ngà và nơ tóc khi gặp gỡ và cầu hôn. Đến lễ đường đổi sang lễ phục đen và váy cưới trắng. Mái xanh và đồng hồ gợi lại ga gặp gỡ.
+- Minh mặc áo xanh sage, An mặc váy ngà và nơ tóc khi gặp gỡ và cầu hôn. Đến lễ đường đổi sang lễ phục đen và váy cưới trắng. Mái xanh và đồng hồ gợi lại cảnh 03.
 - V04 chỉ hiện tàu trong vé 01 và cảnh đến ga 02. Sau khi hai người bước xuống, giữ tàu ngoài khung hình từ cảnh 03 đến hết, kể cả album, thiệp tĩnh và điều khiển.
 - Trang 14–17 là phụ lục thiết kế cho phần mở đầu. Tàu đỏ bên trái, tàu ngà bên phải. Cả hai dừng tại ga. Cảnh 08 cận đôi uyên ương dưới cổng hoa.

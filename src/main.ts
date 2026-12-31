@@ -1,10 +1,11 @@
 import { valley } from "./valley";
 import { steam, contact } from "./light";
-import { journeyAt, starts } from "./journey";
+import { arrivalStop, journeyAt, starts } from "./journey";
 import { invitation } from "./invitation";
 import * as T from "three";
 import { createStage } from "./stage";
-import { stationFacade } from "./station";
+import { arrivalHall } from "./hall";
+import { enterHall } from "./arrival";
 import { controls } from "./controls";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { loadFleet } from "./fleet";
@@ -35,16 +36,9 @@ const back = new T.DirectionalLight(0xffbc65, 3.4);
 back.position.set(-1, 3, -4);
 scene.add(sun, back);
 const pi = Math.PI;
-valley(scene, paths);
-const platform = new T.Mesh(
-  new T.BoxGeometry(5, 0.42, 13),
-  new T.MeshLambertMaterial({ color: 0xe5ccab }),
-);
-platform.position.set(paths[0](station).position.x + 4.5, -0.21, 0);
-scene.add(platform);
-const hall = stationFacade(scene);
-hall.rotation.y = -pi / 2;
-hall.position.set(paths[0](station).position.x + 4, 0, 0);
+const outside = valley(scene, paths);
+const origin = paths[0](station).position.x;
+const hall = await arrivalHall(scene, origin);
 const stage = createStage(scene.environment);
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
 let weatherFrame = 0;
@@ -64,6 +58,7 @@ function animateWeather(progress: number, ms: number) {
     !pending || gl.getSyncParameter(pending, gl.SYNC_STATUS) === gl.SIGNALED
   );
 }
+let autoY = 0;
 let auto = false,
   dual = false,
   orbit = false,
@@ -76,6 +71,7 @@ function button(id: string, action: (b: HTMLButtonElement) => void) {
 button("auto", (b) => {
   if (!auto && scrollY >= document.documentElement.scrollHeight - innerHeight)
     scrollTo(0, 0);
+  autoY = scrollY;
   auto = !auto;
   b.textContent = auto ? "Tạm dừng" : "Chạy thử";
 });
@@ -97,6 +93,7 @@ function resize() {
     // Preserve the chapter even if rotation rounds to a pixel across a boundary.
     scrollTo(0, Math.round(renderedProgress * scrollRange()));
     restoredY = scrollY;
+    autoY = scrollY;
   }
   resized = true;
   camera.aspect = innerWidth / innerHeight;
@@ -155,9 +152,7 @@ function showChapter(state: State) {
   panel.querySelector("h1")!.textContent =
     chapter === "ticket"
       ? invitation.couple.join(" & ")
-      : chapter === "arrival"
-        ? invitation.arrivalTitle
-        : invitation.story[chapter];
+      : invitation.story[chapter];
   for (const id of ["view", "orbit"])
     document.getElementById(id)!.hidden = !demo;
   document.getElementById("skip")!.hidden = demo || chapter === "ceremony";
@@ -165,6 +160,12 @@ function showChapter(state: State) {
   panel.querySelector("footer p")!.textContent = paper
     ? "Cuộn để tiếp tục hành trình"
     : "Cuộn hoặc vuốt để theo tàu";
+  if (chapter === "arrival")
+    panel.querySelector("footer p")!.textContent = matchMedia(
+      "(pointer:coarse)",
+    ).matches
+      ? "Vuốt lên để tiếp tục"
+      : "Cuộn để tiếp tục";
   if (chapter === "ending") panel.querySelector("footer p")!.textContent = "";
 }
 
@@ -179,7 +180,16 @@ function render(ms: number) {
   requestAnimationFrame(render);
   if (dialog.open && !resized) return;
   const max = scrollRange();
-  if (auto) scrollTo(0, Math.min(max, scrollY + (dt * max) / 19));
+  if (auto) {
+    const inHall =
+      !demo && scrollY / max >= arrivalStop && scrollY / max < starts.meeting;
+    // Allow time to read the station sign and pass underneath it.
+    autoY = Math.min(
+      max,
+      Math.max(autoY, scrollY - 0.5) + (dt * max) / (inHall ? 85 : 19),
+    );
+    scrollTo(0, autoY);
+  }
   if (auto && scrollY >= max)
     document.querySelector<HTMLButtonElement>("#auto")!.click();
   const progress =
@@ -203,17 +213,40 @@ function render(ms: number) {
   renderedProgress = progress;
   const state = journeyAt(demo ? starts.arrival : progress);
   showChapter(state);
-  // Fade the railway out before switching to the courtyard.
-  canvas.style.opacity = String(
-    state.progress >= starts.meeting
-      ? 1
-      : Math.min(1, (starts.meeting - state.progress) / 0.012),
-  );
+  transition(state);
   if (!state.trains.length) {
     renderPeople(state, progress, ms);
     return;
   }
+  renderRailway(state, progress, ms, dt);
+}
+
+function transition(state: State) {
+  // Both sides of the cut share the same pool of light.
+  const crossing = Math.abs(state.progress - starts.meeting);
+  panel.style.setProperty(
+    "--heading",
+    String(
+      state.chapter === "arrival" && !reduceMotion.matches
+        ? T.MathUtils.smoothstep(crossing, 0.019, 0.025)
+        : 1,
+    ),
+  );
+  const fade = state.chapter === "arrival" && !reduceMotion.matches;
+  canvas.style.transition =
+    !reduceMotion.matches && state.chapter === "meeting" ? "opacity .3s" : "";
+  canvas.style.opacity = String(
+    fade ? T.MathUtils.smoothstep(crossing, 0, 0.009) : 1,
+  );
+}
+
+function renderRailway(state: State, progress: number, ms: number, dt: number) {
   const d = demo ? 12 + progress * 36 : state.trains[0];
+  const shelter = demo
+    ? 0
+    : T.MathUtils.smoothstep(state.progress, 0.198, 0.28);
+  back.intensity = 3.4 - shelter * 1.38;
+  sun.intensity = 2.8 - shelter * 0.49;
   trains.forEach((train, i) =>
     train.place(demo ? d - i * 0.6 : state.trains[i]),
   );
@@ -261,7 +294,6 @@ function positionCamera(d: number, state: State, dt: number) {
     camera.fov,
     reveal,
   );
-  camera.updateProjectionMatrix();
   const elevation = demo
     ? dual
       ? 0.64
@@ -275,7 +307,13 @@ function positionCamera(d: number, state: State, dt: number) {
   camera.position
     .copy(target)
     .add(new T.Vector3(Math.sin(a) * r, r * elevation + lift, Math.cos(a) * r));
-  camera.lookAt(target);
+  outside.visible = demo || state.progress < 0.29;
+  hall.visible = !demo || dual;
+  if (demo) {
+    camera.updateProjectionMatrix();
+    camera.lookAt(target);
+  } else
+    enterHall(camera, target, origin, state.progress, reduceMotion.matches);
 }
 
 function recordStats(progress: number, ms: number, people = 0) {

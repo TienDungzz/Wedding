@@ -1,4 +1,4 @@
-import { starts } from "./journey";
+import { starts, arrivalStop } from "./journey";
 
 export function controls(jump: (p: number) => void, stop: () => void) {
   const dialog = document.querySelector("dialog")!;
@@ -16,7 +16,7 @@ export function controls(jump: (p: number) => void, stop: () => void) {
     content.replaceChildren(copy);
     dialog.showModal();
   };
-  const keys = Object.values(starts);
+  const keys = [...Object.values(starts), arrivalStop].sort((a, b) => a - b);
   window.addEventListener("keydown", (event) => {
     if (dialog.open || event.altKey || event.metaKey || event.ctrlKey) return;
     const p =

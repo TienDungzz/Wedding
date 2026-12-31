@@ -72,8 +72,8 @@ export function steam(parent: T.Group) {
     puffs.forEach((puff, i) => {
       const u = (i / puffs.length + time * 0.39) % 1;
       puff.scale.setScalar(0.53 + u * 2.57);
-      puff.material.opacity = 0.61 * (1 - u);
-      puff.position.set(-u * u * 6, u * 2.35, 0.155 * Math.sin(u * 8));
+      puff.material.opacity = 0.84 * (1 - u);
+      puff.position.set(-u * u * 6, u * 3.03, 0.155 * Math.sin(u * 8));
     });
   };
 }

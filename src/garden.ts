@@ -14,7 +14,7 @@ const textures = Promise.all(
 const [plants, sky] = await textures;
 
 type Chapter = keyof typeof starts;
-export function backdrop(scene: T.Scene, chapter: Chapter) {
+export function backdrop(scene: T.Object3D, chapter: Chapter) {
   const row = chapter === "proposal" ? 2 : chapter === "rain" ? 1 : 0;
   const mat = new T.ShaderMaterial({
     depthWrite: false,

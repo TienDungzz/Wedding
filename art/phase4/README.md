@@ -1,5 +1,28 @@
 # Đối chiếu Phase 4 · 2026-12-31
 
+## 4.4 · Ga Bình Minh
+
+[Mockup ngang](../references/story-v06/02-desktop.png) và [mockup dọc](../references/story-v06/02-mobile.png) đã được duyệt. Bảng dưới là ảnh kết xuất từ Three.js bằng Chromium với SwiftShader, bật chuyển động. Nhấn phím mũi tên xuống hai lần từ đầu hành trình để xem đúng lúc hai đoàn tàu dừng.
+
+| Mốc | 1280 × 720 | 390 × 844 |
+| --- | --- | --- |
+| 18% · Qua cầu | [Ngang](hall/1280-0.jpg) | [Dọc](hall/390-0.jpg) |
+| 24% · Vào sảnh | [Ngang](hall/1280-1.jpg) | [Dọc](hall/390-1.jpg) |
+| 32% · Hai tàu dừng | ![Ga Bình Minh ngang](hall/1280-2.jpg) | ![Ga Bình Minh dọc](hall/390-2.jpg) |
+| 34,5% · Dưới đồng hồ | [Ngang](hall/1280-3.jpg) | [Dọc](hall/390-3.jpg) |
+| 35,4% · Cửa kính cuối sảnh | [Ngang](hall/1280-4.jpg) | [Dọc](hall/390-4.jpg) |
+| 39% · Địa điểm gặp gỡ | [Ngang](hall/1280-5.jpg) | [Dọc](hall/390-5.jpg) |
+
+Sảnh V06 rộng 12,6, dài 33 và cao 10,2 đơn vị trong cảnh tàu. Sân ga đảo rộng 4,92, dài 18,25 và cao 0,54. Tâm hai ray cách nhau 6,6. Khúc cua kết thúc trước sân ga. Khi dừng, đầu tàu cách phần sân chắn ngang khoảng 0,38 và đuôi toa cuối cách đầu sân khoảng 0,39 đơn vị. Kiểm thử lấy 401 mẫu tiến và lùi trên mỗi đường, khoảng hở ngang nhỏ nhất đo được là 0,0556 đơn vị kể cả gờ mép sân.
+
+Khung thép, mái cong, đồng hồ, biển ga, ghế, đèn và chậu hoa dùng hình học Three.js. [Cửa cuối sảnh](../../public/station/concourse.webp) và [cửa sổ hai bên](../../public/station/windows.webp) dùng hai ảnh vật liệu tạo riêng bằng ImageGen, tổng cộng 923.032 byte WebP. Các ô kính trên mái, vệt nắng trên sàn, mặt đồng hồ và chữ trên biển được vẽ bằng Canvas. Ánh sáng trên sàn và hình phản chiếu là cố định. Cửa sổ lặp theo nhịp cột. Các nút điều khiển của bản thử vẫn hiện dưới lời hướng dẫn.
+
+Hai đoàn tàu giữ nguyên GLB. Sau khi tàu dừng, máy quay tiến theo trục sân ga về cửa kính. Chế độ giảm chuyển động bỏ đoạn tiến máy này. Từ cảnh 03, giữ riêng ngôi nhà V04 và không còn tàu. Khi máy quay đã vào sảnh, bỏ qua phần thung lũng khuất tầm nhìn. Khung dọc tại 32% dùng 399 lệnh vẽ và 433.407 tam giác. Chưa đo trên điện thoại thật.
+
+Sau khi build, chạy `HALL=1 node tests/scenes.mjs` để chụp lại và so ảnh lúc dừng với ảnh khi cuộn ngược từ cảnh gặp gỡ. Kiểm thử yêu cầu hai ảnh trùng khớp ở từng kích thước.
+
+## Bản đối chiếu 4.1–4.3 trước khi thay ga
+
 Ảnh chụp từ bản build bằng Chromium 156 trên Linux, SwiftShader, dữ liệu mẫu, chế độ giảm chuyển động. Chọn từng ảnh để xem kích thước gốc. Các mẫu trong cột đầu là thiết kế đã duyệt. Ảnh Three.js trong hai cột kế tiếp chưa được người dùng đánh giá.
 
 | Mẫu | 1280 × 720 | 390 × 844 | Nhận xét |

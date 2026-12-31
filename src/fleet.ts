@@ -107,7 +107,7 @@ export function assemble(engine: T.Group, coach: T.Group, path: Track) {
     ),
   );
   function place(distance: number) {
-    // Stop with the pilot on the bridge, just before the platform.
+    // Leave room for the pilot before the cross-platform concourse.
     const head = distance - 1.1;
     cars[0].place(head);
     cars[1].place(head - 8 * diameter);

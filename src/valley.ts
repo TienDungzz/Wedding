@@ -65,10 +65,10 @@ function stonework(parent: T.Group, path: Track) {
   parent.add(new T.Mesh(shape, wallMaterial));
 }
 
-function bridge(scene: T.Scene, path: Track, garden: Garden) {
+function bridge(scene: T.Object3D, path: Track, garden: Garden) {
   const structure = group(scene);
   stonework(structure, path);
-  const rails = group(structure);
+  const rails = group(scene);
   for (let i = -80; i < station * 4 + 8; i++) {
     const d = i * 0.25 + 0.125;
     const p = path(d);
@@ -83,8 +83,11 @@ function bridge(scene: T.Scene, path: Track, garden: Garden) {
       part(base, 0x987354, 0, -0.295, s * 0.904, 0.265, 0.066, 0.168);
     }
   }
-  for (let d = -17.5; d < station + 2; d += 5) arch(rails, path, garden, d);
+  const trim = group(structure);
+  for (let d = -17.5; d < station + 2; d += 5) arch(trim, path, garden, d);
+  batch(trim);
   batch(rails);
+  return rails;
 }
 
 function arch(rails: T.Group, path: Track, garden: Garden, d: number) {
@@ -132,7 +135,7 @@ function height(x: number, lateral: number) {
   );
 }
 
-function field(scene: T.Scene, paths: Track[]) {
+function field(scene: T.Object3D, paths: Track[]) {
   const terrain = new T.PlaneGeometry(82, 48, 212, 118);
   const shades: number[] = [];
   const pos = terrain.getAttribute("position"),
@@ -162,7 +165,7 @@ function center(x: number, paths: Track[]) {
   return paths[0](Math.max(-20, x + 30)).position.z + 3.3;
 }
 
-function banks(scene: T.Scene, paths: Track[], garden: Garden) {
+function banks(scene: T.Object3D, paths: Track[], garden: Garden) {
   const rocks = group(scene);
   const random = randomStream(72);
   for (let i = 0; i < 520; i++) {
@@ -223,25 +226,17 @@ function banks(scene: T.Scene, paths: Track[], garden: Garden) {
   }
 }
 
-export function valley(scene: T.Scene, paths: Track[]) {
+export function valley(parent: T.Scene, paths: Track[]) {
+  const scene = group(parent);
   backdrop(scene, "arrival");
   const garden = nursery(scene);
   field(scene, paths);
   banks(scene, paths, garden);
-  for (const path of paths) bridge(scene, path, garden);
+  // Rails stay visible through the track wells when the valley is culled.
+  for (const path of paths) parent.add(bridge(scene, path, garden));
   const x = paths[0](station).position.x;
-  for (let i = -18; i <= 18; i++)
-    garden.add(
-      i % 2 ? "cypress" : "orchard",
-      x + 9,
-      -1,
-      i * 1.3,
-      4,
-      3 + Math.sin(i * 4),
-    );
-
   for (let i = 0; i < 55; i++) {
-    const z = (i % 2 ? 1 : -1) * (6.39 + i * 0.216);
+    const z = (i % 2 ? 1 : -1) * (8.4 + i * 0.216);
     garden.add(
       i % 3 ? "cypress" : "orchard",
       x + 4 + (i % 7),
@@ -260,4 +255,5 @@ export function valley(scene: T.Scene, paths: Track[]) {
     );
   }
   garden.plant();
+  return scene;
 }

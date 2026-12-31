@@ -14,7 +14,8 @@ export const starts = {
 
 type Chapter = keyof typeof starts;
 const chapters = Object.keys(starts) as Chapter[];
-const bend = { enter: 0.14, exit: 0.24, stop: 0.32 };
+export const arrivalStop = 0.32;
+const bend = { enter: 0.14, exit: 0.24, stop: arrivalStop };
 
 function ease(value: number, from: number, to: number) {
   const t = Math.max(0, Math.min(1, (value - from) / (to - from)));

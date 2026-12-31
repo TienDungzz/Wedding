@@ -7,9 +7,14 @@ const browser = await chromium.launch({
   executablePath: process.env.CHROME || "/usr/bin/chromium",
   args: ["--enable-unsafe-swiftshader"],
 });
+const hall = process.env.HALL;
 const folder =
   process.env.FRAMES ||
-  (process.env.TRANSITIONS ? "art/phase4/transitions" : "art/phase4");
+  (hall
+    ? "art/phase4/hall"
+    : process.env.TRANSITIONS
+      ? "art/phase4/transitions"
+      : "art/phase4");
 mkdirSync(folder, { recursive: true });
 async function measure(page) {
   const fps = await page.evaluate(async () => {
@@ -32,7 +37,8 @@ async function measure(page) {
 }
 async function capture(width, height) {
   const page = await browser.newPage({
-    reducedMotion: "reduce",
+    hasTouch: !!hall && width === 390,
+    reducedMotion: hall ? "no-preference" : "reduce",
     viewport: { width, height },
   });
   const errors = [];
@@ -42,9 +48,12 @@ async function capture(width, height) {
   page.on("pageerror", (error) => errors.push(error));
   await page.goto(server.resolvedUrls.local[0]);
   await page.waitForSelector("section[data-chapter]");
-  const progress = process.env.TRANSITIONS
-    ? [0, 0.021, 0.04, 0.056, 0.063, 0.08, 0.11, 0.21, 0.26, 0.32]
-    : [0, 0.18, 0.34, 0.42, 0.53, 0.64, 0.74, 0.86, 1];
+  const progress = hall
+    ? [0.18, 0.24, 0.32, 0.345, 0.354, 0.39, 0.32]
+    : process.env.TRANSITIONS
+      ? [0, 0.021, 0.04, 0.056, 0.063, 0.08, 0.11, 0.21, 0.26, 0.32]
+      : [0, 0.18, 0.34, 0.42, 0.53, 0.64, 0.74, 0.86, 1];
+  let stopped;
   for (const [i, p] of progress.entries()) {
     await page.evaluate(
       (p) =>
@@ -67,10 +76,18 @@ async function capture(width, height) {
       p,
       await page.locator("output").getAttribute("data-stats"),
     );
-    await page.screenshot({
-      path: folder + "/" + width + "-" + i + ".jpg",
+    const shot = await page.screenshot({
+      type: "jpeg",
+      path:
+        hall && i === 6 ? undefined : folder + "/" + width + "-" + i + ".jpg",
       quality: 90,
     });
+    if (hall && i === 2) stopped = shot;
+    if (hall && i === 6)
+      assert.ok(
+        shot.equals(stopped),
+        "Reverse scroll must restore the stopped trains",
+      );
   }
   if (width === 390 && process.env.MEASURE) await measure(page);
   assert.deepEqual(errors, []);

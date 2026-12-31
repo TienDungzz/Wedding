@@ -1,8 +1,8 @@
 # Wedding — The Journey to Us
 
-Wedding là dự án thiệp cưới 3D tương tác dành cho điện thoại. Tàu đỏ và tàu trắng ngà chạy song song và cùng dừng tại ga lễ cưới.
+Wedding là dự án thiệp cưới 3D tương tác dành cho điện thoại. Tàu đỏ và tàu trắng ngà chạy song song và cùng dừng tại Ga Bình Minh, trước khi hai nhân vật gặp nhau.
 
-**Trạng thái hiện tại** — Đã duyệt toàn bộ [17 trang mockup V04](art/references/story-v04/review.pdf) ngày 2026-12-30. Đã duyệt [đầu máy V3](art/engine/v3/README.md) ngày 2026-12-31. Xem [tám chặng trong Three.js](art/phase4/README.md). Thiệp hoàn chỉnh chưa được triển khai.
+**Trạng thái hiện tại** — Đã duyệt [17 trang mockup V04](art/references/story-v04/review.pdf) ngày 2026-12-30. Ngày 2026-12-31, người dùng duyệt [đầu máy V3](art/engine/v3/README.md) và [Ga Bình Minh V06](art/references/README.md) cho đoạn vào ga ở cảnh 02. [Bản thử Three.js](art/phase4/README.md) đã có nhà ga V06. Từ màn hình đầu, nhấn phím ↓ hai lần để xem hai tàu dừng tại ga.
 
 ## Dữ liệu thiệp mẫu
 

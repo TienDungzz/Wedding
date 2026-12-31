@@ -1,6 +1,6 @@
 # Kế hoạch triển khai Wedding — The Journey to Us
 
-**Phase 4 · Đang duyệt phong cảnh** — Người dùng đã duyệt cả 17 trang của [bộ mockup V04](art/references/story-v04/review.pdf). Đã kiểm chứng dữ liệu thiệp và tiến trình tám chương.
+**Phase 4 · Đã dựng Ga Bình Minh, chờ duyệt hình ảnh 3D** — Đã duyệt [bộ mockup V04](art/references/story-v04/review.pdf) và [Ga Bình Minh V06](art/references/README.md) cho đoạn vào ga. Đã kiểm chứng dữ liệu thiệp và tiến trình tám chương.
 
 **Trạng thái** — Đã chọn ý tưởng chuyến tàu với hôn nhân là đích đến. Đã dựng [tám chương trong Three.js](art/phase4/README.md) với đầu máy V3 đã duyệt. Phase 0 còn thiếu vé HTML và luồng mở thiệp.
 
@@ -22,15 +22,15 @@
 
 Vé khởi hành v03 đã duyệt trên cả hai thiết bị. Cảnh “Hai người xa lạ” v01 đã được duyệt trên [điện thoại](art/references/strangers-v01-mobile.png) và [desktop](art/references/strangers-v01-desktop.png).
 
-- [x] 1.1 Vẽ sơ đồ hai đường ray song song cùng kết thúc tại ga lễ cưới.
+- [x] 1.1 Vẽ sơ đồ hai đường ray song song cùng kết thúc tại một ga. V06 đặt tên ga này là Ga Bình Minh.
 - [x] 1.2 Vẽ các khung hình chính theo bảng dưới trên màn hình dọc. Thử phong cách mô hình đường sắt thu nhỏ, tàu hơi nước đỏ rượu vang viền đồng.
 - [x] 1.3 Ghi phiên bản và trạng thái duyệt của từng cảnh trong `art/references/README.md`.
 
 | Chặng | Khung hình và hành động | Ý nghĩa |
 | --- | --- | --- |
 | Vé mời | Khách bấm lỗ hình tim trên vé để khởi hành | Khách cùng tham gia câu chuyện |
-| Hai người xa lạ | Camera nhìn xuống hai đoàn tàu trên hai tuyến song song, dừng ở ga trước khi hai người bước xuống | Mỗi người có một hành trình |
-| Gặp gỡ | Hồi ức gặp nhau dưới đồng hồ sân ga | Lần đầu gặp mặt |
+| Hai người xa lạ | Hai tàu qua cầu, dừng hai bên sân ga đảo tại Ga Bình Minh. Máy quay tiến về vùng sáng cuối sảnh | Mỗi người có một hành trình |
+| Gặp gỡ | Chuyển sang ngôi nhà ở cảnh 03, tách biệt với Ga Bình Minh. Từ đây không còn thấy tàu | Lần đầu gặp mặt |
 | Những ngày yêu nhau | Khách chạm máy ảnh trong buổi dã ngoại bên hồ để mở ảnh kỷ niệm | Cùng lưu giữ những ngày bình dị |
 | Thử thách | Hai người nắm tay đi qua cầu dưới một chiếc ô | Cùng vượt qua khó khăn |
 | Cầu hôn | Hồi ức dưới trời sao, hộp nhẫn đã mở | Lời hẹn gắn bó |
@@ -63,7 +63,7 @@ Vé khởi hành v03 đã duyệt trên cả hai thiết bị. Cảnh “Hai ng�
 - 3.2 — Chromium 390 × 844 đã thử vuốt, cuộn ngược, phím điều hướng và khóa tiến trình khi mở ảnh hoặc thiệp.
 - 3.3 — Kiểm tra hai tàu cùng dừng, bỏ qua giữa đường và xem lại. Từ cảnh gặp gỡ, bản thử hiển thị hai nhân vật và không còn tàu. Chạy lại bằng `npm run build && npm run test:journey`.
 
-**Đạt khi** — Tàu không trượt khỏi ray ở khúc cua, camera không nhảy khi đổi chiều và không xuất hiện nhân vật trùng ở ga gặp gỡ.
+**Đạt khi** — Tàu không trượt khỏi ray ở khúc cua, camera không nhảy khi đổi chiều và không xuất hiện nhân vật trùng ở cảnh gặp gỡ.
 
 ## Phase 4 — Mô hình và chuyển cảnh
 
@@ -78,7 +78,10 @@ Mốc chất lượng đặt ra là 8/10 so với vé v03. Người dùng đã d
 - [x] 4.3 Đối chiếu ảnh từng chặng với mockup ở khung dọc và ngang. Kiểm tra cận cảnh đôi nhẫn.
   - 2026-12-31 — Chromium kiểm tra 390 × 844 → 844 × 390 → 390 × 844 ở cả sáu chương sau khi xuống ga. Giữ đúng chương, hai nhân vật và không có tàu, kể cả khi đang mở ảnh hoặc đọc thiệp. Đã [đối chiếu 18 ảnh](art/phase4/README.md) ở 1280 × 720 và 390 × 844, gồm cận cảnh hai nhẫn. Người dùng đánh giá phong cảnh ở bản đầu chưa đạt. Đã cập nhật [phong cảnh V02](art/phase4/README.md) và kiểm tra thêm 10 mốc từ vé tới ga ở 390 × 844. Bản chỉnh đang chờ đánh giá mỹ thuật.
 
-**Kiểm chứng Phase 4** — 23/23 kiểm thử đạt và build thành công. Chromium đã thử cuộn xuôi, ngược, bỏ qua, xem lại và xoay màn hình. Khi tắt WebGL hoặc trả về HTTP 404 cho toa khách, thiệp HTML vẫn hiển thị lịch và liên kết bản đồ.
+- [x] 4.4 Dựng Ga Bình Minh theo V06 đã duyệt ngày 2026-12-31. Giữ đoạn qua cầu và đầu máy V3. Kiểm tra hai tàu dừng dưới mái vòm kính và chuyển sang cảnh 03 khi cuộn xuôi, ngược ở cả [khung dọc](art/references/story-v06/02-mobile.png) và [khung ngang](art/references/story-v06/02-desktop.png).
+  - 2026-12-31 — Đã kiểm tra [12 ảnh từ cầu tới cảnh 03](art/phase4/README.md) trên Chromium ở 1280 × 720 và 390 × 844. Ảnh hai tàu dừng ở mốc 32% trùng khớp khi cuộn ngược. Đã đo khoảng hở hai đường ray, kiểm tra góc máy ở năm tỷ lệ, thao tác bỏ qua, xoay màn hình và thiệp dự phòng. Cả 30 kiểm thử và bản build đều đạt. Chưa đo hiệu năng trên thiết bị thật.
+
+**Kiểm chứng 4.1–4.3** — 23/23 kiểm thử đạt và build thành công. Chromium đã thử cuộn xuôi, ngược, bỏ qua, xem lại và xoay màn hình. Khi tắt WebGL hoặc trả về HTTP 404 cho toa khách, thiệp HTML vẫn hiển thị lịch và liên kết bản đồ.
 
 **Đạt khi** — Tàu chỉ xuất hiện ở vé và cảnh đến ga. Từ khi hai người bước xuống, tất cả góc máy và giao diện phụ đều không còn tàu, kể cả khi thay đổi tỷ lệ màn hình.
 
