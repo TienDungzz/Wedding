@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { beforeAll, expect, it } from "vitest";
-import { Box3, Group, Vector3 } from "three";
+import { Box3, Group, Raycaster, Vector3 } from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { mountDrive } from "../src/drive";
 
@@ -75,3 +75,24 @@ it.each([-1, 1])(
     expect(Math.max(...slides) - Math.min(...slides)).toBeCloseTo(0.36, 6);
   },
 );
+
+it("keeps nine separate pilot bars, open slots and clearance above the rail", () => {
+  const body = node("Body");
+  body.updateWorldMatrix(true, true);
+  const ray = new Raycaster(new Vector3(), new Vector3(-1, 0, 0), 0, 1.4);
+  function hit(z: number, height: number) {
+    ray.ray.origin.set(8, height, z);
+    return ray.intersectObject(body, true)[0]?.point.x;
+  }
+  for (let i = -4; i <= 4; i++) {
+    const z = i * 0.208;
+    expect(hit(z, 0.417)).toBeDefined();
+    if (i < 4) expect(hit(z + 0.104, 0.417)).toBeUndefined();
+  }
+  for (let i = -45; i <= 45; i++) {
+    const z = i * 0.02;
+    expect(hit(z, 0.123)).toBeDefined();
+    expect(hit(z, 0.06)).toBeUndefined();
+  }
+  expect(hit(0, 0.123)! - hit(0.9, 0.123)!).toBeGreaterThan(0.24);
+});

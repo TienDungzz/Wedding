@@ -270,7 +270,7 @@ def chassis():
     box(gold,4.14,0,1.09,4.12,1.646,.021)
     box(iron,4.14,0,1.104,4.09,1.604,.014,0)
     for s in sides:
-        bar(rim,(6.19,s*.82,1.087),(6.518,s*.82,.735),.017)
+        bar(rim,(6.19,s*.82,1.087),(6.443,s*.82,.805),.017)
         cyl(iron,5.566,s*.72,.755,.245,.888,X)
         cyl(gold,5.566,s*.72,.755,.249,.588,X)
         for x in (5.199,5.278,5.86,5.939):
@@ -278,13 +278,47 @@ def chassis():
         cyl(gold,5.16,s*.72,.755,.078,.39,X)
         bar(gold,(4.46,s*.728,.865),(5.21,s*.728,.865),.019)
         bar(gold,(4.46,s*.728,.642),(5.21,s*.728,.642),.019)
-    box(wine,6.469,0,.655,.26,1.84,.157)
-    box(gold,6.492,0,.743,.238,1.828,.024)
-    box(red,7.33,0,.104,.14,1.99,.084)
-    for i in range(-7,8):
-        bar(spoke,(6.49,i*.117,.606),(7.33,i*.135,.106),.033)
+    pilot()
+
+def pilot_beam(material, x, depth, height, width, rake, edge):
+    # Split the box before bending it, so both wings share the center vertices.
+    geom = bmesh.new()
+    bmesh.ops.create_cube(geom,size=1)
+    bmesh.ops.bisect_plane(geom,geom=list(geom.edges)+list(geom.faces),
+                          plane_co=Z,plane_no=(0,1,0),dist=1e-6)
+    for v in geom.verts:
+        v.co.y *= 2*width
+        v.co.x = v.co.x*depth - rake*abs(v.co.y)/.96
+        v.co.z *= height
+    emit(geom,material,(x,0,.123),bevel=edge)
+
+def pilot():
+    # The front beam sits directly below the lamp. Leave the grille open.
+    box(iron,6.49,0,.647,.31,1.41,.226,.018)
+    box(black,6.46,0,.377,.173,1.38,.378,.014)
+    box(red,6.565,0,.731,.426,1.88,.141,.018)
+    box(wine,6.775,0,.724,.025,1.812,.081,.009)
+    box(gold,6.563,0,.805,.401,1.849,.012,.004)
+    box(wine,6.561,0,.814,.38,1.815,.012,.004)
+    # A shallow V spreads the bars in profile and deflects debris to the sides.
+    rake = .29
+    pilot_beam(red,7.33,.132,.096,.96,rake,.009)
+    pilot_beam(wine,7.396,.008,.049,.929,rake,.003)
+    for i in range(-4,5):
+        start = Vector((6.698,i*.191,.688))
+        end = Vector((7.316-rake*abs(i*.225)/.96,i*.225,.145))
+        delta = end-start
+        rotation = delta.to_track_quat('X','Z').to_euler()
+        box(red,*((start+end)/2),delta.length,.086,.052,.009,rotation)
     for s in sides:
-        bar(gold,(6.49,s*.854,.616),(7.33,s*.98,.117),.018)
+        # Side brackets, with brass edging continuous with the running board.
+        bar(iron,(6.18,s*.773,1.044),(6.452,s*.773,.775),.06)
+        bar(gold,(6.398,s*.426,.94),(6.562,s*.426,.94),.028)
+        bead(gold,6.562,s*.426,.94,.032)
+        cyl(gold,6.562,s*.426,.874,.028,.13,Z,12)
+        cyl(iron,6.562,s*.426,.823,.053,.043,Z,16)
+        for x,z,y in [(6.788,.725,.826),(7.33-rake*.902/.96+.07,.123,.902)]:
+            cyl(rim,x,s*y,z,.018,.008,X,8,0)
 
 def wheel(i,x,s):
     r = .5 if i<3 else .25
