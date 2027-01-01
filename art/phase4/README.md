@@ -1,5 +1,25 @@
 # Đối chiếu Phase 4 · 2027-01-01
 
+## 4.9 · Hai nhân vật V04
+
+[Thiết kế V04](../references/story-v04/review.pdf) đã duyệt. Mô hình nhân vật V04 dựng trực tiếp trong Three.js đang chờ duyệt mỹ thuật. Cảnh 05 so với bản 4.8 trên cầu đá. Các cảnh còn lại so với nhân vật V03.
+
+| Cảnh | Trước | V04 · 1280 × 720 | V04 · 390 × 844 | Chi tiết đối chiếu |
+| --- | --- | --- | --- | --- |
+| [03 · Gặp gỡ](../references/story-v04/03.png) | [V03](couple-v03/1280-3.jpg) | [Ngang](couple-v04/1280-3.jpg) | [Dọc](couple-v04/390-3.jpg) | Ánh mắt, tóc mai, đường cằm và tay cầm vali |
+| [04 · Dã ngoại](../references/story-v04/04.png) | [V03](couple-v03/1280-4.jpg) | [Ngang](couple-v04/1280-4.jpg) | [Dọc](couple-v04/390-4.jpg) | Tay nâng máy ảnh, nơ và tóc sau vai |
+| [05 · Chung ô](../references/story-v04/05.png) | [4.8](rain/rain-1280-0.64.jpg) | [Ngang](couple-v04/1280-5.jpg) | [Dọc](couple-v04/390-5.jpg) | Các ngón tay quanh cán ô, cành hoa và bàn tay nắm nhau |
+| [06 · Cầu hôn](../references/story-v04/06.png) | [V03](couple-v03/1280-6.jpg) | [Ngang](couple-v04/1280-6.jpg) | [Dọc](couple-v04/390-6.jpg) | Hướng nhìn khi quỳ, hộp nhẫn và tay cô dâu |
+| [07 · Lễ cưới](../references/story-v04/07.png) | [V03](couple-v03/1280-7.jpg) | [Ngang](couple-v04/1280-7.jpg) | [Dọc](couple-v04/390-7.jpg) | Đường vai, viền hoa, nơ áo và cổ sơ mi |
+| [08 · Bên nhau](../references/story-v04/08.png) | [V03](couple-v03/1280-8.jpg) | [Ngang](couple-v04/1280-8.jpg) | [Dọc](couple-v04/390-8.jpg) | Mắt nhắm, góc nghiêng, hoa tai và hai nhẫn |
+
+![Cảnh kết của bản V04](couple-v04/1280-8.jpg)
+
+- **Tỷ lệ và góc nhìn**. Trước khi áp dụng tỷ lệ đầu, khuôn mặt chú rể cao 0,664 đơn vị và cô dâu cao 0,654 đơn vị. Ở cảnh kết, hai trục thân cách nhau 0,61 đơn vị, mỗi người xoay khoảng 46° về phía nhau. Máy quay có góc nhìn dọc 38°. Hai bàn tay đeo nhẫn nằm về phía máy quay, cách nhau 0,164 đơn vị theo chiều ngang.
+- **Hình học và vật liệu**. [Lưới khuôn mặt](../../src/faceShape.ts) có mật độ đỉnh cao hơn quanh mắt và miệng. [Lớp màu](../../src/portrait.ts) thể hiện tròng mắt, mi, môi và má. [Tóc](../../src/hair.ts) có lọn uốn, vân sợi và nơ gấp nếp. Váy dùng [hoa thêu và voan](../../src/embroidery.ts), nhẫn dùng vật liệu vàng và hoa tai có hạt ngọc hình giọt nước.
+- **Tư thế**. Các [ngón tay](../../src/hands.ts) uốn theo đường cong qua khớp. Tay cầm ô dùng chung góc nghiêng với cán ô. [Tư thế cảnh kết](../../src/pose.ts) giữ hai mặt nhẫn hướng về máy quay khi đổi góc thân. Cảnh 05 giữ bốn bước chân theo chiều cuộn. Mí mắt, tóc và bàn tay có tư thế cố định trong từng cảnh.
+- **Kiểm tra**. Chạy `npm test` để kiểm tra đối xứng, đường nối lưới, mí mắt và hướng bàn tay. Sau `npm run build`, dùng `FRAMES=/tmp/wedding-scenes node tests/scenes.mjs` để kiểm tra các mốc 3–8. Ảnh trên dùng dữ liệu mẫu và chế độ giảm chuyển động. Chromium với SwiftShader ở 390 × 844 ghi nhận 82 lệnh vẽ và 316.663 tam giác tại mốc 64%, 77 lệnh vẽ và 331.368 tam giác tại mốc cuối. Chưa đo trên điện thoại thật.
+
 ## 4.7–4.8 · Cảnh 05 dưới mưa
 
 [Mockup V04 đã duyệt](../references/story-v04/05.png) · [Bản trước](couple-v03/1280-5.jpg) · [Bản dựng đang chờ duyệt](rain/rain-1280-0.64.jpg)

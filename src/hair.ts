@@ -7,7 +7,7 @@ import { part, ball, ivory, flower, type Point } from "./model";
 // Give each sweep a tapered section, with fine strand ridges running root to tip.
 function lock(points: Point[], radius: number, tone: number) {
   const path = new T.CatmullRomCurve3(points.map((v) => new T.Vector3(...v)));
-  const steps = points.length * 5;
+  const steps = points.length * 4;
   const frame = path.computeFrenetFrames(steps, false);
   const geo = new T.PlaneGeometry(1, 1, 24, steps);
   const coords = geo.attributes.position;
@@ -19,21 +19,31 @@ function lock(points: Point[], radius: number, tone: number) {
       radius * (0.015 + Math.pow(Math.sin(Math.PI * Math.pow(t, 1.24)), 0.52));
     for (let i = 0; i <= 24; i++) {
       const a = (i * Math.PI) / 12;
-      const ridge = 1 + 0.036 * Math.sin(8 * a + 3 * t);
+      const ridge = 1 + 0.048 * Math.sin(7 * a + 2 * t);
       const p = center
         .clone()
         .addScaledVector(frame.normals[j], width * Math.cos(a) * ridge)
         .addScaledVector(frame.binormals[j], width * Math.sin(a) * ridge);
       coords.setXYZ(j * 25 + i, ...p.toArray());
+      geo.attributes.uv.setXY(j * 25 + i, i / 24 + 0.044 * t, 1 - t);
       const luminance =
         tone *
-        (0.73 + 0.27 * Math.sin(i * 2.618 + t)) *
+        (0.74 + 0.26 * Math.sin(7 * a + 2 * t)) *
         (0.88 + 0.12 * Math.sin(10 * t));
       colors.push(luminance, luminance * 0.85, luminance * 0.73);
     }
   }
   geo.setAttribute("color", new T.Float32BufferAttribute(colors, 3));
   geo.computeVertexNormals();
+  // The UV seam has two vertices but should reflect light as one surface.
+  const normals = geo.attributes.normal;
+  for (let j = 0; j <= steps; j++) {
+    const i = 25 * j;
+    const n = new T.Vector3().fromBufferAttribute(normals, i);
+    n.add(new T.Vector3().fromBufferAttribute(normals, i + 24)).normalize();
+    normals.setXYZ(i, ...n.toArray());
+    normals.setXYZ(i + 24, ...n.toArray());
+  }
   return geo;
 }
 
@@ -70,7 +80,7 @@ function fringe(bride: boolean) {
             [s * 0.321, 0.135, 0.025 - d],
             [s * 0.327, 0.055 - d * 0.45, -0.139],
             [s * 0.238, 0.064 - d, -0.26],
-            [s * 0.172, -0.163, -0.26],
+            [s * 0.15, -0.143, -0.223],
           ],
           0.067,
           0.85 + i * 0.12,
@@ -132,9 +142,85 @@ function waves() {
   });
 }
 
+// Cover the crown with graduated sweeps and leave a few tapered tips
+// free at the temples. Merge these with the main hair to share a draw call.
+function layers(bride: boolean) {
+  const locks: T.BufferGeometry[] = [];
+  for (const s of [-1, 1]) {
+    for (let i = 0; i < 4; i++) {
+      const d = i * 0.06;
+      locks.push(
+        lock(
+          [
+            [s * 0.12, 0.29, 0.14 - d],
+            [s * 0.016, 0.375 - d * 0.12, 0.069 - d],
+            [-s * 0.186, 0.328 - d * 0.17, 0.05 - d],
+            [-s * 0.301, 0.228 - d * 0.49, -0.028 - d],
+            [-s * 0.32, 0.09 - d * 0.5, -0.103 - d * 0.68],
+            [-s * 0.209, -0.159, -0.244],
+          ],
+          0.05,
+          0.76 + 0.17 * Math.sin(i * 5),
+        ),
+      );
+    }
+    locks.push(
+      lock(
+        [
+          [s * 0.17, 0.21, 0.211],
+          [s * 0.259, 0.142, 0.194],
+          [s * 0.288, 0.054, 0.159],
+          [s * (bride ? 0.283 : 0.3), -0.016, 0.156],
+          [s * 0.302, -0.075, 0.119],
+        ],
+        bride ? 0.014 : 0.023,
+        1.04,
+      ),
+    );
+    if (bride) locks.push(...curls(s));
+    else
+      locks.push(
+        lock(
+          [
+            [s * 0.205, 0.185, -0.142],
+            [s * 0.318, 0.081, -0.129],
+            [s * 0.32, 0.012, -0.132],
+            [s * 0.254, -0.067, -0.157],
+            [s * 0.171, -0.143, -0.174],
+            [s * 0.093, -0.18, -0.154],
+          ],
+          0.047,
+          1.04,
+        ),
+      );
+  }
+  return locks;
+}
+
+function curls(s: number) {
+  return [0, 1, 2].map((i) => {
+    const x = 0.31 + i * 0.025;
+    const z = -0.065 - i * 0.073;
+    return lock(
+      [
+        [s * 0.225, 0.208, 0.078],
+        [s * 0.305, 0.094, z],
+        [s * x, -0.117, z - 0.026],
+        [s * (x + 0.044), -0.28, z - 0.154],
+        [s * (x - 0.023), -0.443, z - 0.133],
+        [s * (x - 0.043), -0.584, z - 0.034],
+        [s * x, -0.739 + i * 0.047, z - 0.004],
+        [s * (x - 0.113), -0.885 + i * 0.035, z - 0.052],
+      ],
+      i === 0 ? 0.033 : 0.066,
+      0.88 + 0.21 * i,
+    );
+  });
+}
+
 const styles = [
-  mergeGeometries(fringe(false)),
-  mergeGeometries([...fringe(true), ...waves()]),
+  mergeGeometries([...fringe(false), ...layers(false)]),
+  mergeGeometries([...fringe(true), ...waves(), ...layers(true)]),
 ];
 const streaks = painted(256, 256, (c) => {
   c.fillStyle = "#d2b7a6";
@@ -142,7 +228,7 @@ const streaks = painted(256, 256, (c) => {
   const random = randomStream(471);
   for (let i = 0; i < 320; i++) {
     const x = random() * 256;
-    c.strokeStyle = i % 3 ? "#fff4dc5f" : "#54271b88";
+    c.strokeStyle = i % 3 ? "#fff4dc83" : "#54271bba";
     c.lineWidth = 0.4 + random() * 2;
     c.beginPath();
     c.moveTo(x, 0);
@@ -150,17 +236,18 @@ const streaks = painted(256, 256, (c) => {
     c.stroke();
   }
 });
+streaks.wrapS = T.RepeatWrapping;
 const hair = new T.MeshStandardMaterial({
-  color: 0x582e23,
+  color: 0x683622,
   map: streaks,
   bumpMap: streaks,
-  bumpScale: 0.0025,
-  roughness: 0.47,
+  bumpScale: 0.004,
+  roughness: 0.54,
   vertexColors: true,
   side: T.DoubleSide,
 });
 export function hairstyle(head: T.Group, bride: boolean, wedding: boolean) {
-  part(head, 0x321916, 0, 0.068, -0.075, 0.717, 0.669, 0.638, ball);
+  part(head, 0x321916, 0, 0.064, -0.072, 0.69, 0.616, 0.632, ball);
   const strands = part(head, 0xffffff, 0, 0, 0, 1, 1, 1, styles[Number(bride)]);
   strands.material = hair;
   for (const s of [-1, 1])
@@ -175,36 +262,42 @@ export function hairstyle(head: T.Group, bride: boolean, wedding: boolean) {
       0.192,
       ball,
     ).rotation.z = -s * 0.34;
-  if (!bride) return;
+  if (!bride) {
+    part(head, 0x391d18, 0, -0.017, -0.198, 0.535, 0.391, 0.321, ball);
+    return;
+  }
   hairAccessories(head, wedding);
 }
+function bowLoop() {
+  const mesh = new T.PlaneGeometry(1, 1, 32, 14);
+  const { position, uv } = mesh.attributes;
+  for (let i = 0; i < position.count; i++) {
+    const a = uv.getX(i) * Math.PI * 2;
+    const width = uv.getY(i) * 2 - 1;
+    const t = (1 - Math.cos(a)) / 2;
+    const pleat = 0.016 * Math.sin(4.7 * width) * (1 - t);
+    position.setXYZ(
+      i,
+      0.021 + 0.283 * t - 0.027 * width ** 2 * t,
+      width * (0.036 + 0.052 * t) + 0.035 * t,
+      (0.063 + 0.026 * t) * Math.sin(a) + pleat - 0.02 * t,
+    );
+  }
+  mesh.computeVertexNormals();
+  return mesh;
+}
+const satin = bowLoop();
+
 function hairAccessories(head: T.Group, wedding: boolean) {
   for (const s of [-1, 1]) {
-    const bow = part(
-      head,
-      ivory,
-      s * 0.152,
-      0.085,
-      -0.373,
-      0.354,
-      0.196,
-      0.147,
-      ball,
-    );
-    bow.rotation.z = s * 0.35;
-    part(
-      head,
-      ivory,
-      s * 0.096,
-      -0.04,
-      -0.374,
-      0.078,
-      0.31,
-      0.041,
-      ball,
-    ).rotation.z = s * 0.42;
+    const bow = part(head, ivory, s * 0.019, 0.046, -0.387, 1, 1, 1, satin);
+    bow.rotation.set(-0.05, s * 0.18, s * 0.17);
+    if (s < 0) bow.rotation.y += Math.PI;
+    bow.material = bow.material.clone();
+    bow.material.side = T.DoubleSide;
+    bow.material.color.setHex(0xeecb96);
     if (!wedding)
-      flower(head, s * 0.318, 0.066, -0.184, 0.104).rotation.y = s * 1.26;
+      flower(head, s * 0.332, 0.055, -0.199, 0.089).rotation.y = s * 1.26;
     if (wedding)
       for (let i = 0; i < 5; i++) {
         const f = flower(
@@ -217,21 +310,24 @@ function hairAccessories(head: T.Group, wedding: boolean) {
         f.rotation.y = s * 1.44;
       }
   }
-  part(head, ivory, 0, 0.062, -0.384, 0.115, 0.11, 0.099, ball);
+  part(head, ivory, 0, 0.062, -0.398, 0.115, 0.11, 0.099, ball);
 }
 
 export function ribbon(head: T.Group) {
   for (const s of [-1, 1]) {
-    const strip = new T.PlaneGeometry(0.088, 0.364, 5, 16);
+    const strip = new T.PlaneGeometry(0.079, 0.364, 5, 16);
     const { position, uv } = strip.attributes;
     for (let i = 0; i < position.count; i++) {
       const t = 1 - uv.getY(i);
       const x = position.getX(i);
       position.setXYZ(
         i,
-        0.233 + x + t * (0.148 + s * 0.062),
-        0.078 - 0.325 * t + 0.025 * Math.sin(t * 6 + s),
-        -0.366 - 0.112 * t + 0.023 * Math.sin(t * 6 + s) - x * 0.76,
+        0.194 + x + t * (0.138 + s * 0.099) + 0.033 * Math.sin(7 * t),
+        0.062 -
+          (0.349 + s * 0.026) * t +
+          0.025 * Math.sin(t * 6 + s) +
+          (0.042 - Math.abs(x)) * t ** 12,
+        -0.41 - 0.093 * t + 0.023 * Math.sin(t * 6 + s) - x * 0.76,
       );
     }
     strip.computeVertexNormals();

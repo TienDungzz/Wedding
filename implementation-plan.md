@@ -93,6 +93,9 @@ Mốc chất lượng đặt ra là 8/10 so với vé v03. Người dùng đã d
 - [x] 4.8 Chỉnh góc mặt và trang phục trong cảnh 05. Giữ chân trụ đứng yên trên mặt cầu, cho ô nhún theo vai và thêm giọt nước rơi từ mép ô.
   - 2027-01-01 — Build và 33 kiểm thử đạt, gồm kiểm tra chân trụ tại 1.001 mốc cho mỗi nhân vật. [Tám ảnh kiểm tra](art/phase4/README.md) ở bốn kích thước. Khi giảm chuyển động, ảnh dọc ở mốc 64% trùng khớp sau khi quay lại từ cảnh cầu hôn. Bản HTML ngoại tuyến cho ảnh trùng với bản web ở 1280 × 720 và 390 × 844. Chromium đã kiểm tra cuộn hai chiều, mở và đóng ảnh, xoay màn hình, đến ngay lễ đường, xem lại và thiệp dự phòng khi thiếu WebGL hoặc mô hình. Chờ duyệt hình ảnh cảnh 05.
 
+- [x] 4.9 Nâng cấp nhân vật V04 ở cảnh 03–08 theo mockup. Tách dáng mặt, chỉnh lọn tóc, ngón tay, nơ áo và vai váy. Chỉnh tư thế cận cảnh để thấy cả hai nhẫn.
+  - 2027-01-01 — Build và 38 kiểm thử đạt. [12 ảnh kiểm tra](art/phase4/README.md) ở 1280 × 720 và 390 × 844 đều có hai nhân vật, không có tàu. Ở chế độ giảm chuyển động, sáu ảnh dọc của bản HTML ngoại tuyến khi đi ngược từ cảnh kết trùng với bản web. Chromium đã kiểm tra cuộn hai chiều, xoay màn hình, đến ngay lễ đường, xem lại và thiệp dự phòng khi thiếu mô hình hoặc WebGL. Chờ người dùng duyệt nhân vật V04.
+
 **Kiểm chứng 4.1–4.3** — 23/23 kiểm thử đạt và build thành công. Chromium đã thử cuộn xuôi, ngược, bỏ qua, xem lại và xoay màn hình. Khi tắt WebGL hoặc trả về HTTP 404 cho toa khách, thiệp HTML vẫn hiển thị lịch và liên kết bản đồ.
 
 **Đạt khi** — Tàu chỉ xuất hiện ở vé và cảnh đến ga. Từ khi hai người bước xuống, tất cả góc máy và giao diện phụ đều không còn tàu, kể cả khi thay đổi tỷ lệ màn hình.

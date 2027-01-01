@@ -1,5 +1,6 @@
 import * as T from "three";
 import { painted, type Brush } from "./hallMaterials";
+import { skin } from "./portrait";
 import { part, flower, ivory } from "./model";
 
 // Reuse the same floral embroidery at three scales on the skirt, sleeves and veil.
@@ -95,18 +96,52 @@ const embroidered = brocade(false, 2);
 const puff = new T.SphereGeometry(0.5, 32, 24);
 const bodice = new T.SphereGeometry(0.5, 40, 32);
 
+function shoulders() {
+  const profile = [
+    [0.173, 0.398],
+    [0.19, 0.434],
+    [0.226, 0.473],
+    [0.264, 0.498],
+    [0.253, 0.517],
+    [0.216, 0.543],
+    [0.13, 0.566],
+    [0.08, 0.585],
+    [0.062, 0.595],
+  ];
+  const geo = new T.LatheGeometry(
+    profile.map(([r, h]) => new T.Vector2(r, h)),
+    48,
+  );
+  const pos = geo.attributes.position;
+  for (let i = 0; i < pos.count; i++) {
+    const y = pos.getY(i);
+    pos.setZ(
+      i,
+      pos.getZ(i) * (0.53 + 0.24 * T.MathUtils.smoothstep(y, 0.513, 0.591)),
+    );
+  }
+  geo.computeVertexNormals();
+  return geo;
+}
+const yoke = shoulders();
+
 export function blouse(torso: T.Group, wedding: boolean) {
   const top = part(torso, ivory, 0, 0.319, 0, 0.416, 0.541, 0.354, bodice);
-  if (wedding) top.material = embroidered;
+  if (wedding) {
+    top.material = embroidered;
+    top.scale.set(0.419, 0.389, 0.382);
+    top.position.y = 0.29;
+    part(torso, skin, 0, 0, 0, 1, 1, 1, yoke);
+  }
   for (const s of [-1, 1]) {
     const sleeve = part(
       torso,
       ivory,
       s * 0.213,
-      0.466,
+      wedding ? 0.435 : 0.466,
       0.006,
       0.224,
-      wedding ? 0.155 : 0.249,
+      wedding ? 0.129 : 0.249,
       0.226,
       puff,
     );
@@ -118,9 +153,9 @@ export function blouse(torso: T.Group, wedding: boolean) {
         const f = flower(
           torso,
           s * (0.218 + 0.111 * Math.sin(a)),
-          0.452 + 0.017 * Math.cos(j * 2),
+          0.461 + 0.013 * Math.cos(j * 2),
           0.115 * Math.cos(a),
-          0.073,
+          0.061,
         );
         f.rotation.y = s * a;
       }

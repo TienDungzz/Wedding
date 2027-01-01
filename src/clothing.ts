@@ -47,11 +47,25 @@ export function dress(torso: T.Group, wedding: boolean, picnic: boolean) {
       0.169,
       cylinder,
     ).rotation.z = s * 0.24;
+    if (wedding) continue;
     part(torso, ivory, s * 0.132, 0.528, 0.072, 0.164, 0.115, 0.133, ball);
     flower(torso, s * 0.161, 0.515, 0.143, 0.089);
   }
   for (let i = -6; i <= 6; i++) {
     const a = i * 0.194;
+    if (wedding) {
+      const x = 0.21 * Math.sin(a),
+        z = 0.163 * Math.cos(a);
+      const lace = flower(
+        torso,
+        x,
+        0.458 + 0.028 * Math.abs(Math.sin(a)),
+        z,
+        i % 2 ? 0.051 : 0.067,
+      );
+      lace.rotation.y = a;
+      continue;
+    }
     part(
       torso,
       ivory,
@@ -100,25 +114,26 @@ function panel(vertices: number[][]) {
 }
 
 const lapel = panel([
-  [0.073, 0.605, 0.08],
-  [0.175, 0.536, 0.124],
-  [0.13, 0.48, 0.184],
-  [0.179, 0.474, 0.15],
+  [0.077, 0.593, 0.102],
+  [0.18, 0.531, 0.143],
+  [0.126, 0.494, 0.192],
+  [0.182, 0.477, 0.164],
   [0.004, 0.208, 0.198],
   [0.059, 0.487, 0.219],
 ]);
 const front = panel([
-  [-0.105, 0.583, 0.213],
+  [-0.094, 0.562, 0.209],
   [0, 0.18, 0.191],
-  [0.105, 0.583, 0.213],
-  [0, 0.584, 0.213],
+  [0.094, 0.562, 0.209],
+  [0, 0.58, 0.211],
 ]);
 const collar = panel([
-  [0.01, 0.562, 0.221],
-  [0.074, 0.478, 0.226],
-  [0.115, 0.555, 0.15],
-  [0.075, 0.616, 0.085],
-  [0.004, 0.621, 0.126],
+  [0.004, 0.543, 0.22],
+  [0.085, 0.479, 0.224],
+  [0.106, 0.548, 0.183],
+  [0.076, 0.608, 0.099],
+  [0.046, 0.625, 0.111],
+  [0.022, 0.571, 0.198],
 ]);
 function fabric(torso: T.Group, shape: T.BufferGeometry, color: number, s = 1) {
   const cloth = part(torso, color, 0, 0, 0, 1, 1, 1, shape);
@@ -195,17 +210,45 @@ function waist(torso: T.Group) {
   }
 }
 
+// Fold each wing of the bow tie into pleats that tighten at the knot.
+function bowTie() {
+  const shape = new T.PlaneGeometry(1, 1, 16, 24);
+  const { position, uv } = shape.attributes;
+  for (let i = 0; i < position.count; i++) {
+    const t = uv.getX(i),
+      a = Math.PI * 2 * uv.getY(i);
+    const fold = Math.sin(a) * (0.012 + 0.014 * t) * Math.sqrt(1 - t ** 14);
+    const pleat = 0.009 * Math.sin(4.8 * Math.cos(a)) * (1 - t);
+    position.setXYZ(
+      i,
+      0.009 + 0.094 * t,
+      (0.016 + 0.041 * t) * Math.cos(a),
+      fold + pleat - 0.007 * t,
+    );
+  }
+  shape.computeVertexNormals();
+  return shape;
+}
+const tie = bowTie();
+
+function wing(torso: T.Group, side: number) {
+  const piece = part(torso, 0x271e21, 0, 0.536, 0.234, 1, 1, 1, tie);
+  piece.rotation.y = side === 1 ? 0 : Math.PI;
+  piece.material = piece.material.clone();
+  piece.material.side = T.DoubleSide;
+}
+
 export function suit(
   torso: T.Group,
   color: number,
   wedding: boolean,
   walking = false,
 ) {
-  const trim = wedding ? 0x39323a : 0x627849;
+  const trim = wedding ? 0x302b32 : 0x627849;
   wool(part(torso, color, 0, 0, 0, 1, 1, 0.732, walking ? openCoat : coat));
   if (walking) waist(torso);
   else {
-    part(torso, ivory, 0, 0.591, 0.018, 0.215, 0.092, 0.231, cylinder);
+    part(torso, ivory, 0, 0.58, 0.018, 0.213, 0.079, 0.237, cylinder);
     fabric(torso, front, ivory);
   }
   for (const s of [-1, 1]) {
@@ -215,18 +258,7 @@ export function suit(
       fold.position.x = s * 0.043;
     }
     fabric(torso, walking ? openCollar : collar, ivory, s);
-    if (wedding)
-      part(
-        torso,
-        0x221a22,
-        s * 0.052,
-        0.526,
-        0.226,
-        0.125,
-        0.073,
-        0.064,
-        ball,
-      ).rotation.z = s * 0.175;
+    if (wedding) wing(torso, s);
     const flap = part(
       torso,
       trim,
@@ -243,8 +275,7 @@ export function suit(
 }
 
 function fastenings(torso: T.Group, wedding: boolean) {
-  if (wedding)
-    part(torso, 0x120e19, 0, 0.528, 0.236, 0.046, 0.052, 0.052, ball);
+  if (wedding) part(torso, 0x120e19, 0, 0.536, 0.24, 0.052, 0.063, 0.05, ball);
   for (let i = 0; i < 3; i++)
     part(
       torso,

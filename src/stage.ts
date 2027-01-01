@@ -1,3 +1,4 @@
+import { closingGap } from "./pose";
 import { contact } from "./light";
 import * as T from "three";
 import { journeyAt, starts } from "./journey";
@@ -54,7 +55,7 @@ function stage(chapter: Chapter, environment: T.Texture) {
   function pose(local: number, time: number, aspect: number) {
     const gap =
       chapter === "ending"
-        ? 0.305
+        ? closingGap
         : chapter === "meeting"
           ? 0.505 + 0.21 * (1 - local) ** 2
           : chapter === "proposal" || chapter === "summer"

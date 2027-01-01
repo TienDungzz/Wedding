@@ -2,6 +2,9 @@
 
 ## 2027-01-01
 
+- Phase 4.9 — Nâng cấp [hai nhân vật V04](art/phase4/README.md) ở cảnh 03–08. Tạo đường hàm, má, mí mắt và kiểu tóc riêng cho mỗi người. Dựng lại ngón tay theo tư thế cầm ô, cầm hoa và đan tay. Chỉnh vai váy thêu, nơ áo, hoa tai và góc quay người để thấy hai nhẫn ở cảnh kết.
+- Thêm năm kiểm thử hình học khuôn mặt và tư thế bàn tay. Lưu 12 ảnh đối chiếu ở hai kích thước, giữ lại ảnh phiên bản trước.
+
 - Phase 4.8 — Chỉnh góc mặt của đôi nhân vật, cổ áo sơ mi, thắt lưng và vân vải của chú rể trong [cảnh mưa](art/phase4/README.md). Đồng bộ bước chân, bóng giày, độ nhún của vai và ô khi cuộn hai chiều. Thêm nước nhỏ từ đầu nan ô và gợn nước trên mặt cầu.
 - Bổ sung kiểm thử chân trụ ở 1.001 mốc cho mỗi nhân vật và cập nhật ảnh kiểm tra ở bốn kích thước.
 

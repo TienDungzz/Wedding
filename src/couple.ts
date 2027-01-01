@@ -13,9 +13,10 @@ import {
 } from "./model";
 import type { starts } from "./journey";
 import { luggage, shoes, wrist, ringBox } from "./details";
-import { skin, portrait } from "./portrait";
+import { skin, portrait, neckline } from "./portrait";
 import { hairstyle, ribbon } from "./hair";
-import { rainHands, turn, autumnFlowers } from "./rainWalk";
+import { turn, closingAngle, closingHand } from "./pose";
+import { rainHands, autumnFlowers } from "./rainWalk";
 import { fitted } from "./tailoring";
 import { bridalVeil } from "./embroidery";
 import { dress, suit } from "./clothing";
@@ -68,8 +69,7 @@ function hands(
     const shoulder: Point = [s * 0.22, 0.486, 0];
     const elbow: Point = [s * 0.28, 0.221, 0.038];
     const hand: Point = [s * 0.274, -0.031, 0.103];
-    if (bride || chapter === "ending")
-      hand.splice(0, 3, s * 0.054, 0.217, 0.323);
+    if (bride) hand.splice(0, 3, s * 0.054, 0.217, 0.323);
     if (chapter === "proposal") {
       hand.splice(0, 3, s * 0.069, bride ? 0.517 : 0.49, bride ? 0.24 : 0.555);
       elbow[2] = bride ? 0.1 : 0.26;
@@ -79,22 +79,11 @@ function hands(
     if (chapter === "meeting" && !bride && s === -1) hand[0] = -0.319;
     if (chapter === "rain") rainHands(bride, s, elbow, hand);
     if (chapter === "ending") {
-      hand[0] = s * 0.11;
-      hand[1] = bride ? 0.375 : 0.424;
-      hand[2] = 0.264;
-      elbow[2] = 0.086;
+      hand.splice(0, 3, ...closingHand(bride, s));
+      elbow.splice(0, 3, s * 0.223, 0.198, 0.149);
     }
     fitted(torso, bride ? skin : color, shoulder, elbow, hand);
-    const joined = chapter === "ending" && s === (bride ? 1 : -1);
-    wrist(
-      torso,
-      elbow,
-      hand,
-      s,
-      bride,
-      chapter === "meeting" && !bride,
-      joined,
-    );
+    wrist(torso, elbow, hand, s, bride, chapter);
   }
 }
 
@@ -147,6 +136,44 @@ function accessories(torso: T.Group, bride: boolean, chapter: Chapter) {
   } else if (!bride && chapter === "meeting") luggage(torso);
 }
 
+function styleHead(
+  torso: T.Group,
+  bride: boolean,
+  wedding: boolean,
+  chapter: Chapter,
+) {
+  neckline(torso, bride);
+  const head = group(torso, 0, 0.878, 0.029);
+  if (chapter === "proposal")
+    head.rotation.set(bride ? 0.206 : -0.245, bride ? 0.231 : -0.202, 0, "YXZ");
+  if (chapter === "ceremony") head.rotation.y = bride ? -0.5 : 0.5;
+  portrait(head, bride, chapter === "ending");
+  if (chapter === "ending") {
+    head.position.set(bride ? -0.035 : 0.035, bride ? 0.866 : 0.96, 0.048);
+    head.rotation.set(
+      bride ? -0.053 : 0.445,
+      bride ? -0.172 : 0.246,
+      bride ? 0.096 : -0.06,
+      "YXZ",
+    );
+  }
+  if (chapter === "meeting" || chapter === "ceremony") {
+    head.rotation.x = bride ? -0.135 : 0.138;
+    head.rotation.y += bride ? 0.012 : -0.012;
+  }
+  if (chapter === "rain") {
+    head.position.y += bride ? -0.01 : 0.006;
+    head.rotation.order = "YXZ";
+    head.rotation.y = bride ? -0.423 : 0.552;
+    head.rotation.x = bride ? -0.203 : 0.191;
+  }
+  hairstyle(head, bride, wedding);
+  if (bride && !wedding) ribbon(head);
+  head.scale.setScalar(
+    (bride ? 0.817 : 0.79) * (chapter === "rain" ? 0.938 : 1),
+  );
+}
+
 export function actor(parent: T.Group, bride: boolean, chapter: Chapter) {
   const person = group(parent);
   const wedding = chapter === "ceremony" || chapter === "ending";
@@ -159,30 +186,7 @@ export function actor(parent: T.Group, bride: boolean, chapter: Chapter) {
   torso.rotation.x = kneel ? 0.04 : 0;
   if (bride) dress(torso, wedding, picnic);
   else suit(torso, color, wedding, chapter === "rain");
-  part(torso, 0xda885f, 0, 0.604, 0, 0.157, 0.256, 0.163, cylinder);
-  const head = group(torso, 0, 0.878, 0.029);
-  if (chapter === "proposal") head.rotation.x = bride ? 0.137 : -0.156;
-  head.rotation.y = chapter === "ceremony" ? (bride ? -0.5 : 0.5) : 0;
-  portrait(head, bride, chapter === "ending");
-  if (chapter === "ending") {
-    head.position.y = bride ? 0.85 : 0.934;
-    head.rotation.x = bride ? 0.035 : 0.419;
-  }
-  if (chapter === "meeting" || chapter === "ceremony") {
-    head.rotation.x = bride ? -0.135 : 0.138;
-    head.rotation.y += bride ? -0.07 : 0.07;
-  }
-  if (chapter === "rain") {
-    head.position.y += bride ? -0.01 : 0.006;
-    head.rotation.order = "YXZ";
-    head.rotation.y = bride ? -0.423 : 0.552;
-    head.rotation.x = bride ? -0.203 : 0.191;
-  }
-  hairstyle(head, bride, wedding);
-  if (bride && chapter === "rain") ribbon(head);
-  head.scale.setScalar(
-    (bride ? 0.817 : 0.79) * (chapter === "rain" ? 0.938 : 1),
-  );
+  styleHead(torso, bride, wedding, chapter);
   if (["meeting", "rain", "proposal", "ceremony"].includes(chapter))
     person.scale.setScalar(bride ? 0.939 : 1.055);
   hands(torso, bride, color, chapter);
@@ -193,33 +197,37 @@ export function actor(parent: T.Group, bride: boolean, chapter: Chapter) {
     rain: turn,
     proposal: 1.32,
     ceremony: 0.36,
-    ending: 1.32,
+    ending: closingAngle,
     ticket: 0,
     arrival: 0,
   };
   person.rotation.y = (bride ? -1 : 1) * angle[chapter];
   batch(person);
-  if (wedding || chapter === "rain") backlight(person);
+  if (wedding || chapter === "rain") backlight(person, bride);
   if (bride && wedding) bridalVeil(person);
   return person;
 }
 
 // The low sun behind the arch catches the outer edges of hair and clothing.
-function backlight(person: T.Group) {
+function backlight(person: T.Group, bride: boolean) {
   for (const mesh of person.children) {
     if (!(mesh instanceof T.InstancedMesh)) continue;
     const material: T.MeshStandardMaterial = mesh.material;
     if (material.metalness) continue;
+
     material.onBeforeCompile = (shader) => {
-      shader.fragmentShader = shader.fragmentShader.replace(
-        "#include <opaque_fragment>",
-        `
+      shader.uniforms.rimSide = { value: bride ? 0.74 : -0.74 };
+      shader.fragmentShader =
+        "uniform float rimSide;\n" +
+        shader.fragmentShader.replace(
+          "#include <opaque_fragment>",
+          `
         float grazing=1.-clamp(dot(normal,normalize(vViewPosition)),0.,1.);
-        float litSide=smoothstep(-.28,.84,dot(normal,vec3(-.59,.8,0.)));
-        outgoingLight+=vec3(.88,.37,.115)*pow(grazing,3.3)*litSide;
+        float litSide=smoothstep(-.28,.84,dot(normal,vec3(rimSide,.75,0.)));
+        outgoingLight+=vec3(1.44,.62,.175)*pow(grazing,2.9)*litSide;
         #include <opaque_fragment>
       `,
-      );
+        );
     };
   }
 }

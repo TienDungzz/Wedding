@@ -1,3 +1,4 @@
+import { umbrellaTilt } from "./pose";
 import * as T from "three";
 import {
   part,
@@ -114,7 +115,7 @@ function beads(top: T.Group) {
 
 export function umbrella(scene: T.Scene) {
   const top = group(scene, 0.059, 2.455, 0.11);
-  top.rotation.set(-0.177, 0, -0.131);
+  top.rotation.copy(umbrellaTilt);
   frame(top);
   beads(top);
   batch(top);

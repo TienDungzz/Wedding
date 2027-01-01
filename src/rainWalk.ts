@@ -13,10 +13,10 @@ import { bridgeSuit, fitted } from "./tailoring";
 import { shoes } from "./details";
 import { contact } from "./light";
 import { crossing, footfall } from "./gait";
+import { turn } from "./pose";
 import { skin } from "./portrait";
 
 export const spacing = 0.329;
-export const turn = 0.265;
 
 // Locate the hands in the same coordinate system as the umbrella and the shared grip.
 export function rainHands(

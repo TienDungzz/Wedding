@@ -1,4 +1,5 @@
 import * as T from "three";
+import { sculpt } from "./faceShape";
 import { ball, gold, ivory, part } from "./model";
 import { painted, type Brush } from "./hallMaterials";
 
@@ -36,129 +37,164 @@ function tint(
   ctx.restore();
 }
 
+function iris(c: Brush, side: number, bride: boolean) {
+  c.save();
+  oval(c, 0, 3, 44, 49, "#ffedcf");
+  c.clip();
+  const dx = (bride ? -1 : 1) * side * 10;
+  const dy = bride ? -5 : 6;
+  c.translate(dx, dy);
+  const amber = c.createLinearGradient(0, -46, 0, 51);
+  amber.addColorStop(0, "#100a13");
+  amber.addColorStop(0.55, "#43201b");
+  amber.addColorStop(0.91, bride ? "#d07d36" : "#b76522");
+  amber.addColorStop(1, "#49221c");
+  oval(c, 0, 0, 40, 52, "#2d1416");
+  oval(c, 0, 0, 37, 48, amber);
+  oval(c, 0, -5, 27, 36, "#140d12");
+  tint(c, -12 * side, -17, 23, 25, "#fff8ea70");
+  oval(c, -12 * side, -17, 10, 12, "#fffdfa");
+  oval(c, 17 * side, 16, 5, 6, "#ffefbb");
+  c.restore();
+}
+
 function eyes(c: Brush, bride: boolean, closed: boolean, side: number) {
   c.save();
   c.scale(side, 1);
-  c.translate(105, 13);
-  c.scale(0.98, 0.885);
-  tint(c, 2, -20, 76, 72, "#a34f3957");
-  c.fillStyle = bride ? "#653322" : "#422521";
+  c.translate(104, 12);
+  c.scale(bride ? 1.035 : 0.94, bride ? 1.02 : 0.94);
+  tint(c, 0, -19, 88, 75, "#903d2870");
+  c.fillStyle = bride ? "#5a291d" : "#361815";
   c.fill(
-    new Path2D("M-43 -66 Q-4 -110 52 -68 Q8 -88 -33 -60 Q-45 -55 -43 -66"),
+    new Path2D(
+      bride
+        ? "M-42 -66 C-36 -86 4 -106 53 -69 C9 -87 -7 -87 -33 -64 Q-40 -60 -42 -66"
+        : "M-45 -72 Q-6 -105 55 -71 Q21 -78 -32 -58 Q-48 -55 -45 -72",
+    ),
   );
-  if (!closed) {
-    oval(c, 0, 4, 43, 47, "#fff5e3");
-    c.save();
-    c.clip();
-    const dx = (bride ? -1 : 1) * side * 6;
-    const iris = c.createLinearGradient(0, -20, 0, 53);
-    iris.addColorStop(0, "#201519");
-    iris.addColorStop(0.7, "#7c3c1c");
-    iris.addColorStop(0.94, "#dfa458");
-    iris.addColorStop(1, "#3a1911");
-    oval(c, dx, 1, 34, 48, iris);
-    oval(c, dx, -5, 25.5, 37, "#1b1216");
-    oval(c, dx - side * 10, -17, 10, 12, "#fffdfa");
-    oval(c, dx + side * 16, 18, 4.5, 5, "#ffecc5");
-    c.restore();
-  }
-  c.fillStyle = "#281317";
-  const shape = closed
-    ? "M-44 4 Q-2 41 58 -3 Q4 63 -44 4"
-    : "M-42 2 C-34 -58 19 -67 52 -15 L41 -19 C16 -52 -28 -42 -42 2";
-  c.fill(new Path2D(shape));
+  if (!closed) iris(c, side, bride);
+  c.fillStyle = "#231118";
+  c.fill(
+    new Path2D(
+      closed
+        ? "M-47 3 Q-4 45 57 -5 Q6 78 -47 3"
+        : "M-44 8 C-43 -60 20 -70 55 -14 L43 -18 C8 -55 -29 -40 -44 8",
+    ),
+  );
   if (bride) {
     c.translate(0, closed ? 30 : 0);
     c.fill(
       new Path2D(
-        "M23 -31 Q46 -20 62 -41 Q56 -17 31 -19 M31 -22 Q49 -10 70 -22 Q55 0 37 -12",
+        "M19 -34 Q48 -17 65 -46 Q57 -16 35 -18 M32 -24 Q48 -8 72 -25 Q56 2 38 -10",
       ),
     );
   }
   c.restore();
 }
 
-function paintFace(c: Brush, bride: boolean, closed: boolean) {
-  c.fillStyle = "#ffbb90";
-  c.fillRect(0, 0, 1536, 576);
-  c.translate(768, 288);
-  for (const s of [-1, 1]) {
-    tint(c, s * 158, 81, 101, 62, "#f1584baf");
-    tint(c, s * 165, 73, 75, 41, "#ff8870bc");
-    eyes(c, bride, closed, s);
-  }
-  tint(c, 0, 68, 30, 21, "#cf684d93");
-  tint(c, 0, 53, 19, 18, "#ffe1a78c");
-  tint(c, 0, 115, 61, 29, "#ec614e80");
-  c.fillStyle = "#842f29";
-  c.fill(
-    new Path2D(
-      closed
-        ? "M-28 108 Q0 118 28 108 Q0 126 -28 108"
-        : "M-42 98 Q0 127 42 98 Q0 151 -42 98",
-    ),
-  );
+function smile(c: Brush, bride: boolean, closed: boolean) {
+  c.save();
+  c.translate(0, 104);
+  c.scale(closed ? 0.97 : 0.88, closed ? 0.78 : 0.96);
+  tint(c, 0, 30, 61, 26, bride ? "#e646469a" : "#c4483d69");
+  tint(c, 0, 49, 37, 14, "#99432261");
+  for (const side of [-1, 1]) tint(c, side * 56, 0, 17, 19, "#b2302d8b");
+  c.fillStyle = bride ? "#94202a" : "#702021";
+  c.fill(new Path2D("M-59 -3 C-27 21 21 25 59 -4 C33 40 -21 49 -59 -3"));
   if (!closed) {
-    c.fillStyle = "#f68972";
-    c.fill(new Path2D("M-15 120 Q0 113 15 120 Q0 130 -15 120"));
+    c.fillStyle = "#f89074";
+    c.fill(new Path2D("M-20 26 Q2 17 23 23 Q6 34 -20 26"));
   }
-  tint(c, 0, -195, 436, 150, "#69231686");
-  tint(c, 0, 205, 124, 58, "#ffdab19f");
-  for (const side of [-1, 1]) {
-    tint(c, side * 211, -81, 92, 141, "#71251454");
-    tint(c, side * 196, 148, 93, 124, "#b5422141");
-    tint(c, side * 158, 69, 32, 16, "#ffcfbd9a");
-    tint(c, side * 21, 69, 11, 6, "#a447317e");
-    tint(c, side * 113, -32, 66, 17, "#7b31152a");
-  }
+  c.restore();
 }
 
-function sculpt() {
-  const face = new T.PlaneGeometry(1, 1, 120, 68);
-  const { position, uv } = face.attributes;
-  for (let i = 0; i < position.count; i++) {
-    const angle = (uv.getX(i) - 0.5) * Math.PI * 2;
-    const y = uv.getY(i) * 2 - 1;
-    const r = Math.sqrt(1 - y * y);
-    const x = 0.322 * r * Math.sin(angle) * (1 + 0.113 * y);
-    const depth = 0.309 * r * Math.cos(angle);
-    const bell = (cx: number, cy: number, w: number, h: number) =>
-      Math.exp(-(((x - cx) / w) ** 2 + ((y - cy) / h) ** 2));
-    const nose =
-      0.033 * bell(0, -0.204, 0.035, 0.108) +
-      0.016 * bell(0, -0.08, 0.026, 0.225);
-    const cheek = 0.019 * bell(Math.sign(x) * 0.16, -0.29, 0.09, 0.234);
-    const socket = 0.012 * bell(Math.sign(x) * 0.13, 0, 0.081, 0.2);
-    const chin =
-      0.044 * bell(0, -0.67, 0.164, 0.34) +
-      0.013 * bell(0, -0.39, 0.083, 0.081);
-    position.setXYZ(
-      i,
-      x,
-      0.337 * y,
-      depth + (depth > 0 ? nose + cheek + chin - socket : 0),
-    );
+function paintFace(c: Brush, bride: boolean, closed: boolean) {
+  c.fillStyle = bride ? "#ffb286" : "#f9a576";
+  c.fillRect(0, 0, 1536, 576);
+  c.translate(768, 288);
+  tint(c, 0, 0, 225, 225, "#ffe3b377");
+  tint(c, 0, -177, 384, 125, "#62211baf");
+  tint(c, 0, 268, 411, 97, "#c1533c91");
+  for (const s of [-1, 1]) {
+    tint(c, s * 215, -79, 102, 134, "#7721179a");
+    tint(c, s * 208, 146, 101, 129, "#b74c285c");
+    tint(c, s * 152, 88, 108, 61, "#ef5946a8");
+    tint(c, s * 169, 82, 64, 44, "#ff776d9c");
+    tint(c, s * 158, 68, 47, 15, "#ffd7b76c");
+    tint(c, s * 19, 70, 12, 8, "#94301eb5");
+    eyes(c, bride, closed, s);
   }
-  face.computeVertexNormals();
-  return face;
+  tint(c, 0, 65, 35, 22, "#db523883");
+  tint(c, 0, 47, 20, 16, "#fff6cd99");
+  smile(c, bride, closed);
 }
-const skull = sculpt();
-const complexions = new Map<string, T.MeshStandardMaterial>();
+
+const complexions = new Map<
+  string,
+  { material: T.MeshStandardMaterial; shape: T.BufferGeometry }
+>();
+const pearl = new T.LatheGeometry(
+  [
+    [0, -0.031],
+    [0.014, -0.028],
+    [0.019, -0.017],
+    [0.018, -0.005],
+    [0.009, 0.016],
+    [0, 0.028],
+  ].map(([r, h]) => new T.Vector2(r, h)),
+  16,
+);
 export function portrait(head: T.Group, bride: boolean, closed: boolean) {
-  const face = part(head, skin, 0, 0, 0, 1, 1, 1, skull);
   const key = String(bride) + closed;
   if (!complexions.has(key)) {
     const map = painted(1536, 576, (c) => paintFace(c, bride, closed));
-    complexions.set(key, new T.MeshStandardMaterial({ map, roughness: 0.82 }));
+    complexions.set(key, {
+      material: new T.MeshStandardMaterial({ map, roughness: 0.88 }),
+      shape: sculpt(bride, closed),
+    });
   }
-  face.material = complexions.get(key)!;
+  const { shape, material } = complexions.get(key)!;
+  const face = part(head, skin, 0, 0, 0, 1, 1, 1, shape);
+  face.material = material;
   for (const s of [-1, 1]) {
-    part(head, skin, s * 0.312, -0.056, -0.005, 0.102, 0.144, 0.1, ball);
-    part(head, 0xe08a66, s * 0.33, -0.06, 0.032, 0.057, 0.089, 0.034, ball);
-    part(head, skin, s * 0.339, -0.073, 0.041, 0.035, 0.051, 0.023, ball);
+    part(head, skin, s * 0.312, -0.044, 0.008, 0.112, 0.156, 0.115, ball);
+    part(head, 0xd87552, s * 0.339, -0.04, 0.04, 0.055, 0.091, 0.04, ball);
+    part(head, skin, s * 0.343, -0.055, 0.053, 0.041, 0.059, 0.03, ball);
     if (bride) {
       part(head, gold, s * 0.332, -0.108, 0.038, 0.041, 0.046, 0.04, ball);
-      part(head, ivory, s * 0.333, -0.134, 0.037, 0.038, 0.053, 0.037, ball);
+      part(head, ivory, s * 0.333, -0.134, 0.037, 1, 1, 1, pearl);
     }
   }
+}
+
+function neckShape() {
+  const curve = [
+    [0.145, 0.485],
+    [0.112, 0.525],
+    [0.081, 0.566],
+    [0.073, 0.616],
+    [0.075, 0.685],
+    [0.091, 0.749],
+    [0.105, 0.815],
+  ];
+  const geo = new T.LatheGeometry(
+    curve.map(([r, h]) => new T.Vector2(r, h)),
+    28,
+  );
+  const pos = geo.attributes.position;
+  const colors = [];
+  for (let i = 0; i < pos.count; i++) {
+    const t = T.MathUtils.smoothstep(pos.getY(i), 0.559, 0.759);
+    pos.setZ(i, pos.getZ(i) + t * 0.042);
+    colors.push(1 - 0.38 * t, 1 - 0.59 * t, 1 - 0.65 * t);
+  }
+  geo.setAttribute("color", new T.Float32BufferAttribute(colors, 3));
+  geo.computeVertexNormals();
+  return geo;
+}
+const neck = neckShape();
+export function neckline(torso: T.Group, bride: boolean) {
+  const piece = part(torso, skin, 0, 0, 0, bride ? 0.927 : 1.05, 1, 1, neck);
+  piece.material = piece.material.clone();
+  piece.material.vertexColors = true;
 }
