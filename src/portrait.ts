@@ -144,7 +144,7 @@ const pearl = new T.LatheGeometry(
   ].map(([r, h]) => new T.Vector2(r, h)),
   16,
 );
-export function portrait(head: T.Group, bride: boolean, closed: boolean) {
+function complexion(bride: boolean, closed: boolean) {
   const key = String(bride) + closed;
   if (!complexions.has(key)) {
     const map = painted(1536, 576, (c) => paintFace(c, bride, closed));
@@ -153,9 +153,50 @@ export function portrait(head: T.Group, bride: boolean, closed: boolean) {
       shape: sculpt(bride, closed),
     });
   }
-  const { shape, material } = complexions.get(key)!;
-  const face = part(head, skin, 0, 0, 0, 1, 1, 1, shape);
-  face.material = material;
+  return complexions.get(key)!;
+}
+
+// Compress the aperture of the painted iris as the eyelid mesh closes.
+// Keep brows and smile still during a blink.
+function eyelids(head: T.Group, bride: boolean) {
+  const open = complexion(bride, false);
+  const shut = complexion(bride, true);
+  const shape = open.shape;
+  if (!shape.morphAttributes.position) {
+    shape.morphAttributes.position = [shut.shape.attributes.position];
+    shape.morphAttributes.normal = [shut.shape.attributes.normal];
+  }
+  const material = open.material.clone();
+  const face = new T.Mesh(shape, material);
+  const lids = { value: 0 };
+  head.add(face);
+  material.onBeforeCompile = (shader) => {
+    shader.uniforms.lids = lids;
+    shader.uniforms.restingFace = { value: shut.material.map };
+    shader.fragmentShader =
+      "uniform float lids;\nuniform sampler2D restingFace;\n" +
+      shader.fragmentShader.replace(
+        "#include <map_fragment>",
+        `
+      vec2 p=(vMapUv-0.5)*vec2(1536.,-576.);
+      float d=abs(abs(p.x)-104.);
+      float area=1.-smoothstep(.83,1.,max(d/79.,abs(p.y-12.)/66.));
+      vec2 uv=vMapUv;
+      float squeeze=min(.83,lids)*area;
+      float y=(p.y-12.-19.*squeeze)/(1.-squeeze);
+      uv.y=mix(uv.y,0.5-(12.+clamp(y,-53.,52.))/576.,area);
+      vec4 pigment=texture2D(map,uv);
+      vec4 closed=texture2D(restingFace,vMapUv);
+      diffuseColor*=mix(pigment,closed,area*smoothstep(.62,.93,lids));
+    `,
+      );
+  };
+  return (amount: number) => {
+    lids.value = amount;
+    face.morphTargetInfluences![0] = amount;
+  };
+}
+export function portrait(head: T.Group, bride: boolean) {
   for (const s of [-1, 1]) {
     part(head, skin, s * 0.312, -0.044, 0.008, 0.112, 0.156, 0.115, ball);
     part(head, 0xd87552, s * 0.339, -0.04, 0.04, 0.055, 0.091, 0.04, ball);
@@ -165,6 +206,7 @@ export function portrait(head: T.Group, bride: boolean, closed: boolean) {
       part(head, ivory, s * 0.333, -0.134, 0.037, 1, 1, 1, pearl);
     }
   }
+  return () => eyelids(head, bride);
 }
 
 function neckShape() {

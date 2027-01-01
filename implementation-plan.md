@@ -96,6 +96,9 @@ Mốc chất lượng đặt ra là 8/10 so với vé v03. Người dùng đã d
 - [x] 4.9 Nâng cấp nhân vật V04 ở cảnh 03–08 theo mockup. Tách dáng mặt, chỉnh lọn tóc, ngón tay, nơ áo và vai váy. Chỉnh tư thế cận cảnh để thấy cả hai nhẫn.
   - 2027-01-01 — Build và 38 kiểm thử đạt. [12 ảnh kiểm tra](art/phase4/README.md) ở 1280 × 720 và 390 × 844 đều có hai nhân vật, không có tàu. Ở chế độ giảm chuyển động, sáu ảnh dọc của bản HTML ngoại tuyến khi đi ngược từ cảnh kết trùng với bản web. Chromium đã kiểm tra cuộn hai chiều, xoay màn hình, đến ngay lễ đường, xem lại và thiệp dự phòng khi thiếu mô hình hoặc WebGL. Chờ người dùng duyệt nhân vật V04.
 
+- [x] 4.10 Làm mềm chuyển động của nhân vật V05 ở cảnh 03–08. Tách tư thế thân, đầu và tay. Điều khiển cử chỉ theo chiều cuộn, giữ điểm nắm tay và cho hai người phản ứng lệch nhịp.
+  - 2027-01-01 — Build và 45 kiểm thử đạt. [12 ảnh kiểm tra](art/phase4/README.md) ở 1280 × 720 và 390 × 844 đều có hai nhân vật, không có tàu. Khi giảm chuyển động, sáu ảnh dọc của bản HTML ngoại tuyến theo chiều ngược trùng với ảnh bản web. Đã kiểm tra [video 93 khung hình](art/phase4/couple-v05/motion.mp4). Chromium đã thử cuộn hai chiều, xoay màn hình, mở và đóng ảnh, đọc thiệp, đến ngay lễ đường, xem lại và đọc thiệp dự phòng khi thiếu WebGL hoặc mô hình. Chờ duyệt mỹ thuật và chuyển động V05.
+
 **Kiểm chứng 4.1–4.3** — 23/23 kiểm thử đạt và build thành công. Chromium đã thử cuộn xuôi, ngược, bỏ qua, xem lại và xoay màn hình. Khi tắt WebGL hoặc trả về HTTP 404 cho toa khách, thiệp HTML vẫn hiển thị lịch và liên kết bản đồ.
 
 **Đạt khi** — Tàu chỉ xuất hiện ở vé và cảnh đến ga. Từ khi hai người bước xuống, tất cả góc máy và giao diện phụ đều không còn tàu, kể cả khi thay đổi tỷ lệ màn hình.

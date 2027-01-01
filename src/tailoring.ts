@@ -152,4 +152,5 @@ export function fitted(
     );
   const cloth = part(parent, color, 0, 0, 0, 1, 1, 1, tailor(a, b, c, cut));
   if (cut !== "skin") wool(cloth);
+  return cloth.geometry;
 }

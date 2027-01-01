@@ -222,6 +222,7 @@ const styles = [
   mergeGeometries([...fringe(false), ...layers(false)]),
   mergeGeometries([...fringe(true), ...waves(), ...layers(true)]),
 ];
+styles[1].name = "waves";
 const streaks = painted(256, 256, (c) => {
   c.fillStyle = "#d2b7a6";
   c.fillRect(0, 0, 256, 256);

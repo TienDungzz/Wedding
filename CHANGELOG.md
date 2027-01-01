@@ -2,6 +2,10 @@
 
 ## 2027-01-01
 
+- Phase 4.10 — Tách chuyển động đầu, vai, tay và váy của [hai nhân vật V05](art/phase4/README.md) ở cảnh 03–08. Thêm nhịp thở và chớp mắt riêng, giữ chân tại chỗ ở sân ga, nâng máy ảnh và hộp nhẫn theo chiều cuộn. Hai người nắm tay khi bước trên cầu và khép mắt khi tựa trán ở cảnh kết.
+- Thêm bảy kiểm thử về thời điểm phản ứng, tư thế khi cuộn ngược, chế độ giảm chuyển động và vị trí tay áo, váy. Giới hạn vẽ lúc đứng yên trên thiết bị chậm.
+- Tài liệu — Cập nhật cách xem chuyển động trong README và bổ sung 12 ảnh đối chiếu V05 ở hai kích thước màn hình cùng video chuyển động của cảnh 05, 06 và 08.
+
 - Phase 4.9 — Nâng cấp [hai nhân vật V04](art/phase4/README.md) ở cảnh 03–08. Tạo đường hàm, má, mí mắt và kiểu tóc riêng cho mỗi người. Dựng lại ngón tay theo tư thế cầm ô, cầm hoa và đan tay. Chỉnh vai váy thêu, nơ áo, hoa tai và góc quay người để thấy hai nhẫn ở cảnh kết.
 - Thêm năm kiểm thử hình học khuôn mặt và tư thế bàn tay. Lưu 12 ảnh đối chiếu ở hai kích thước, giữ lại ảnh phiên bản trước.
 

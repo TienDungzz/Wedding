@@ -17,6 +17,7 @@ import { skin, portrait, neckline } from "./portrait";
 import { hairstyle, ribbon } from "./hair";
 import { turn, closingAngle, closingHand } from "./pose";
 import { rainHands, autumnFlowers } from "./rainWalk";
+import { articulate } from "./rig";
 import { fitted } from "./tailoring";
 import { bridalVeil } from "./embroidery";
 import { dress, suit } from "./clothing";
@@ -35,8 +36,9 @@ function legs(
   for (const s of [-1, 1]) {
     const z = s * (bride ? 0.081 : 0.112);
     const hip: Point = [z, 0.794, 0];
-    const knee: Point = [z, 0.45, 0.025];
-    const ankle: Point = [z, 0.115, 0];
+    const step = s * (bride ? -0.097 : 0.115);
+    const knee: Point = [z * 0.82, 0.45, 0.036 + 0.51 * step];
+    const ankle: Point = [z * (bride ? 1.06 : 1.22), 0.115, step];
     if (kneel) {
       hip[1] = 0.53;
       knee[1] = s > 0 ? 0.565 : 0.104;
@@ -65,10 +67,19 @@ function hands(
   color: number,
   chapter: Chapter,
 ) {
+  const shapes: T.BufferGeometry[] = [];
   for (const s of [-1, 1]) {
     const shoulder: Point = [s * 0.22, 0.486, 0];
     const elbow: Point = [s * 0.28, 0.221, 0.038];
-    const hand: Point = [s * 0.274, -0.031, 0.103];
+    const hand: Point = [s * 0.253, -0.019, 0.135];
+    if (
+      !bride &&
+      s === 1 &&
+      (chapter === "meeting" || chapter === "ceremony")
+    ) {
+      elbow.splice(0, 3, 0.327, 0.22, -0.096);
+      hand.splice(0, 3, 0.213, 0.096, 0.143);
+    }
     if (bride) hand.splice(0, 3, s * 0.054, 0.217, 0.323);
     if (chapter === "proposal") {
       hand.splice(0, 3, s * 0.069, bride ? 0.517 : 0.49, bride ? 0.24 : 0.555);
@@ -82,9 +93,10 @@ function hands(
       hand.splice(0, 3, ...closingHand(bride, s));
       elbow.splice(0, 3, s * 0.223, 0.198, 0.149);
     }
-    fitted(torso, bride ? skin : color, shoulder, elbow, hand);
+    shapes.push(fitted(torso, bride ? skin : color, shoulder, elbow, hand));
     wrist(torso, elbow, hand, s, bride, chapter);
   }
+  return shapes;
 }
 
 function accessories(torso: T.Group, bride: boolean, chapter: Chapter) {
@@ -142,12 +154,11 @@ function styleHead(
   wedding: boolean,
   chapter: Chapter,
 ) {
-  neckline(torso, bride);
   const head = group(torso, 0, 0.878, 0.029);
   if (chapter === "proposal")
     head.rotation.set(bride ? 0.206 : -0.245, bride ? 0.231 : -0.202, 0, "YXZ");
   if (chapter === "ceremony") head.rotation.y = bride ? -0.5 : 0.5;
-  portrait(head, bride, chapter === "ending");
+  const addFace = portrait(head, bride);
   if (chapter === "ending") {
     head.position.set(bride ? -0.035 : 0.035, bride ? 0.866 : 0.96, 0.048);
     head.rotation.set(
@@ -162,7 +173,7 @@ function styleHead(
     head.rotation.y += bride ? 0.012 : -0.012;
   }
   if (chapter === "rain") {
-    head.position.y += bride ? -0.01 : 0.006;
+    head.position.y += bride ? -0.014 : 0.002;
     head.rotation.order = "YXZ";
     head.rotation.y = bride ? -0.423 : 0.552;
     head.rotation.x = bride ? -0.203 : 0.191;
@@ -172,6 +183,8 @@ function styleHead(
   head.scale.setScalar(
     (bride ? 0.817 : 0.79) * (chapter === "rain" ? 0.938 : 1),
   );
+  batch(head);
+  return { head, expression: addFace() };
 }
 
 export function actor(parent: T.Group, bride: boolean, chapter: Chapter) {
@@ -182,15 +195,23 @@ export function actor(parent: T.Group, bride: boolean, chapter: Chapter) {
   const color = bride ? ivory : wedding ? 0x21212a : sage;
   if (chapter !== "rain" && (!bride || !picnic))
     legs(person, bride, kneel, picnic, wedding);
+  batch(person);
   const torso = group(person, 0, kneel ? 0.531 : picnic ? 0.191 : 0.804);
-  torso.rotation.x = kneel ? 0.04 : 0;
-  if (bride) dress(torso, wedding, picnic);
-  else suit(torso, color, wedding, chapter === "rain");
-  styleHead(torso, bride, wedding, chapter);
+
+  const skirt = bride ? group(person) : undefined;
+  if (skirt) {
+    dress(torso, skirt, wedding, picnic);
+    batch(skirt);
+  } else suit(torso, color, wedding, chapter === "rain");
+  neckline(torso, bride);
+  batch(torso);
+  const { head, expression } = styleHead(torso, bride, wedding, chapter);
   if (["meeting", "rain", "proposal", "ceremony"].includes(chapter))
     person.scale.setScalar(bride ? 0.939 : 1.055);
-  hands(torso, bride, color, chapter);
-  accessories(torso, bride, chapter);
+  const arms = group(person, 0, torso.position.y);
+  const shapes = hands(arms, bride, color, chapter);
+  accessories(arms, bride, chapter);
+  batch(arms);
   const angle = {
     meeting: 0.942,
     summer: 0.91,
@@ -202,10 +223,24 @@ export function actor(parent: T.Group, bride: boolean, chapter: Chapter) {
     arrival: 0,
   };
   person.rotation.y = (bride ? -1 : 1) * angle[chapter];
-  batch(person);
-  if (wedding || chapter === "rain") backlight(person, bride);
+  if (wedding || chapter === "rain") {
+    for (const node of [person, torso, head, arms]) backlight(node, bride);
+    if (skirt) backlight(skirt, bride);
+  }
   if (bride && wedding) bridalVeil(person);
-  return person;
+  return {
+    person,
+    pose: articulate(
+      chapter,
+      bride,
+      torso,
+      head,
+      arms,
+      shapes,
+      expression,
+      skirt,
+    ),
+  };
 }
 
 // The low sun behind the arch catches the outer edges of hair and clothing.

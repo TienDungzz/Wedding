@@ -41,19 +41,17 @@ const origin = paths[0](station).position.x;
 const hall = await arrivalHall(scene, origin);
 const stage = createStage(scene.environment);
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
-let weatherFrame = 0;
+let lastPose = 0;
 let pending: WebGLSync | null = null;
 const gl = canvas.getContext("webgl2")!;
 
 // Leave the GPU queue free for input, especially when using a software renderer.
-function animateWeather(progress: number, ms: number) {
-  if (
-    progress < starts.rain ||
-    progress >= starts.ceremony ||
-    reduceMotion.matches
-  )
+function animatePeople(progress: number, ms: number) {
+  if (progress < starts.meeting || document.hidden || reduceMotion.matches)
     return false;
-  if (ms - weatherFrame < 50) return false;
+  // Skip idle frames if the previous pose took over a quarter second.
+  // Scrolling and resizing always render and start a fresh interval.
+  if (ms - lastPose < 50 || ms - lastPose > 250) return false;
   return (
     !pending || gl.getSyncParameter(pending, gl.SYNC_STATUS) === gl.SIGNALED
   );
@@ -101,6 +99,11 @@ function resize() {
   renderer.setSize(innerWidth, innerHeight, false);
 }
 onresize = resize;
+function refreshPose() {
+  resized = true;
+}
+reduceMotion.addEventListener("change", refreshPose);
+document.addEventListener("visibilitychange", refreshPose);
 resize();
 const demo = new URLSearchParams(location.search).has("poc");
 const panel = document.querySelector("section")!;
@@ -174,6 +177,7 @@ function stopAuto() {
   document.querySelector("#auto")!.textContent = "Chạy thử";
 }
 const dialog = controls(jump, stopAuto);
+dialog.addEventListener("close", refreshPose);
 function render(ms: number) {
   const dt = Math.min(0.2, (ms - last) / 1000);
   last = ms;
@@ -201,14 +205,13 @@ function render(ms: number) {
     !demo &&
     !resized &&
     progress === renderedProgress &&
-    !animateWeather(progress, ms)
+    !animatePeople(progress, ms)
   )
     return;
   if (pending) {
     gl.deleteSync(pending);
     pending = null;
   }
-  weatherFrame = ms;
   resized = false;
   renderedProgress = progress;
   const state = journeyAt(demo ? starts.arrival : progress);
@@ -257,16 +260,17 @@ function renderRailway(state: State, progress: number, ms: number, dt: number) {
 }
 
 function renderPeople(state: State, progress: number, ms: number) {
-  const animated = state.chapter === "rain" || state.chapter === "proposal";
-  const time = animated ? ms / 1000 : state.local * 3;
+  const time = ms / 1000;
   const people = stage.show(
     renderer,
     state,
     camera.aspect,
     reduceMotion.matches ? 0 : time,
   );
-  if (animated && !reduceMotion.matches)
+  if (!reduceMotion.matches) {
     pending = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
+    lastPose = performance.now();
+  }
   recordStats(progress, ms, people);
 }
 

@@ -1,5 +1,27 @@
 # Đối chiếu Phase 4 · 2027-01-01
 
+## 4.10 · Chuyển động nhân vật V05
+
+[Xem chuyển động ở cảnh 05, 06 và 08](couple-v05/motion.mp4) · 6,2 giây · 420 × 560. Video ghép từ 93 khung hình Three.js theo các mốc cuộn đặt trước. Tốc độ phát 15 khung hình/giây chỉ áp dụng cho video.
+
+[Mockup V04](../references/story-v04/review.pdf) đã duyệt. Bản V05 dựng trực tiếp bằng Three.js đang chờ duyệt chuyển động và tạo hình. Ảnh bên dưới chụp với chế độ giảm chuyển động để so cùng tư thế khi cuộn xuôi và ngược. Để kiểm tra cử chỉ, tắt chế độ này và cuộn chậm qua từng khoảng.
+
+| Cảnh | Tiến trình | 1280 × 720 | 390 × 844 | Điểm cần xem khi cuộn |
+| --- | --- | --- | --- | --- |
+| [03 · Gặp gỡ](../references/story-v04/03.png) | 36–47% | [Ngang](couple-v05/1280-3.jpg) | [Dọc](couple-v05/390-3.jpg) | Chú rể quay đầu trước, cô dâu ngước lên sau. Hai người đứng yên trên sân ga. |
+| [04 · Dã ngoại](../references/story-v04/04.png) | 47–58% | [Ngang](couple-v05/1280-4.jpg) | [Dọc](couple-v05/390-4.jpg) | Hai tay nâng máy ảnh đến tầm mắt, cô dâu nghiêng đầu. |
+| [05 · Chung ô](../references/story-v04/05.png) | 58–69% | [Ngang](couple-v05/1280-5.jpg) | [Dọc](couple-v05/390-5.jpg) | Vai chuyển theo bước, gấu váy và tóc đung đưa. Bàn tay giữ cán ô, hai tay còn lại nắm nhau. |
+| [06 · Cầu hôn](../references/story-v04/06.png) | 69–80% | [Ngang](couple-v05/1280-6.jpg) | [Dọc](couple-v05/390-6.jpg) | Chú rể nâng hộp nhẫn khi quỳ. Cô dâu đưa hai tay lên gần miệng rồi ngẩng mặt. |
+| [07 · Lễ cưới](../references/story-v04/07.png) | 80–93% | [Ngang](couple-v05/1280-7.jpg) | [Dọc](couple-v05/390-7.jpg) | Hai người nhìn nhau rồi lần lượt quay về phía khách. |
+| [08 · Bên nhau](../references/story-v04/08.png) | 93–100% | [Ngang](couple-v05/1280-8.jpg) | [Dọc](couple-v05/390-8.jpg) | Hai người cúi sát, khép mắt lệch nhịp và nâng đôi tay cùng lúc. Cả hai nhẫn đều hướng về máy quay. |
+
+![Hai người chung ô trên cầu](couple-v05/1280-5.jpg)
+
+- **Kích thước và góc nhìn** — Giữ lưới mặt và tỷ lệ đầu V04. Điểm xoay thân khi đứng, ngồi và quỳ cao lần lượt 0,804, 0,191 và 0,531 đơn vị trước khi áp dụng tỷ lệ người. Trên cầu, hai trục thân cách nhau 0,658 đơn vị và góc nhìn dọc là 23°. Cảnh kết dùng khoảng cách 0,61 đơn vị và góc nhìn 38°.
+- **Khớp và vật liệu** — [Khớp thân, đầu và tay](../../src/rig.ts) điều khiển riêng từng phần. Lưới tay áo nối vai với cổ tay, váy lụa thêu xoay quanh đai eo. Đuôi tóc chuyển động trên GPU. [Mí mắt](../../src/portrait.ts) đổi hình và màu theo độ khép. Ngón tay giữ tư thế theo từng đạo cụ.
+- **Nhịp chuyển động** — [Các cử chỉ](../../src/acting.ts) phụ thuộc vị trí cuộn. Nhịp thở và chớp mắt theo thời gian riêng của từng người. Khi bật giảm chuyển động, mỗi cảnh dùng một tư thế cố định. Nếu khung hình mất hơn 250 ms, thiệp dừng vẽ lúc đứng yên cho đến lần tương tác tiếp theo.
+- **Kiểm tra** — Chạy `npm test`, `npm run build` và `npm run test:journey`. Dùng `FRAMES=/tmp/wedding-scenes node tests/scenes.mjs` để chụp lại các mốc. Chromium với SwiftShader ở 390 × 844 ghi nhận 92 lệnh vẽ và 316.663 tam giác tại 64%, 88 lệnh vẽ và 331.368 tam giác ở đoạn kết. Chưa đo trên điện thoại thật.
+
 ## 4.9 · Hai nhân vật V04
 
 [Thiết kế V04](../references/story-v04/review.pdf) đã duyệt. Mô hình nhân vật V04 dựng trực tiếp trong Three.js đang chờ duyệt mỹ thuật. Cảnh 05 so với bản 4.8 trên cầu đá. Các cảnh còn lại so với nhân vật V03.

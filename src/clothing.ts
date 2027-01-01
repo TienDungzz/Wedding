@@ -23,9 +23,14 @@ function folds() {
 const skirt = folds();
 const sash = new T.CylinderGeometry(0.185, 0.198, 0.052, 48);
 
-export function dress(torso: T.Group, wedding: boolean, picnic: boolean) {
+export function dress(
+  torso: T.Group,
+  skirtPivot: T.Group,
+  wedding: boolean,
+  picnic: boolean,
+) {
   blouse(torso, wedding);
-  const gown = part(torso, ivory, 0, 0, 0, 1, 1, 1, skirt);
+  const gown = part(skirtPivot, ivory, 0, 0, 0, 1, 1, 1, skirt);
   gown.material = silk;
   if (wedding) {
     gown.scale.set(1.42, 1.37, 1.42);
@@ -34,6 +39,7 @@ export function dress(torso: T.Group, wedding: boolean, picnic: boolean) {
     gown.scale.set(1.24, 0.51, 1.2);
     gown.position.set(0, 0.092, 0.139);
   }
+  gown.position.y -= 0.177;
   part(torso, 0xe2b980, 0, 0.177, 0, 1, 1, 0.886, sash);
   for (const s of [-1, 1]) {
     part(
@@ -51,6 +57,11 @@ export function dress(torso: T.Group, wedding: boolean, picnic: boolean) {
     part(torso, ivory, s * 0.132, 0.528, 0.072, 0.164, 0.115, 0.133, ball);
     flower(torso, s * 0.161, 0.515, 0.143, 0.089);
   }
+  necklineTrim(torso, wedding);
+  flower(torso, 0.115, 0.18, 0.154, 0.086);
+}
+
+function necklineTrim(torso: T.Group, wedding: boolean) {
   for (let i = -6; i <= 6; i++) {
     const a = i * 0.194;
     if (wedding) {
@@ -78,7 +89,6 @@ export function dress(torso: T.Group, wedding: boolean, picnic: boolean) {
       bud,
     );
   }
-  flower(torso, 0.115, 0.18, 0.154, 0.086);
 }
 
 const coat = new T.LatheGeometry(

@@ -45,8 +45,10 @@ function stage(chapter: Chapter, environment: T.Texture) {
   lighting(scene, chapter);
   if (chapter !== "rain") surroundings(scene, chapter);
   const pair = group(scene);
-  const left = actor(pair, false, chapter);
-  const right = actor(pair, true, chapter);
+  const groom = actor(pair, false, chapter);
+  const bride = actor(pair, true, chapter);
+  const left = groom.person,
+    right = bride.person;
   for (const person of [left, right])
     contact(person, chapter === "summer" ? 1.76 : 1.36, 1.52, 0.017);
   const atmosphere = weather(scene, chapter);
@@ -57,7 +59,7 @@ function stage(chapter: Chapter, environment: T.Texture) {
       chapter === "ending"
         ? closingGap
         : chapter === "meeting"
-          ? 0.505 + 0.21 * (1 - local) ** 2
+          ? 0.537
           : chapter === "proposal" || chapter === "summer"
             ? 0.649
             : bridge
@@ -65,8 +67,12 @@ function stage(chapter: Chapter, environment: T.Texture) {
               : 0.436;
     left.position.x = -gap;
     right.position.x = gap;
+    groom.pose(local, time);
+    bride.pose(local, time);
     bridge?.(local, time, aspect);
-    atmosphere(time);
+    atmosphere(
+      time === 0 || bridge || chapter === "proposal" ? time : local * 3,
+    );
   }
   return { scene, pair, pose };
 }
