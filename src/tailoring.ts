@@ -2,6 +2,7 @@ import * as T from "three";
 import { part, type Point } from "./model";
 import { painted } from "./hallMaterials";
 import { randomStream } from "./surfaces";
+import { smoothSeam } from "./fabric";
 import { skin } from "./portrait";
 
 const textile = painted(256, 256, (c) => {
@@ -46,7 +47,7 @@ export function bridgeSuit(groom: T.Group) {
     if (!(piece instanceof T.Mesh) || piece.material.map !== textile) return;
     const cloth = piece.material as T.MeshStandardMaterial;
     const pattern =
-      piece.geometry instanceof T.LatheGeometry
+      piece.geometry.name === "jacket"
         ? jacketWeave
         : piece.parent?.name === "stride"
           ? trouserWeave
@@ -79,10 +80,11 @@ function radius(cut: Cut, t: number, angle: number, bend: number) {
   if (cut === "skin") return r;
   if (cut === "sleeve" && t < 0.145) {
     const cap = 1 - t / 0.145;
-    return 0.089 * Math.sqrt(1 - cap * cap);
+    return 0.092 * Math.sqrt(1 - cap * cap);
   }
   const compression = Math.exp(-(((t - 0.51) / 0.119) ** 2));
-  const crease = 0.005 * Math.sin(t * 71 + 2.2 * Math.cos(angle)) * compression;
+  const crease =
+    0.0035 * Math.sin(t * 71 + 2.2 * Math.cos(angle)) * compression;
   const hem =
     cut === "trouser"
       ? 0.006 *
@@ -95,40 +97,41 @@ function radius(cut: Cut, t: number, angle: number, bend: number) {
 // Use a short bend at the joint so the sections follow the bones on both sides.
 function seam(a: T.Vector3, b: T.Vector3, c: T.Vector3) {
   const curve = new T.QuadraticBezierCurve3(
-    a.clone().lerp(b, 0.64),
+    a.clone().lerp(b, 0.49),
     b,
-    b.clone().lerp(c, 0.36),
+    b.clone().lerp(c, 0.51),
   );
   return new T.CatmullRomCurve3([
     a,
-    a.clone().lerp(b, 0.54),
-    ...curve.getPoints(8),
-    b.clone().lerp(c, 0.54),
+    a.clone().lerp(b, 0.27),
+    ...curve.getPoints(14),
+    b.clone().lerp(c, 0.73),
     c,
   ]);
 }
 
 function tailor(a: T.Vector3, b: T.Vector3, c: T.Vector3, cut: Cut) {
   const path = seam(a, b, c);
-  const segments = 42;
+  const segments = 52;
+  const sides = 32;
   const frame = path.computeFrenetFrames(segments, false);
   const bend = 1 - frame.tangents[0].dot(frame.tangents[segments]);
-  const geo = new T.PlaneGeometry(1, 1, 20, segments);
+  const geo = new T.PlaneGeometry(1, 1, sides, segments);
   const { position } = geo.attributes;
   for (let i = 0; i <= segments; i++) {
     const t = i / segments;
     const center = path.getPointAt(t);
-    for (let j = 0; j <= 20; j++) {
-      const angle = (j * Math.PI) / 10;
+    for (let j = 0; j <= sides; j++) {
+      const angle = (j * Math.PI * 2) / sides;
       const r = radius(cut, t, angle, bend);
       const p = center
         .clone()
         .addScaledVector(frame.normals[i], Math.cos(angle) * r)
         .addScaledVector(frame.binormals[i], -Math.sin(angle) * r);
-      position.setXYZ(i * 21 + j, ...p.toArray());
+      position.setXYZ(i * (sides + 1) + j, ...p.toArray());
     }
   }
-  geo.computeVertexNormals();
+  smoothSeam(geo);
   return geo;
 }
 

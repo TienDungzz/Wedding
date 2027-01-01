@@ -14,6 +14,7 @@ import { shoes } from "./details";
 import { contact } from "./light";
 import { crossing, footfall } from "./gait";
 import { turn } from "./pose";
+import { smoothSeam } from "./fabric";
 import { skin } from "./portrait";
 
 export const spacing = 0.329;
@@ -127,7 +128,7 @@ function stride(person: T.Group, bride: boolean, side: number) {
       );
     }
     pos.needsUpdate = true;
-    mesh.geometry.computeVertexNormals();
+    smoothSeam(mesh.geometry);
     foot.position.set(lateral, rise, z);
     shade.position.set(lateral, floor, z + 0.076);
     foot.rotation.set(pitch, x * 0.54, 0);

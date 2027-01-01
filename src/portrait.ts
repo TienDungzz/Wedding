@@ -37,78 +37,75 @@ function tint(
   ctx.restore();
 }
 
-function iris(c: Brush, side: number, bride: boolean) {
+// The eyelid clips a stationary iris. Both arcs converge on the same
+// curve at full closure, including the outer corner of the eye.
+function lashes(c: Brush, bride: boolean, side: number, blink: number) {
+  const upper = -58 + 88 * blink;
+  const lower = 56 - 26 * blink;
+  const span = 40 - 19 * blink;
   c.save();
-  oval(c, 0, 3, 44, 49, "#ffedcf");
+  c.beginPath();
+  c.moveTo(-44, 4);
+  c.bezierCurveTo(-span, upper, span - 4, upper, 44, -4);
+  c.bezierCurveTo(span - 4, lower, -span, lower, -44, 4);
+  c.closePath();
   c.clip();
-  const dx = (bride ? -1 : 1) * side * 10;
-  const dy = bride ? -5 : 6;
-  c.translate(dx, dy);
-  const amber = c.createLinearGradient(0, -46, 0, 51);
-  amber.addColorStop(0, "#100a13");
-  amber.addColorStop(0.55, "#43201b");
-  amber.addColorStop(0.91, bride ? "#d07d36" : "#b76522");
+  c.fillStyle = "#fff0d7";
+  c.fillRect(-52, -55, 104, 110);
+  c.translate((bride ? -1 : 1) * side * 5, bride ? -3 : 4);
+  const amber = c.createLinearGradient(0, -42, 0, 48);
+  amber.addColorStop(0, "#130d17");
+  amber.addColorStop(0.55, "#41211c");
+  amber.addColorStop(0.91, bride ? "#c6793a" : "#aa5f27");
   amber.addColorStop(1, "#49221c");
-  oval(c, 0, 0, 40, 52, "#2d1416");
-  oval(c, 0, 0, 37, 48, amber);
-  oval(c, 0, -5, 27, 36, "#140d12");
-  tint(c, -12 * side, -17, 23, 25, "#fff8ea70");
-  oval(c, -12 * side, -17, 10, 12, "#fffdfa");
-  oval(c, 17 * side, 16, 5, 6, "#ffefbb");
+  oval(c, 0, 0, 37, 47, "#301815");
+  oval(c, 0, 0, 34, 44, amber);
+  oval(c, 0, -4, 25, 34, "#170e12");
+  tint(c, -12 * side, -16, 21, 24, "#fff8ea70");
+  oval(c, -11 * side, -16, 9, 11, "#fffdfa");
+  oval(c, 15 * side, 14, 4, 5, "#ffefbb");
   c.restore();
+  c.beginPath();
+  c.moveTo(-45, 5);
+  c.bezierCurveTo(-span, upper - 7, span - 3, upper - 7, 46, -6);
+  if (bride) {
+    c.quadraticCurveTo(55, -3, 63, -17);
+    c.quadraticCurveTo(59, 1, 44, 0);
+  }
+  c.bezierCurveTo(span - 5, upper + 5, -span, upper + 5, -45, 5);
+  c.fillStyle = "#27151a";
+  c.fill();
 }
 
-function eyes(c: Brush, bride: boolean, closed: boolean, side: number) {
+function eyes(c: Brush, bride: boolean, blink: number, side: number) {
   c.save();
   c.scale(side, 1);
-  c.translate(104, 12);
-  c.scale(bride ? 1.035 : 0.94, bride ? 1.02 : 0.94);
-  tint(c, 0, -19, 88, 75, "#903d2870");
-  c.fillStyle = bride ? "#5a291d" : "#361815";
+  c.translate(103, 13);
+  c.scale(bride ? 1 : 0.93, bride ? 1 : 0.94);
+  tint(c, 0, -19, 88, 75, "#903d2838");
+  c.fillStyle = bride ? "#5a291d" : "#41231c";
   c.fill(
     new Path2D(
       bride
-        ? "M-42 -66 C-36 -86 4 -106 53 -69 C9 -87 -7 -87 -33 -64 Q-40 -60 -42 -66"
-        : "M-45 -72 Q-6 -105 55 -71 Q21 -78 -32 -58 Q-48 -55 -45 -72",
+        ? "M-42 -64 Q-18 -101 49 -65 Q-4 -85 -35 -61 Q-43 -57 -42 -64"
+        : "M-46 -66 Q-24 -102 51 -67 Q-3 -82 -35 -58 Q-46 -54 -46 -66",
     ),
   );
-  if (!closed) iris(c, side, bride);
-  c.fillStyle = "#231118";
-  c.fill(
-    new Path2D(
-      closed
-        ? "M-47 3 Q-4 45 57 -5 Q6 78 -47 3"
-        : "M-44 8 C-43 -60 20 -70 55 -14 L43 -18 C8 -55 -29 -40 -44 8",
-    ),
-  );
-  if (bride) {
-    c.translate(0, closed ? 30 : 0);
-    c.fill(
-      new Path2D(
-        "M19 -34 Q48 -17 65 -46 Q57 -16 35 -18 M32 -24 Q48 -8 72 -25 Q56 2 38 -10",
-      ),
-    );
-  }
+  lashes(c, bride, side, blink);
   c.restore();
 }
 
-function smile(c: Brush, bride: boolean, closed: boolean) {
+function smile(c: Brush, bride: boolean) {
   c.save();
-  c.translate(0, 104);
-  c.scale(closed ? 0.97 : 0.88, closed ? 0.78 : 0.96);
-  tint(c, 0, 30, 61, 26, bride ? "#e646469a" : "#c4483d69");
-  tint(c, 0, 49, 37, 14, "#99432261");
-  for (const side of [-1, 1]) tint(c, side * 56, 0, 17, 19, "#b2302d8b");
-  c.fillStyle = bride ? "#94202a" : "#702021";
-  c.fill(new Path2D("M-59 -3 C-27 21 21 25 59 -4 C33 40 -21 49 -59 -3"));
-  if (!closed) {
-    c.fillStyle = "#f89074";
-    c.fill(new Path2D("M-20 26 Q2 17 23 23 Q6 34 -20 26"));
-  }
+  c.translate(0, 105);
+  tint(c, 0, 21, 59, 22, bride ? "#e646466f" : "#c4483d44");
+  for (const side of [-1, 1]) tint(c, side * 51, 0, 15, 15, "#b2302d62");
+  c.fillStyle = bride ? "#aa3640" : "#79272a";
+  c.fill(new Path2D("M-55 -4 Q0 31 55 -4 C33 27 -31 30 -55 -4"));
   c.restore();
 }
 
-function paintFace(c: Brush, bride: boolean, closed: boolean) {
+function paintFace(c: Brush, bride: boolean, blink: number) {
   c.fillStyle = bride ? "#ffb286" : "#f9a576";
   c.fillRect(0, 0, 1536, 576);
   c.translate(768, 288);
@@ -118,21 +115,17 @@ function paintFace(c: Brush, bride: boolean, closed: boolean) {
   for (const s of [-1, 1]) {
     tint(c, s * 215, -79, 102, 134, "#7721179a");
     tint(c, s * 208, 146, 101, 129, "#b74c285c");
-    tint(c, s * 152, 88, 108, 61, "#ef5946a8");
-    tint(c, s * 169, 82, 64, 44, "#ff776d9c");
+    tint(c, s * 152, 88, 108, 61, "#f669578c");
+    tint(c, s * 169, 82, 64, 44, "#ff776d80");
     tint(c, s * 158, 68, 47, 15, "#ffd7b76c");
-    tint(c, s * 19, 70, 12, 8, "#94301eb5");
-    eyes(c, bride, closed, s);
+    tint(c, s * 19, 70, 12, 8, "#ad45255f");
+    eyes(c, bride, blink, s);
   }
   tint(c, 0, 65, 35, 22, "#db523883");
-  tint(c, 0, 47, 20, 16, "#fff6cd99");
-  smile(c, bride, closed);
+  tint(c, 0, 47, 20, 16, "#fff6cd78");
+  smile(c, bride);
 }
 
-const complexions = new Map<
-  string,
-  { material: T.MeshStandardMaterial; shape: T.BufferGeometry }
->();
 const pearl = new T.LatheGeometry(
   [
     [0, -0.031],
@@ -144,50 +137,62 @@ const pearl = new T.LatheGeometry(
   ].map(([r, h]) => new T.Vector2(r, h)),
   16,
 );
-function complexion(bride: boolean, closed: boolean) {
-  const key = String(bride) + closed;
-  if (!complexions.has(key)) {
-    const map = painted(1536, 576, (c) => paintFace(c, bride, closed));
-    complexions.set(key, {
-      material: new T.MeshStandardMaterial({ map, roughness: 0.88 }),
-      shape: sculpt(bride, closed),
-    });
-  }
-  return complexions.get(key)!;
+// Only the 384 x 144 band around the eyes changes. Share one texture
+// per character across all scenes, including intermediate blink poses.
+function blinkStrip(bride: boolean) {
+  return painted(4 * 384, 3 * 144, (c) => {
+    for (let i = 0; i < 12; i++) {
+      c.save();
+      c.translate((i % 4) * 384, Math.floor(i / 4) * 144);
+      c.beginPath();
+      c.rect(0, 0, 384, 144);
+      c.clip();
+      c.translate(192 - 768, 65 - 288);
+      paintFace(c, bride, i / 11);
+      c.restore();
+    }
+  });
 }
 
-// Compress the aperture of the painted iris as the eyelid mesh closes.
-// Keep brows and smile still during a blink.
+function complexion(bride: boolean) {
+  const map = painted(1536, 576, (c) => paintFace(c, bride, 0));
+  const shape = sculpt(bride, false);
+  const shut = sculpt(bride, true);
+  shape.morphAttributes.position = [shut.attributes.position];
+  shape.morphAttributes.normal = [shut.attributes.normal];
+  return { shape, map, strip: blinkStrip(bride) };
+}
+
+const complexions = new Map<boolean, ReturnType<typeof complexion>>();
 function eyelids(head: T.Group, bride: boolean) {
-  const open = complexion(bride, false);
-  const shut = complexion(bride, true);
-  const shape = open.shape;
-  if (!shape.morphAttributes.position) {
-    shape.morphAttributes.position = [shut.shape.attributes.position];
-    shape.morphAttributes.normal = [shut.shape.attributes.normal];
-  }
-  const material = open.material.clone();
+  if (!complexions.has(bride)) complexions.set(bride, complexion(bride));
+  const { shape, map, strip } = complexions.get(bride)!;
+  const material = new T.MeshStandardMaterial({ map, roughness: 0.91 });
   const face = new T.Mesh(shape, material);
-  const lids = { value: 0 };
   head.add(face);
+  const lids = { value: 0 };
   material.onBeforeCompile = (shader) => {
     shader.uniforms.lids = lids;
-    shader.uniforms.restingFace = { value: shut.material.map };
+    shader.uniforms.strip = { value: strip };
     shader.fragmentShader =
-      "uniform float lids;\nuniform sampler2D restingFace;\n" +
+      `
+      uniform float lids;
+      uniform sampler2D strip;
+      vec4 blinkFrame(float frame,vec2 uv){
+        vec2 tile=vec2(mod(frame,4.),2.-floor(frame/4.));
+        return texture2D(strip,(tile+uv)/vec2(4.,3.));
+      }
+    ` +
       shader.fragmentShader.replace(
         "#include <map_fragment>",
         `
-      vec2 p=(vMapUv-0.5)*vec2(1536.,-576.);
-      float d=abs(abs(p.x)-104.);
-      float area=1.-smoothstep(.83,1.,max(d/79.,abs(p.y-12.)/66.));
-      vec2 uv=vMapUv;
-      float squeeze=min(.83,lids)*area;
-      float y=(p.y-12.-19.*squeeze)/(1.-squeeze);
-      uv.y=mix(uv.y,0.5-(12.+clamp(y,-53.,52.))/576.,area);
-      vec4 pigment=texture2D(map,uv);
-      vec4 closed=texture2D(restingFace,vMapUv);
-      diffuseColor*=mix(pigment,closed,area*smoothstep(.62,.93,lids));
+      #include <map_fragment>
+      vec2 p=(vMapUv-.5)*vec2(1536.,-576.);
+      vec2 uv=vec2(.5+p.x/384.,(79.-p.y)/144.);
+      float border=max(abs(p.x)/192.,abs(p.y-7.)/72.);
+      float index=11.*lids;
+      vec4 eye=mix(blinkFrame(floor(index),uv),blinkFrame(ceil(index),uv),fract(index));
+      diffuseColor=mix(diffuseColor,eye,1.-smoothstep(.83,.99,border));
     `,
       );
   };
@@ -196,6 +201,7 @@ function eyelids(head: T.Group, bride: boolean) {
     face.morphTargetInfluences![0] = amount;
   };
 }
+
 export function portrait(head: T.Group, bride: boolean) {
   for (const s of [-1, 1]) {
     part(head, skin, s * 0.312, -0.044, 0.008, 0.112, 0.156, 0.115, ball);

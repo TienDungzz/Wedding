@@ -7,7 +7,7 @@ import { part, ball, ivory, flower, type Point } from "./model";
 // Give each sweep a tapered section, with fine strand ridges running root to tip.
 function lock(points: Point[], radius: number, tone: number) {
   const path = new T.CatmullRomCurve3(points.map((v) => new T.Vector3(...v)));
-  const steps = points.length * 4;
+  const steps = points.length * (radius > 0.07 ? 7 : 4);
   const frame = path.computeFrenetFrames(steps, false);
   const geo = new T.PlaneGeometry(1, 1, 24, steps);
   const coords = geo.attributes.position;
@@ -131,9 +131,9 @@ function waves() {
         [x * 0.54, 0.26, -0.148],
         [x, 0.04, z],
         [x * 0.97, -0.17, z - 0.025],
-        [x * 1.1, -0.34 + curl, z - 0.127],
-        [x * 0.88, -0.52 + curl, z - 0.023],
-        [x * 1.02, -0.676 + curl, z - 0.143],
+        [x * 1.08, -0.34 + curl, z - 0.108],
+        [x * 0.94, -0.52 + curl, z - 0.057],
+        [x * 1.02, -0.676 + curl, z - 0.139],
         [x * 0.81, -0.884 + 0.047 * Math.sin(i), z - 0.026],
       ],
       0.094 + 0.015 * Math.sin(i),

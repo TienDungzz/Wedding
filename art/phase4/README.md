@@ -1,5 +1,35 @@
 # Đối chiếu Phase 4 · 2027-01-01
 
+## 4.11 · Khuôn mặt và trang phục V06
+
+[Mockup V04](../references/story-v04/review.pdf) đã duyệt. Hai nhân vật V06 dựng trực tiếp trong Three.js, đang chờ duyệt mỹ thuật. Mở `/?scene=rain` để kiểm tra cảnh 05 ở mốc 64%.
+
+| Cận cảnh 900 × 700 | V05 | V06 | Điểm đối chiếu |
+| --- | --- | --- | --- |
+| Chung ô | [Trước](couple-v06/rain-v05.jpg) | [Sau](couple-v06/rain-v06.jpg) | Cán ô cách mặt chú rể, tóc cô dâu nằm sau tay áo. |
+| Chớp mắt | [Trước](couple-v06/blink-v05.jpg) | [Sau](couple-v06/blink-v06.jpg) | Mí trên che tròng mắt, không để vệt sáng trên má. |
+| Đầu cảnh mưa | [Trước](couple-v06/front-v05.jpg) | [Sau](couple-v06/front-v06.jpg) | Má và cằm tròn liền khi hai người nhìn về trước. |
+| Cầu hôn | [Trước](couple-v06/proposal-v05.jpg) | [Sau](couple-v06/proposal-v06.jpg) | Ánh sáng liên tục quanh khuỷu tay áo, viền tay áo váy và đầu gối. |
+| Tựa trán | [Trước](couple-v06/ending-v05.jpg) | [Sau](couple-v06/ending-v06.jpg) | Mí mắt khép, nét môi và đường viền cằm khi nghiêng đầu. |
+
+![Hai nhân vật dưới ô ở bản V06](couple-v06/rain-v06.jpg)
+
+- **Góc nhìn và kích thước** — Hai phiên bản dùng cùng khung máy và mốc cuộn. Ảnh chớp mắt ở giây 1,169 của đồng hồ chuyển động, tại mốc 64%. Góc nhìn dọc trên cầu là 23°, các cảnh còn lại là 38°. Trước khi áp dụng tỷ lệ đầu, chiều cao lưới mặt chú rể là 0,633 đơn vị và cô dâu là 0,623 đơn vị.
+- **Khuôn mặt** — [Lưới mặt](../../src/faceShape.ts) chia đều theo góc dọc từ trán đến cằm. [Mi mắt](../../src/portrait.ts) có 12 mức khép và nội suy giữa hai mức liền kề. Vị trí và kích thước tròng mắt giữ nguyên trong mỗi lần chớp. Nhịp thở, bước đi và phản ứng theo chiều cuộn giữ như bản V05.
+- **Trang phục** — [Áo vest](../../src/jacket.ts), ve, túi và cổ áo có cùng đường cong thân. [Ống tay và ống quần](../../src/tailoring.ts) có 32 đoạn quanh mỗi vòng, 52 đoạn dọc và ánh sáng liền mạch qua đường nối. Giữ chất liệu len, lụa thêu và voan. [Tay áo váy](../../src/embroidery.ts) có nếp nhún và viền cong. Lọn tóc dài lùi khỏi vai khi cô dâu ngước lên trên cầu.
+- **Chi phí dựng hình** — Tại 390 × 844 trên Chromium với SwiftShader, cảnh 05 tăng từ 92 lên 94 lệnh vẽ, từ 316.663 lên 383.378 tam giác. Cảnh 08 tăng từ 88 lên 90 lệnh vẽ, từ 331.368 lên 395.502 tam giác. Chưa đo tốc độ trên điện thoại thật.
+
+Ảnh toàn cảnh dùng dữ liệu mẫu và chế độ giảm chuyển động.
+
+| Cảnh | 390 × 844 | 1280 × 720 |
+| --- | --- | --- |
+| [03 · Gặp gỡ](../references/story-v04/03.png) | [Dọc](couple-v06/390-3.jpg) | [Ngang](couple-v06/1280-3.jpg) |
+| [04 · Dã ngoại](../references/story-v04/04.png) | [Dọc](couple-v06/390-4.jpg) | [Ngang](couple-v06/1280-4.jpg) |
+| [05 · Chung ô](../references/story-v04/05.png) | [Dọc](couple-v06/390-5.jpg) | [Ngang](couple-v06/1280-5.jpg) |
+| [06 · Cầu hôn](../references/story-v04/06.png) | [Dọc](couple-v06/390-6.jpg) | [Ngang](couple-v06/1280-6.jpg) |
+| [07 · Lễ cưới](../references/story-v04/07.png) | [Dọc](couple-v06/390-7.jpg) | [Ngang](couple-v06/1280-7.jpg) |
+| [08 · Bên nhau](../references/story-v04/08.png) | [Dọc](couple-v06/390-8.jpg) | [Ngang](couple-v06/1280-8.jpg) |
+
 ## 4.10 · Chuyển động nhân vật V05
 
 [Xem chuyển động ở cảnh 05, 06 và 08](couple-v05/motion.mp4) · 6,2 giây · 420 × 560. Video ghép từ 93 khung hình Three.js theo các mốc cuộn đặt trước. Tốc độ phát 15 khung hình/giây chỉ áp dụng cho video.

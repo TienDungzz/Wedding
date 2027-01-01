@@ -2,6 +2,10 @@
 
 ## 2027-01-01
 
+- Phase 4.11 — Chỉnh hình má, mũi và cằm của [hai nhân vật V06](art/phase4/README.md). Dùng mi mắt che dần tròng mắt khi chớp. Đổi góc nhìn của chú rể trên cầu và chỉnh tóc cô dâu để tránh xuyên qua tay áo.
+- Dựng lại ve, cổ và túi áo theo thân áo vest. Làm mềm đường gập ở khuỷu tay và đầu gối. Thêm nếp nhún ở tay áo váy, bo viền tay và đai eo. Bổ sung bốn kiểm thử về lưới mặt và bề mặt vải.
+- Tài liệu — Thêm năm cặp ảnh V05 và V06 cùng góc máy và 12 ảnh toàn cảnh ở hai kích thước màn hình.
+
 - Phase 4.10 — Tách chuyển động đầu, vai, tay và váy của [hai nhân vật V05](art/phase4/README.md) ở cảnh 03–08. Thêm nhịp thở và chớp mắt riêng, giữ chân tại chỗ ở sân ga, nâng máy ảnh và hộp nhẫn theo chiều cuộn. Hai người nắm tay khi bước trên cầu và khép mắt khi tựa trán ở cảnh kết.
 - Thêm bảy kiểm thử về thời điểm phản ứng, tư thế khi cuộn ngược, chế độ giảm chuyển động và vị trí tay áo, váy. Giới hạn vẽ lúc đứng yên trên thiết bị chậm.
 - Tài liệu — Cập nhật cách xem chuyển động trong README và bổ sung 12 ảnh đối chiếu V05 ở hai kích thước màn hình cùng video chuyển động của cảnh 05, 06 và 08.

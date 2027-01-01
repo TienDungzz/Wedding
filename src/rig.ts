@@ -1,5 +1,6 @@
 import * as T from "three";
 import type { starts } from "./journey";
+import { smoothSeam } from "./fabric";
 import { acting } from "./acting";
 import { closingAngle } from "./pose";
 
@@ -21,7 +22,7 @@ export function sleeve(shape: T.BufferGeometry) {
       position.setXYZ(i, point.x, point.y, point.z);
     }
     position.needsUpdate = true;
-    shape.computeVertexNormals();
+    smoothSeam(shape);
   };
 }
 
@@ -77,7 +78,7 @@ function headPose(head: T.Group, bride: boolean, chapter: Chapter) {
   };
 }
 
-function hairMotion(head: T.Group, bride: boolean) {
+function hairMotion(head: T.Group, bride: boolean, chapter: Chapter) {
   const sway = { value: 0 };
   if (bride)
     head.traverse((mesh) => {
@@ -91,15 +92,20 @@ function hairMotion(head: T.Group, bride: boolean) {
         ) => {
           light.call(mesh.material, shader, renderer);
           shader.uniforms.swing = sway;
+          // Tilting the head up on the bridge brings the curls towards the
+          // puff sleeves. Guide the lower locks back over the shoulder.
+          shader.uniforms.clearance = {
+            value: chapter === "rain" ? 0.196 : 0.04,
+          };
           shader.vertexShader =
-            "uniform float swing;\n" +
+            "uniform float swing, clearance;\n" +
             shader.vertexShader.replace(
               "#include <begin_vertex>",
               `
           #include <begin_vertex>
           float tip = smoothstep(.15,.91,-position.y);
           transformed.x += swing*tip;
-          transformed.z -= .042*tip+abs(swing)*tip;
+          transformed.z -= clearance*smoothstep(.16,.59,-position.y)+abs(swing)*tip;
         `,
             );
         };
@@ -133,7 +139,7 @@ export function articulate(
   const nod = headPose(head, bride, chapter);
   const move = shapes.map(sleeve);
   const relative = new T.Matrix4();
-  const sway = hairMotion(head, bride);
+  const sway = hairMotion(head, bride, chapter);
   return (local: number, time: number) => {
     const pose = acting(chapter, bride, local, time);
     chest.rotation.set(pose.lean + 0.009 * pose.breath, 0, pose.roll, "ZXY");

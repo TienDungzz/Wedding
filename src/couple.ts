@@ -160,9 +160,9 @@ function styleHead(
   if (chapter === "ceremony") head.rotation.y = bride ? -0.5 : 0.5;
   const addFace = portrait(head, bride);
   if (chapter === "ending") {
-    head.position.set(bride ? -0.035 : 0.035, bride ? 0.866 : 0.96, 0.048);
+    head.position.set(bride ? -0.035 : 0.035, bride ? 0.857 : 0.927, 0.048);
     head.rotation.set(
-      bride ? -0.053 : 0.445,
+      bride ? -0.09 : 0.314,
       bride ? -0.172 : 0.246,
       bride ? 0.096 : -0.06,
       "YXZ",
@@ -173,15 +173,16 @@ function styleHead(
     head.rotation.y += bride ? 0.012 : -0.012;
   }
   if (chapter === "rain") {
-    head.position.y += bride ? -0.014 : 0.002;
+    head.position.y += bride ? -0.018 : -0.024;
+    if (!bride) head.position.x -= 0.044;
     head.rotation.order = "YXZ";
-    head.rotation.y = bride ? -0.423 : 0.552;
-    head.rotation.x = bride ? -0.203 : 0.191;
+    head.rotation.y = bride ? -0.405 : 0.928;
+    head.rotation.x = bride ? -0.151 : 0.181;
   }
   hairstyle(head, bride, wedding);
   if (bride && !wedding) ribbon(head);
   head.scale.setScalar(
-    (bride ? 0.817 : 0.79) * (chapter === "rain" ? 0.938 : 1),
+    (bride ? 0.817 : 0.79) * (chapter === "rain" ? (bride ? 0.925 : 0.891) : 1),
   );
   batch(head);
   return { head, expression: addFace() };

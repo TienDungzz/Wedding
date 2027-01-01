@@ -1,5 +1,6 @@
 import * as T from "three";
 import { painted, type Brush } from "./hallMaterials";
+import { turned } from "./fabric";
 import { skin } from "./portrait";
 import { part, flower, ivory } from "./model";
 
@@ -93,7 +94,33 @@ function brocade(veil: boolean, repeat: number) {
 export const silk = brocade(false, 6);
 const net = brocade(true, 1);
 const embroidered = brocade(false, 2);
-const puff = new T.SphereGeometry(0.5, 32, 24);
+const puff = turned(
+  [
+    [0.24, -0.48],
+    [0.36, -0.46],
+    [0.32, -0.39],
+    [0.37, -0.334],
+    [0.45, -0.231],
+    [0.474, -0.07],
+    [0.461, 0.12],
+    [0.415, 0.272],
+    [0.302, 0.4],
+    [0.163, 0.47],
+    [0.001, 0.482],
+  ],
+  0.076,
+);
+const piping = turned(
+  [
+    [0.33, -0.472],
+    [0.359, -0.462],
+    [0.365, -0.433],
+    [0.355, -0.404],
+    [0.315, -0.397],
+  ],
+  0.035,
+);
+
 const bodice = new T.SphereGeometry(0.5, 40, 32);
 
 function shoulders() {
@@ -138,15 +165,19 @@ export function blouse(torso: T.Group, wedding: boolean) {
       torso,
       ivory,
       s * 0.213,
-      wedding ? 0.435 : 0.466,
+      wedding ? 0.435 : 0.463,
       0.006,
-      0.224,
-      wedding ? 0.129 : 0.249,
+      0.233,
+      wedding ? 0.134 : 0.223,
       0.226,
       puff,
     );
-    sleeve.rotation.z = s * 0.23;
+    sleeve.rotation.set(wedding ? -0.34 : -0.215, 0, s * 0.23);
     sleeve.material = embroidered;
+    const band = part(torso, 0xf2d9aa, 0, 0, 0, 1, 1, 1, piping);
+    band.scale.copy(sleeve.scale);
+    band.position.copy(sleeve.position);
+    band.rotation.copy(sleeve.rotation);
     if (wedding)
       for (let j = 0; j < 6; j++) {
         const a = j * 0.53;

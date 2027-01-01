@@ -55,6 +55,6 @@ Chạy `npm run dev` và mở trang chính để thử tám chương. Mở `/?po
 
 Các mốc tạm trong [src/journey.ts](src/journey.ts) tính theo tỷ lệ cuộn. Tàu chạy từ 8%, vào cua ở 14%, ra khỏi cua ở 24%, dừng ở 32% và rời khung hình ở 36%. Nút đến lễ đường chuyển đến 80%. Xem lại đưa khách về đầu vé.
 
-Từ cảnh gặp gỡ, [hai nhân vật V05](art/phase4/README.md) chuyển động theo vị trí cuộn. Mở `/?scene=rain` để bắt đầu trên cầu ở mốc 64%. Cuộn chậm đến cảnh cầu hôn để xem chú rể nâng hộp nhẫn và cô dâu đáp lại. Khi bật chế độ giảm chuyển động của thiết bị, mỗi cảnh giữ một tư thế cố định.
+Từ cảnh gặp gỡ, [hai nhân vật V06](art/phase4/README.md) chuyển động theo vị trí cuộn. Mở `/?scene=rain` để bắt đầu trên cầu ở mốc 64%. Cuộn chậm đến cảnh cầu hôn để xem chú rể nâng hộp nhẫn và cô dâu đáp lại. Khi bật chế độ giảm chuyển động của thiết bị, mỗi cảnh giữ một tư thế cố định.
 
 Cuộn, vuốt dọc hoặc dùng phím mũi tên và Page Up / Page Down để chuyển chương. Home về đầu, End đến đoạn kết. “Xem ảnh” và “Đọc thiệp” mở hộp thoại, dừng chạy tự động và khóa cuộn hành trình. Đóng bằng nút Đóng hoặc Escape rồi cuộn tiếp. Khi đến lịch cưới, chế độ chạy tự động dừng để khách đọc.

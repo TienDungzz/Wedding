@@ -9,10 +9,10 @@ import {
   ivory,
   bud,
   ring,
-  cylinder,
   wine,
   type Point,
 } from "./model";
+import { turned } from "./fabric";
 import { poseHand } from "./hands";
 import type { starts } from "./journey";
 
@@ -76,6 +76,15 @@ export function ringBox(torso: T.Group) {
   part(box, ivory, 0, 0.179, 0.021, 0.045, 0.052, 0.047, bud);
 }
 
+const shirtCuff = turned([
+  [0.056, -0.088],
+  [0.063, -0.078],
+  [0.062, -0.054],
+  [0.06, -0.043],
+  [0.054, -0.04],
+  [0.046, -0.047],
+]);
+
 export function wrist(
   parent: T.Group,
   elbow: Point,
@@ -90,7 +99,7 @@ export function wrist(
   const w = bride ? 0.86 : 1;
   base.scale.setScalar(w);
   if (!bride) {
-    part(base, ivory, 0, -0.064, 0, 0.123, 0.053, 0.123, cylinder);
+    part(base, ivory, 0, 0, 0, 1, 1, 1, shirtCuff);
     part(base, gold, s * 0.061, -0.048, 0, 0.022, 0.022, 0.022, bud);
   } else
     part(base, gold, 0, -0.064, 0, 0.066, 0.066, 0.074, ring).rotation.x =
