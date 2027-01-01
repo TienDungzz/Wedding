@@ -121,3 +121,78 @@ export function umbrella(scene: T.Scene) {
   top.add(canopy());
   return top;
 }
+
+// Once a drop leaves the moving umbrella its landing point belongs to the bridge.
+function release(tip: T.Vector3, index: number) {
+  const origin = new T.Vector3();
+  const period = 1.41 + 0.047 * index;
+  let lastCycle = -1;
+  return (time: number, center: T.Vector3) => {
+    const clock = time + index * 0.713;
+    const cycle = Math.floor(clock / period);
+    const t = clock % period;
+    if (time === 0 || t < 0.45 || cycle !== lastCycle)
+      origin.copy(center).add(tip);
+    lastCycle = cycle;
+    const fall = Math.max(0, t - 0.45);
+    const age = fall - Math.sqrt((2 * origin.y) / 9.81);
+    return {
+      origin,
+      fall,
+      age,
+      size: age <= 0 ? 0.014 * Math.min(1, t / 0.45) : 0,
+    };
+  };
+}
+
+// Beads grow along the outer ribs, then accelerate down to the paving.
+export function runoff(scene: T.Scene, top: T.Group) {
+  const tips = Array.from({ length: ribs }, (_, i) => {
+    const tip = new T.Vector3(...point(start + step * i, 1)).applyQuaternion(
+      top.quaternion,
+    );
+    tip.y -= 0.042;
+    return tip;
+  }).filter((tip) => Math.abs(tip.x) > 0.6);
+  const sources = tips.map(release);
+  const wet = new T.MeshBasicMaterial({
+    color: 0xffefbd,
+    transparent: true,
+    opacity: 0.76,
+    depthWrite: false,
+    toneMapped: false,
+    side: T.DoubleSide,
+  });
+  const drops = new T.InstancedMesh(bead, wet, tips.length);
+  const mist = wet.clone();
+  mist.blending = T.AdditiveBlending;
+  const ripples = new T.InstancedMesh(
+    new T.RingGeometry(0.91, 1, 36),
+    mist,
+    tips.length,
+  );
+  const fade = new T.Color();
+  drops.frustumCulled = ripples.frustumCulled = false;
+  const beadPose = new T.Object3D();
+  const ringPose = new T.Object3D();
+  ringPose.rotation.x = -Math.PI / 2;
+  scene.add(drops, ripples);
+  return (time: number) => {
+    sources.forEach((sample, i) => {
+      const { origin, fall, age, size } = sample(time, top.position);
+      beadPose.position.copy(origin);
+      beadPose.position.y -= 4.905 * fall * fall;
+      beadPose.scale.set(size, size * (1.5 + 4 * fall), size);
+      beadPose.updateMatrix();
+      drops.setMatrixAt(i, beadPose.matrix);
+      ringPose.position.set(origin.x, 0.004, origin.z);
+      ringPose.scale.setScalar(age <= 0 ? 0 : 0.02 + 0.29 * age);
+      ringPose.updateMatrix();
+      ripples.setMatrixAt(i, ringPose.matrix);
+      ripples.setColorAt(i, fade.setScalar(Math.max(0, 1 - age * 3)));
+    });
+    drops.instanceMatrix.needsUpdate =
+      ripples.instanceMatrix.needsUpdate = true;
+    ripples.instanceColor!.needsUpdate = true;
+  };
+}

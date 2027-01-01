@@ -1,6 +1,7 @@
 import * as T from "three";
 import source from "./bridge.webp";
-import { umbrella } from "./umbrella";
+import { crossing, stillPose } from "./gait";
+import { umbrella, runoff } from "./umbrella";
 import { walkingPair } from "./rainWalk";
 import { painted } from "./hallMaterials";
 
@@ -105,6 +106,8 @@ export function crossBridge(
 ) {
   scene.background = vista;
   const parasol = umbrella(scene);
+  const origin = parasol.position.clone();
+  const drip = runoff(scene, parasol);
   const walk = walkingPair(left, right);
   const drift = leaves(scene);
   const reflect = reflection(scene, pair);
@@ -114,13 +117,16 @@ export function crossBridge(
     const height = Math.min(1, 1672 / 941 / aspect);
     vista.repeat.set(width, height);
     vista.offset.set((1 - width) * 0.5, (1 - height) * 0.43);
-    const progress = time === 0 ? 0.545 : local;
+    const progress = time === 0 ? stillPose : local;
     drift(time);
-    if (progress === previous) return;
-    previous = progress;
-    walk(progress);
-    pair.position.z = (progress - 0.545) * 1.12;
-    parasol.position.z = 0.11 + pair.position.z;
-    reflect();
+    if (progress !== previous) {
+      previous = progress;
+      const motion = crossing(progress);
+      walk(motion);
+      pair.position.set(0, motion.bounce, motion.advance);
+      parasol.position.copy(origin).add(pair.position);
+      reflect();
+    }
+    drip(time);
   };
 }

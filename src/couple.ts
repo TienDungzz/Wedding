@@ -173,10 +173,10 @@ export function actor(parent: T.Group, bride: boolean, chapter: Chapter) {
     head.rotation.y += bride ? -0.07 : 0.07;
   }
   if (chapter === "rain") {
-    head.position.y -= 0.01;
+    head.position.y += bride ? -0.01 : 0.006;
     head.rotation.order = "YXZ";
-    head.rotation.y = bride ? -0.61 : 0.683;
-    head.rotation.x = bride ? -0.245 : 0.216;
+    head.rotation.y = bride ? -0.423 : 0.552;
+    head.rotation.x = bride ? -0.203 : 0.191;
   }
   hairstyle(head, bride, wedding);
   if (bride && chapter === "rain") ribbon(head);

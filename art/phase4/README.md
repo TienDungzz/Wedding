@@ -1,6 +1,6 @@
-# Đối chiếu Phase 4 · 2026-12-31
+# Đối chiếu Phase 4 · 2027-01-01
 
-## 4.7 · Cảnh 05 dưới mưa
+## 4.7–4.8 · Cảnh 05 dưới mưa
 
 [Mockup V04 đã duyệt](../references/story-v04/05.png) · [Bản trước](couple-v03/1280-5.jpg) · [Bản dựng đang chờ duyệt](rain/rain-1280-0.64.jpg)
 
@@ -17,9 +17,11 @@ Thêm `?scene=rain` vào địa chỉ thiệp để mở ở mốc 64%. Địa c
 - **Bố cục**. [Nền WebP](../../src/bridge.webp) được tạo bằng ImageGen từ tranh 05 sau khi bỏ hai nhân vật, ô và bóng của họ. Cầu, nắng và thung lũng là một lớp ảnh cố định. Khung dọc lấy phần giữa ảnh. Góc nhìn dọc 23° chỉ áp dụng cho cảnh này.
 - **Nhân vật**. [Tư thế đi trên cầu](../../src/rainWalk.ts) dùng hai nhân vật V03 với tâm cách nhau 0,658 đơn vị. Chú rể cầm ô và nắm tay cô dâu. Cô dâu cầm hoa ở tay còn lại. Kiểm tra đường cán ô qua khoảng trống giữa hai khuôn mặt, bàn tay nắm nhau và giày tiếp xúc với cầu.
 - **Ô và mưa**. [Mô hình ô Three.js](../../src/umbrella.ts) có bán kính 0,799 đơn vị, 10 nan, vải đỏ sẫm, cán gỗ, đầu bịt kim loại và hạt nước. [Cảnh cầu](../../src/rainBridge.ts) dùng hình học chân và giày để tạo phản chiếu. Khi cuộn, đôi chân bước theo tiến độ, hai người và ô cùng dịch chuyển. Mưa và lá phong chuyển động theo thời gian. Chế độ giảm chuyển động giữ nguyên một tư thế.
-- **Giới hạn**. Chuyển động thân trên và bàn tay vẫn cố định theo tư thế. Phản chiếu chỉ dựng phần chân và giày. Cảnh dùng 71 lệnh vẽ và 293.072 tam giác trên Chromium với SwiftShader ở mốc 64%. Chưa đo hiệu năng trên điện thoại thật.
+- **Tạo hình 4.8**. Xoay nhẹ hai khuôn mặt về phía máy quay để thấy ánh mắt. Áo sơ mi mở cổ, có nẹp, khuy và thắt lưng. Vân vải của thân áo khoác, tay áo và quần có tỷ lệ riêng khi nhìn gần.
+- **Chuyển động 4.8**. [Bốn bước trên cầu](../../src/gait.ts) dùng cùng nhịp cho cả hai nhân vật. Chân trụ đứng yên trên mặt đá trong 57% chu kỳ của từng chân. Vai, tay và ô nhún cùng nhau. Khi giọt nước rời nan ô, điểm rơi giữ nguyên dù người dùng thay đổi hướng cuộn. Gợn nước lan từ điểm chạm rồi mờ dần.
+- **Giới hạn**. Các ngón tay ở tư thế cố định. Phản chiếu chỉ dựng phần chân và giày. Cảnh dùng 76 lệnh vẽ và 294.567 tam giác trên Chromium với SwiftShader ở mốc 64%. Chưa đo hiệu năng trên điện thoại thật.
 
-Sau khi build, chạy `node tests/rain.mjs` để chụp lại. Bài kiểm tra mở thẳng cảnh mưa, kiểm tra hai người và không có tàu, đổi kích thước rồi so khớp từng byte của hai ảnh dọc trước và sau khi quay lại từ cảnh cầu hôn ở chế độ giảm chuyển động.
+Chạy `npm test` để [kiểm tra chân trụ](../../tests/gait.test.ts) ở 1.001 mốc cho từng nhân vật. Sau khi build, chạy `node tests/rain.mjs` để chụp lại. Bài kiểm tra mở thẳng cảnh mưa, kiểm tra hai người và không có tàu, đổi kích thước rồi so khớp từng byte của hai ảnh dọc trước và sau khi quay lại từ cảnh cầu hôn ở chế độ giảm chuyển động.
 
 ## 4.6 · Hai nhân vật V03
 

@@ -9,9 +9,10 @@ import {
   batch,
   type Point,
 } from "./model";
-import { fitted } from "./tailoring";
+import { bridgeSuit, fitted } from "./tailoring";
 import { shoes } from "./details";
 import { contact } from "./light";
+import { crossing, footfall } from "./gait";
 import { skin } from "./portrait";
 
 export const spacing = 0.329;
@@ -106,29 +107,30 @@ function stride(person: T.Group, bride: boolean, side: number) {
   batch(foot);
   const shade = group(leg);
   contact(shade, 0.53, 0.68, 0.003);
-  return (phase: number) => {
-    const step = side * (bride ? -1 : 1);
-    const z = step * Math.sin(phase) * (bride ? 0.138 : 0.178);
-    const lift = Math.max(0, step * Math.cos(phase)) ** 2;
-    const rise = lift * 0.081;
-    // The knee advances on the recovery stroke while the heel lifts.
-    const knee = z * 0.52 + lift * 0.106;
+  const lead = side === (bride ? -1 : 1);
+  return (motion: ReturnType<typeof crossing>) => {
+    const { z, rise, floor, knee, pitch } = footfall(
+      motion,
+      person.scale.y,
+      lead,
+    );
+    const lateral = side * 0.095;
     for (let i = 0; i < pos.count; i++) {
       const y = rest.getY(i);
       const t = T.MathUtils.clamp((0.801 - y) / 0.702, 0, 1);
       const offset = t * z + (knee - z * 0.5) * Math.sin(Math.PI * t);
       pos.setXYZ(
         i,
-        rest.getX(i) - x * t * 0.25,
+        rest.getX(i) + (lateral - x) * t,
         y + t * rise,
         rest.getZ(i) + offset,
       );
     }
     pos.needsUpdate = true;
     mesh.geometry.computeVertexNormals();
-    foot.position.set(x * 0.75, rise, z);
-    shade.position.set(x * 0.75, 0, z + 0.076);
-    foot.rotation.set(lift * 0.31, x * 0.74, 0);
+    foot.position.set(lateral, rise, z);
+    shade.position.set(lateral, floor, z + 0.076);
+    foot.rotation.set(pitch, x * 0.54, 0);
   };
 }
 
@@ -137,8 +139,8 @@ export function walkingPair(left: T.Group, right: T.Group) {
     stride(left, false, side),
     stride(right, true, side),
   ]);
-  return (local: number) => {
-    const phase = (local - 0.545) * Math.PI * 4 + Math.PI / 2;
-    for (const move of steps) move(phase);
+  bridgeSuit(left);
+  return (motion: ReturnType<typeof crossing>) => {
+    for (const move of steps) move(motion);
   };
 }

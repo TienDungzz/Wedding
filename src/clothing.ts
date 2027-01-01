@@ -146,9 +146,25 @@ function walkingJacket() {
   return geo;
 }
 const openCoat = walkingJacket();
+const openCollar = panel([
+  [0.006, 0.434, 0.153],
+  [0.089, 0.498, 0.194],
+  [0.113, 0.452, 0.197],
+  [0.092, 0.575, 0.142],
+  [0.064, 0.608, 0.073],
+  [0.05, 0.548, 0.139],
+]);
+const neckline = panel([
+  [-0.067, 0.594, 0.143],
+  [0, 0.422, 0.144],
+  [0.067, 0.594, 0.143],
+]);
+
 function waist(torso: T.Group) {
-  part(torso, 0xf4dab4, 0, 0.363, 0, 0.331, 0.439, 0.276, cylinder);
-  part(torso, 0x482311, 0, 0.074, 0, 0.379, 0.146, 0.194, cylinder);
+  fabric(torso, neckline, 0xd98760);
+  part(torso, 0xca955a, -0.009, 0.309, 0.139, 0.004, 0.251, 0.004);
+  part(torso, 0xeabe8c, 0, 0.346, 0, 0.331, 0.404, 0.276, cylinder);
+  part(torso, 0x482311, 0, 0.102, 0, 0.385, 0.174, 0.21, ball);
   part(torso, 0x33190e, 0, 0.147, 0, 0.442, 0.059, 0.317, cylinder);
   part(torso, gold, 0, 0.147, 0.167, 0.098, 0.067, 0.015);
   part(torso, 0x3a1b0f, 0, 0.147, 0.177, 0.075, 0.045, 0.009);
@@ -169,7 +185,7 @@ function waist(torso: T.Group) {
       torso,
       0x805934,
       0,
-      0.236 + i * 0.107,
+      0.212 + i * 0.091,
       0.145,
       0.011,
       0.011,
@@ -187,16 +203,18 @@ export function suit(
 ) {
   const trim = wedding ? 0x39323a : 0x627849;
   wool(part(torso, color, 0, 0, 0, 1, 1, 0.732, walking ? openCoat : coat));
-  part(torso, ivory, 0, 0.591, 0.018, 0.215, 0.092, 0.231, cylinder);
   if (walking) waist(torso);
-  else fabric(torso, front, ivory);
+  else {
+    part(torso, ivory, 0, 0.591, 0.018, 0.215, 0.092, 0.231, cylinder);
+    fabric(torso, front, ivory);
+  }
   for (const s of [-1, 1]) {
     const fold = fabric(torso, lapel, trim, s);
     if (walking) {
       fold.scale.x = 0.82;
       fold.position.x = s * 0.043;
     }
-    fabric(torso, collar, ivory, s);
+    fabric(torso, walking ? openCollar : collar, ivory, s);
     if (wedding)
       part(
         torso,

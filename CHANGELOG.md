@@ -1,5 +1,10 @@
 # Nhật ký thay đổi
 
+## 2027-01-01
+
+- Phase 4.8 — Chỉnh góc mặt của đôi nhân vật, cổ áo sơ mi, thắt lưng và vân vải của chú rể trong [cảnh mưa](art/phase4/README.md). Đồng bộ bước chân, bóng giày, độ nhún của vai và ô khi cuộn hai chiều. Thêm nước nhỏ từ đầu nan ô và gợn nước trên mặt cầu.
+- Bổ sung kiểm thử chân trụ ở 1.001 mốc cho mỗi nhân vật và cập nhật ảnh kiểm tra ở bốn kích thước.
+
 ## 2026-12-31
 
 - Phase 4.7 — Dựng lại [cảnh mưa trên cầu đá](art/phase4/README.md) theo tranh 05. Hai người nhìn nhau, nắm tay và bước theo chiều cuộn. Chú rể che ô, cô dâu cầm bó hoa. Thêm lá phong, phản chiếu chân và tư thế tĩnh cho chế độ giảm chuyển động.

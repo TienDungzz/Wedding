@@ -30,6 +30,32 @@ export function wool(piece: T.Mesh) {
   piece.material = cloth;
 }
 
+// A coarser weave for the close view on the bridge. Each pattern has
+// different UV proportions, so keep the thread spacing consistent.
+function weave(u: number, v: number) {
+  const map = textile.clone();
+  map.repeat.set(u, v);
+  return map;
+}
+const jacketWeave = weave(1.17, 0.48);
+const sleeveWeave = weave(0.45, 0.41);
+const trouserWeave = weave(0.52, 0.74);
+
+export function bridgeSuit(groom: T.Group) {
+  groom.traverse((piece) => {
+    if (!(piece instanceof T.Mesh) || piece.material.map !== textile) return;
+    const cloth = piece.material as T.MeshStandardMaterial;
+    const pattern =
+      piece.geometry instanceof T.LatheGeometry
+        ? jacketWeave
+        : piece.parent?.name === "stride"
+          ? trouserWeave
+          : sleeveWeave;
+    cloth.map = cloth.bumpMap = pattern;
+    cloth.bumpScale = 0.006;
+  });
+}
+
 type Cut = "skin" | "sleeve" | "trouser";
 const patterns: Record<Cut, number[]> = {
   skin: [
